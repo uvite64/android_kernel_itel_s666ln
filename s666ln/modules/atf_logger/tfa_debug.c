@@ -417,8 +417,9 @@ static int lookup_reserved_memory(void)
 		info.debug_buf_paddr, info.total_size);
 		return -EINVAL;
 	}
-	/* remap reserved memory as cacheale */
-	info.vaddr = ioremap(info.debug_buf_paddr, info.total_size);
+	/* remap as read-only normal memory, ioremap_prot() only takes user prots */
+	info.vaddr = __ioremap_prot(info.debug_buf_paddr, info.total_size,
+				    pgprot_writecombine(PAGE_KERNEL_RO));
 	if (!info.vaddr) {
 		pr_notice("Fail to remap debug buf\n");
 		return -ENOMEM;
