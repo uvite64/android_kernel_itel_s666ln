@@ -1,0 +1,109 @@
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
+load(
+    "//build/kernel/kleaf:kernel.bzl",
+    "kernel_abi",
+    "kernel_build",
+    "kernel_compile_commands",
+    "kernel_modules_install",
+)
+
+package(default_visibility = ["//visibility:public"])
+
+_IN_TREE_MODULES = [
+    "8250_mtk.ko",
+    "cfg80211.ko",
+    "mac80211.ko",
+    "phy-mtk-ufs.ko",
+    "reset-ti-syscon.ko",
+    "ufs-mediatek.ko",
+]
+
+kernel_build(
+    name = "s666ln",
+    srcs = ["//common:kernel_aarch64_sources"],
+    arch = "arm64",
+    base_kernel = "//common:kernel_aarch64",
+    ddk_module_headers = [
+        "//common:all_headers_aarch64",
+        "//common:all_headers_s666ln",
+    ],
+    defconfig = "//common:arch/arm64/configs/gki_defconfig",
+    pre_defconfig_fragments = ["s666ln.fragment"],
+    make_goals = [
+        "modules",
+    ],
+    makefile = "//common:Makefile",
+    module_outs = _IN_TREE_MODULES,
+    collect_unstripped_modules = True,
+    strip_modules = True,
+)
+
+kernel_modules_install(
+    name = "s666ln_modules_install",
+    kernel_build = ":s666ln",
+    kernel_modules = ["//common/s666ln/modules:s666ln_modules"],
+)
+
+kernel_abi(
+    name = "s666ln_abi",
+    kernel_build = ":s666ln",
+    kernel_modules = ["//common/s666ln/modules:s666ln_modules"],
+)
+
+kernel_compile_commands(
+    name = "s666ln_compile_commands",
+    deps = [
+        ":s666ln",
+        "//common/s666ln/modules:s666ln_modules",
+    ],
+)
+
+# LineageOS runs s666ln_dist and s666ln_uapi_headers_dist when BoardConfig.mk
+# sets TARGET_KERNEL_PLATFORM_TARGET := s666ln.
+
+# LineageOS leaves every module in this list out of vendor_dlkm. The RS4 has no
+# system_dlkm, so keep it empty.
+genrule(
+    name = "s666ln_system_dlkm_modules_load",
+    outs = ["system_dlkm.modules.load"],
+    cmd = ": > $@",
+)
+
+pkg_files(
+    name = "s666ln_dist_files",
+    srcs = [
+        "//common:kernel_aarch64",
+        # GKI modules that the device loads
+        "//common:kernel_aarch64/drivers/block/zram/zram.ko",
+        "//common:kernel_aarch64/drivers/net/mii.ko",
+        "//common:kernel_aarch64/drivers/net/usb/usbnet.ko",
+        "//common:kernel_aarch64/lib/crypto/libarc4.ko",
+        "//common:kernel_aarch64/mm/zsmalloc.ko",
+        "//common:kernel_aarch64/net/rfkill/rfkill.ko",
+        ":s666ln",
+        ":s666ln_modules_install",
+        ":s666ln_system_dlkm_modules_load",
+    ],
+    strip_prefix = strip_prefix.files_only(),
+    visibility = ["//visibility:private"],
+)
+
+pkg_install(
+    name = "s666ln_dist",
+    srcs = [":s666ln_dist_files"],
+    destdir = "out/s666ln/dist",
+)
+
+pkg_files(
+    name = "s666ln_uapi_headers_dist_files",
+    srcs = ["//common:kernel_aarch64_uapi_headers"],
+    strip_prefix = strip_prefix.files_only(),
+    visibility = ["//visibility:private"],
+)
+
+pkg_install(
+    name = "s666ln_uapi_headers_dist",
+    srcs = [":s666ln_uapi_headers_dist_files"],
+    destdir = "out/s666ln/dist",
+)

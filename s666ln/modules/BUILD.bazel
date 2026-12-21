@@ -1,0 +1,14 @@
+load(
+    "//build/kernel/kleaf:kernel.bzl",
+    "ddk_headers",
+    "ddk_module",
+    "kernel_module_group",
+)
+
+package(default_visibility = ["//visibility:public"])
+
+kernel_module_group(
+    name = "s666ln_modules",
+    srcs = [
+    ],
+)
