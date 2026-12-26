@@ -888,7 +888,6 @@ static long system_get_pool_size(struct dma_heap *heap)
 
 static const struct dma_heap_ops system_heap_ops = {
 	.allocate = system_heap_allocate,
-	.get_pool_size = system_get_pool_size,
 };
 
 static const struct dma_heap_ops mtk_mm_heap_ops = {

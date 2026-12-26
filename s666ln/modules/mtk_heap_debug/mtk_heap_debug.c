@@ -1391,10 +1391,6 @@ void dma_heap_default_show(struct dma_heap *heap,
 		    get_dma_heap_buffer_total(heap) * 4 / PAGE_SIZE);
 
 	/* pool data show */
-	if (exp_info && exp_info->ops && exp_info->ops->get_pool_size)
-		dmabuf_dump(s, "--->%s_heap_pool size: %ld KB\n",
-			    dma_heap_get_name(heap),
-			    exp_info->ops->get_pool_size(heap)*4/PAGE_SIZE);
 pool_dump_done:
 
 	if (flag & HEAP_DUMP_SKIP_RB_DUMP)
