@@ -148,7 +148,7 @@ static void mtk_vcodec_alive_checker_deinit(struct mtk_vcodec_dev *dev)
 	/* Only support vdec check alive now */
 	if ((mtk_vcodec_vcp & (1 << MTK_INST_DECODER)) && dev->type == MTK_INST_DECODER) {
 		if (list_empty(&dev->ctx_list) && dev->has_timer) {
-			del_timer_sync(&dev->vdec_active_checker);
+			timer_delete_sync(&dev->vdec_active_checker);
 			dev->has_timer = false;
 			mutex_unlock(&dev->ctx_mutex);
 			flush_workqueue(dev->check_alive_workqueue);
@@ -171,7 +171,7 @@ void mtk_vcodec_alive_checker_suspend(struct mtk_vcodec_dev *dev)
 		mutex_lock(&dev->ctx_mutex);
 		if (!list_empty(&dev->ctx_list) && dev->has_timer) {
 			mtk_v4l2_debug(0, "suspend vdec alive checker...");
-			del_timer_sync(&dev->vdec_active_checker);
+			timer_delete_sync(&dev->vdec_active_checker);
 			dev->has_timer = false;
 			mutex_unlock(&dev->ctx_mutex);
 			flush_workqueue(dev->check_alive_workqueue);
