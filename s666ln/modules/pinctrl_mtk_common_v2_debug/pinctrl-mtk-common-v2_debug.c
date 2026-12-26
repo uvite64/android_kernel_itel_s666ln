@@ -11,13 +11,16 @@
 #include <dt-bindings/pinctrl/mt65xx.h>
 #include <linux/gpio.h>
 #include <linux/gpio/consumer.h>
-#include "gpiolib.h"
+#include <linux/gpio/driver.h>
 #include <linux/delay.h>
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include "pinctrl-paris.h"
 
 #define PULL_DELAY 50 /* in ms */
+#ifndef GPIO_DYNAMIC_BASE
+#define GPIO_DYNAMIC_BASE 512 /* private to gpiolib since 6.18 */
+#endif
 #define FUN_3STATE "gpio_get_value_tristate"
 
 static const char *pinctrl_paris_modname = MTK_PINCTRL_DEV;
@@ -51,7 +54,7 @@ static void mtk_gpio_find_mtk_pinctrl_dev(void)
 		 */
 		if (!gdesc)
 			break;
-		pin = gdesc->gdev->base + gdesc->gdev->ngpio;
+		pin = gpiod_to_chip(gdesc)->base + gpiod_to_chip(gdesc)->ngpio;
 	} while (1);
 
 	pr_notice("[pinctrl]cannot find %s gpiochip\n", pinctrl_paris_modname);
@@ -546,7 +549,7 @@ static int mtk_gpio_init_procfs(void)
 
 		}
 
-		pin = gdesc->gdev->base + gdesc->gdev->ngpio;
+		pin = gpiod_to_chip(gdesc)->base + gpiod_to_chip(gdesc)->ngpio;
 	} while (1);
 
 	return 0;
