@@ -450,7 +450,7 @@ void aee_show_regs(struct pt_regs *regs)
 	pr_info("sp : %016llx\n", sp);
 
 	if (system_uses_irq_prio_masking())
-		pr_info("pmr_save: %08llx\n", regs->pmr_save);
+		pr_info("pmr: %08x\n", regs->pmr);
 
 	i = top_reg;
 
