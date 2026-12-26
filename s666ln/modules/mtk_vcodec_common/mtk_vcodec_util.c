@@ -109,7 +109,7 @@ static void mtk_vcodec_check_alive(struct timer_list *t)
 
 	/* Only support vdec check alive now */
 	if (mtk_vcodec_vcp & (1 << MTK_INST_DECODER)) {
-		dev = from_timer(dev, t, vdec_active_checker);
+		dev = timer_container_of(dev, t, vdec_active_checker);
 		queue_work(dev->check_alive_workqueue, &dev->check_alive_work);
 
 		/*retrigger timer for next check*/
