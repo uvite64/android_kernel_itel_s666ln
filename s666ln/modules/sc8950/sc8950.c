@@ -1823,14 +1823,13 @@ static void sc8950_work_handler(struct work_struct *work)
 	enable_irq(info->irq);
 }
 
-/* the vendor handler returns 0 (IRQ_NONE), kept */
 static irqreturn_t sc8950_irq_handler(int irq, void *data)
 {
 	struct sc8950_info *info = data;
 
 	dev_info(info->dev, "%s\n", __func__);
 	queue_work_on(WORK_CPU_UNBOUND, info->wq, &info->irq_work);
-	return IRQ_NONE;
+	return IRQ_HANDLED;
 }
 
 /* ---------------------------------------------------------------------- */
