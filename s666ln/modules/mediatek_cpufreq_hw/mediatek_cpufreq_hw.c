@@ -153,7 +153,7 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 
 	latency = readl_relaxed(c->reg_bases[REG_FREQ_LATENCY]);
 	if (!latency)
-		latency = CPUFREQ_ETERNAL;
+		latency = CPUFREQ_DEFAULT_TRANSITION_LATENCY_NS / NSEC_PER_USEC;
 
 	/* us convert to ns */
 	policy->cpuinfo.transition_latency = latency * 1000;
