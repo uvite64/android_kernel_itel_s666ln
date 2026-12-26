@@ -34,7 +34,7 @@
 	};
 
 	chosen {
-		bootargs = "console=tty0 root=/dev/ram \t\t\t    loglevel=8 \t\t\t    8250.nr_uarts=4 \t\t\t    androidboot.hardware=mt6789 \t\t\t    initcall_debug=1 transparent_hugepage=never \t\t\t    vmalloc=400M swiotlb=noforce \t\t\t    firmware_class.path=/vendor/firmware page_owner=on pelt=8\t\t\t    loop.max_part=7";
+		bootargs = "console=tty0 root=/dev/ram \t\t\t    loglevel=8 \t\t\t    8250.nr_uarts=4 \t\t\t    androidboot.hardware=mt6789 \t\t\t    transparent_hugepage=never \t\t\t    vmalloc=400M swiotlb=noforce \t\t\t    firmware_class.path=/vendor/firmware pelt=8\t\t\t    loop.max_part=7";
 		atag,videolfb-fb_base_l = "~`P";
 		atag,videolfb-fb_base_h = <0x00>;
 		atag,videolfb-islcmfound = <0x01>;
