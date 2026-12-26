@@ -1086,7 +1086,7 @@ static int ccmni_napi_poll(struct napi_struct *napi, int budget)
 	int md_id = ccmni->md_id;
 	struct ccmni_ctl_block *ctlb = ccmni_ctl_blk[md_id];
 
-	del_timer(ccmni->timer);
+	timer_delete(ccmni->timer);
 
 	if (ctlb->ccci_ops->napi_poll)
 		return ctlb->ccci_ops->napi_poll(md_id, ccmni->index,

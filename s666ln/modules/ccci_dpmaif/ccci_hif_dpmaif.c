@@ -3152,7 +3152,7 @@ int dpmaif_stop(unsigned char hif_id)
 	/* rx rx clear */
 	dpmaif_stop_rx_sw(hif_id);
 	/* stop debug mechnism */
-	del_timer(&dpmaif_ctrl->traffic_monitor);
+	timer_delete(&dpmaif_ctrl->traffic_monitor);
 
 	/* 3. todo: reset IP */
 #ifdef MT6297
