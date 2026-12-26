@@ -893,25 +893,14 @@ static void dma_heap_attach_dump(const struct dma_buf *dmabuf,
 	const char *device_name = NULL;
 
 	list_for_each_entry(attach_obj, &dmabuf->attachments, node) {
-		iova = (dma_addr_t)0;
-
 		attach_cnt++;
-		if (!attach_obj->sgt)
-			if (!dump_all_attach)
-				continue;
-		if (!dev_iommu_fwspec_get(attach_obj->dev)) {
-			if (!dump_all_attach)
-				continue;
-		} else if (attach_obj->sgt) {
-			iova = sg_dma_address(attach_obj->sgt->sgl);
-		}
+		if (!dev_iommu_fwspec_get(attach_obj->dev) && !dump_all_attach)
+			continue;
 
 		device_name = dev_name(attach_obj->dev);
 		dmabuf_dump(s,
-			    "\tattach[%d]: iova:0x%-14llx attr:%-4lx dir:%-2d dev:%s\n",
-			    attach_cnt, (unsigned long long)iova,
-			    attach_obj->dma_map_attrs,
-			    attach_obj->dir,
+			    "\tattach[%d]: attr:%-4lx dev:%s\n",
+			    attach_cnt, attach_obj->dma_map_attrs,
 			    device_name);
 	}
 	//dmabuf_dump(s, "\tTotal %d devices attached\n", attach_cnt);
@@ -943,11 +932,10 @@ static int dma_heap_buf_dump_cb(const struct dma_buf *dmabuf, void *priv)
 		return 0;
 
 	spin_lock((spinlock_t *)&dmabuf->name_lock);
-	dmabuf_dump(s, "inode:%-8lu size(Byte):%-10zu count:%-2ld cache_sg:%d  exp:%s\tname:%s\n",
+	dmabuf_dump(s, "inode:%-8lu size(Byte):%-10zu count:%-2ld  exp:%s\tname:%s\n",
 		    file_inode(dmabuf->file)->i_ino,
 		    dmabuf->size,
 		    file_count(dmabuf->file) - delta,
-		    dmabuf->ops->cache_sgt_mapping,
 		    dmabuf->exp_name?:"NULL",
 		    dmabuf->name?:"NULL");
 	spin_unlock((spinlock_t *)&dmabuf->name_lock);

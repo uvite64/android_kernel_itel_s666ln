@@ -1107,7 +1107,6 @@ EXPORT_SYMBOL_GPL(is_system_heap_dmabuf);
 
 void dmabuf_release_check(const struct dma_buf *dmabuf)
 {
-	dma_addr_t iova = 0x0;
 	const char *device_name = NULL;
 	int attach_cnt = 0;
 	struct dma_buf_attachment *attach_obj;
@@ -1125,16 +1124,11 @@ void dmabuf_release_check(const struct dma_buf *dmabuf)
 		 "Release dmabuf before detach all attachments, dump attach below:")) {
 		/* dump all attachment info */
 		list_for_each_entry(attach_obj, &dmabuf->attachments, node) {
-			iova = (dma_addr_t)0;
 			attach_cnt++;
-			if (attach_obj->sgt && dev_iommu_fwspec_get(attach_obj->dev))
-				iova = sg_dma_address(attach_obj->sgt->sgl);
 			device_name = dev_name(attach_obj->dev);
 			dmabuf_dump(NULL,
-				    "attach[%d]: iova:0x%-12llx attr:%-4lx dir:%-2d dev:%s\n",
-				    attach_cnt, (unsigned long long)iova,
-				    attach_obj->dma_map_attrs,
-				    attach_obj->dir,
+				    "attach[%d]: attr:%-4lx dev:%s\n",
+				    attach_cnt, attach_obj->dma_map_attrs,
 				    device_name);
 		}
 		dmabuf_dump(NULL, "Total %d devices attached\n\n", attach_cnt);
