@@ -1956,7 +1956,7 @@ static int sc8548_charger_is_writeable(struct power_supply *psy,
 static int sc8548_psy_register(struct sc8548 *sc)
 {
 	sc->psy_cfg.drv_data = sc;
-	sc->psy_cfg.of_node = sc->dev->of_node;
+	sc->psy_cfg.fwnode = dev_fwnode(sc->dev);
 
 	sc->psy_desc.name = sc->cfg->chg_name;
 	sc->psy_desc.type = POWER_SUPPLY_TYPE_MAINS;
