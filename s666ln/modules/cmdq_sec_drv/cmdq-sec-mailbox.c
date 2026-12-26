@@ -611,7 +611,7 @@ static bool cmdq_sec_irq_handler(
 			CMDQ_SEC_SHARED_THR_CNT_OFFSET +
 			thread->idx * sizeof(s32));
 		spin_unlock_irqrestore(&thread->chan->lock, flags);
-		del_timer(&thread->timeout);
+		timer_delete(&thread->timeout);
 		cmdq_sec_clk_disable(cmdq);
 		return true;
 	}
@@ -1527,7 +1527,7 @@ task_err_callback:
 				CMDQ_SEC_SHARED_THR_CNT_OFFSET +
 				task->thread->idx * sizeof(s32));
 			cmdq_sec_clk_disable(cmdq);
-			del_timer(&task->thread->timeout);
+			timer_delete(&task->thread->timeout);
 		}
 
 		cmdq_util_aee("CMDQ",
