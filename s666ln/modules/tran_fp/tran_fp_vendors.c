@@ -1340,7 +1340,7 @@ static irqreturn_t fp_eint_func_ll(int irq, void *arg)
 
 static void egisfp_interrupt_timer_call(struct timer_list *t)
 {
-	struct tran_fp_data *d = from_timer(d, t, egis_timer);
+	struct tran_fp_data *d = timer_container_of(d, t, egis_timer);
 
 	fp_info(" interrupt count = %d \n\n", d->egis_int_count);
 	if (d->egis_int_count < d->egis_threshold) {
