@@ -5327,12 +5327,6 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct device *dma_dev;
 	int ret, i;
 
-	if (mtk_drm_helper_get_opt(private->helper_opt,
-			MTK_DRM_OPT_USE_M4U)) {
-		if (!iommu_present(&platform_bus_type))
-			return -EPROBE_DEFER;
-	}
-
 	DDPINFO("%s+\n", __func__);
 
 	pdev = of_find_device_by_node(private->mutex_node);
