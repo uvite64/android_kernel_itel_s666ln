@@ -2549,6 +2549,7 @@
 				compatible = "syscon-reboot-mode";
 				offset = <0x24>;
 				mask = <0x0f>;
+				mode-normal = <0x00>;
 				mode-charger = <0x01>;
 				mode-recovery = <0x02>;
 				mode-bootloader = <0x03>;
