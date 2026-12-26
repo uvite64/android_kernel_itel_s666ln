@@ -955,6 +955,19 @@ static int dma_heap_buf_dump_cb(const struct dma_buf *dmabuf, void *priv)
 	return 0;
 }
 
+/* The iterator holds a reference to the buffer it returns. */
+static void for_each_dmabuf(int (*cb)(const struct dma_buf *dmabuf, void *priv), void *priv)
+{
+	struct dma_buf *dmabuf;
+
+	for (dmabuf = dma_buf_iter_begin(); dmabuf; dmabuf = dma_buf_iter_next(dmabuf)) {
+		if (cb(dmabuf, priv)) {
+			dma_buf_put(dmabuf);
+			break;
+		}
+	}
+}
+
 /* support @heap == NULL*/
 static int dma_heap_total_cb(const struct dma_buf *dmabuf,
 			     void *priv)
@@ -977,7 +990,7 @@ static long get_dma_heap_buffer_total(struct dma_heap *heap)
 	dump_info.heap = heap;
 	dump_info.ret = 0; /* used to record total size */
 
-	get_dmabuf_debugfs_data(dma_heap_total_cb, (void *)&dump_info);
+	for_each_dmabuf(dma_heap_total_cb, (void *)&dump_info);
 
 	return dump_info.ret;
 }
@@ -1150,7 +1163,7 @@ struct dump_fd_data *dmabuf_rbtree_add_all(struct dma_heap *heap,
 	fddata->dmabuf_root = RB_ROOT;
 	spin_lock_init(&fddata->splock);
 
-	get_dmabuf_debugfs_data(dmabuf_rbtree_dbg_add_cb, fddata);
+	for_each_dmabuf(dmabuf_rbtree_dbg_add_cb, fddata);
 	if (pid > 0) {
 		dmabuf_rbtree_add_all_pid(fddata, heap, s, pid);
 		return fddata;
@@ -1365,7 +1378,6 @@ void dma_heap_default_show(struct dma_heap *heap,
 {
 	struct seq_file *s = seq_file;
 	struct mtk_heap_dump_s dump_param;
-	struct dma_heap_export_info *exp_info = (typeof(exp_info))heap;
 
 	dump_param.heap = heap;
 	dump_param.file = seq_file;
