@@ -631,7 +631,7 @@ static int cdfinger_thread_func(void *arg)
 			d->cdf_sign_sync = 1;
 			wake_up_interruptible(&d->wq_irq_return);
 			cdfinger_async_Report();
-			del_timer_sync(&d->cdf_timer);
+			timer_delete_sync(&d->cdf_timer);
 		}
 		if (kthread_should_stop()) {
 			fp_dbg("thread exit\n\n");
@@ -1426,7 +1426,7 @@ int egisfp_interrupt_free(struct tran_fp_data *d)
 	if (d->egis_irq_en == 1) {
 		fp_dbg(" irq disable \n");
 		disable_irq_nosync(d->irq);
-		del_timer_sync(&d->egis_timer);
+		timer_delete_sync(&d->egis_timer);
 		d->egis_irq_en = 0;
 	}
 	spin_unlock_irqrestore(&d->egis_lock, flags);
