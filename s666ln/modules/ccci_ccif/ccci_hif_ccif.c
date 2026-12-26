@@ -892,7 +892,7 @@ err_exit1:
 
 static void md_ccif_traffic_monitor_func(struct timer_list *t)
 {
-	struct md_ccif_ctrl *md_ctrl = from_timer(md_ctrl, t, traffic_monitor);
+	struct md_ccif_ctrl *md_ctrl = timer_container_of(md_ctrl, t, traffic_monitor);
 
 	schedule_work(&md_ctrl->traffic_info.traffic_work_struct);
 }

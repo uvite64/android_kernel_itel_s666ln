@@ -636,7 +636,7 @@ static void dpmaif_traffic_monitor_func(struct timer_list *t)
 {
 	//struct hif_dpmaif_ctrl *hif_ctrl = (struct hif_dpmaif_ctrl *)data;
 	struct hif_dpmaif_ctrl *hif_ctrl =
-			from_timer(hif_ctrl, t, traffic_monitor);
+			timer_container_of(hif_ctrl, t, traffic_monitor);
 	struct ccci_hif_traffic *tinfo = &hif_ctrl->traffic_info;
 	unsigned long q_rx_rem_nsec[DPMAIF_RXQ_NUM] = {0};
 	unsigned long isr_rem_nsec;
