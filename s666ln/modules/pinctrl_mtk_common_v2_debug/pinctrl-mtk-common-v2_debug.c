@@ -33,9 +33,9 @@ static void mtk_gpio_find_mtk_pinctrl_dev(void)
 		gdesc = gpio_to_desc(pin);
 		if (gdesc
 		 && !strncmp(pinctrl_paris_modname,
-				gdesc->gdev->chip->label,
+				gpiod_to_chip(gdesc)->label,
 				strlen(pinctrl_paris_modname))) {
-			hw = gpiochip_get_data(gdesc->gdev->chip);
+			hw = gpiochip_get_data(gpiod_to_chip(gdesc));
 			if (!strcmp(hw->dev->parent->kobj.name, "soc") ||
 			    !strcmp(hw->dev->parent->kobj.name, "platform")) {
 				if (hw->soc->bias_get_combo &&
@@ -516,9 +516,9 @@ static int mtk_gpio_init_procfs(void)
 			break;
 
 		if (!strncmp(pinctrl_paris_modname,
-				gdesc->gdev->chip->label,
+				gpiod_to_chip(gdesc)->label,
 				strlen(pinctrl_paris_modname))) {
-			hw = gpiochip_get_data(gdesc->gdev->chip);
+			hw = gpiochip_get_data(gpiod_to_chip(gdesc));
 			if (!hw || !hw->soc || !hw->dev) {
 				pr_notice("invalid gpio chip\n");
 				return -EINVAL;
