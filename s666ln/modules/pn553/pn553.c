@@ -9,6 +9,7 @@
 #include <linux/i2c.h>
 #include <linux/interrupt.h>
 #include <linux/jiffies.h>
+#include <linux/kref.h>
 #include <linux/minmax.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
@@ -18,6 +19,7 @@
 #include <linux/pid.h>
 #include <linux/pm_wakeup.h>
 #include <linux/rcupdate.h>
+#include <linux/rwsem.h>
 #include <linux/sched.h>
 #include <linux/sched/signal.h>
 #include <linux/semaphore.h>
@@ -84,6 +86,9 @@ enum jcop_dwnld_state {
 };
 
 struct pn553_dev {
+	struct kref refs;		/* the driver and every open file */
+	struct rw_semaphore io;		/* held for reading by file operations, for writing by remove */
+	bool removed;
 	wait_queue_head_t read_wq;
 	struct mutex read_mutex;
 	struct i2c_client *client;
@@ -117,6 +122,18 @@ struct pn553_dev {
 	struct semaphore svdd_sync_onoff_sema;
 	struct completion dwp_onoff_sema;
 };
+
+static void pn553_free(struct kref *refs)
+{
+	kfree(container_of(refs, struct pn553_dev, refs));
+}
+
+static void pn553_put(void *data)
+{
+	struct pn553_dev *pn = data;
+
+	kref_put(&pn->refs, pn553_free);
+}
 
 static void pn_gpio_set(struct gpio_desc *gpio, int value)
 {
@@ -180,6 +197,10 @@ static ssize_t pn553_read(struct file *filp, char __user *buf, size_t count, lof
 	u8 tmp[MAX_BUFFER_SIZE];
 	int ret;
 
+	guard(rwsem_read)(&pn->io);
+	if (READ_ONCE(pn->removed))
+		return -ENODEV;
+
 	if (!count)
 		return 0;
 	if (count > MAX_BUFFER_SIZE)
@@ -195,11 +216,16 @@ static ssize_t pn553_read(struct file *filp, char __user *buf, size_t count, lof
 			pn553_enable_irq(pn);
 			if (!pn_gpio_get(pn->irq_gpio)) {
 				ret = wait_event_interruptible(pn->read_wq, !READ_ONCE(pn->irq_enabled) ||
-							       READ_ONCE(pn->release_read));
+							       READ_ONCE(pn->release_read) ||
+							       READ_ONCE(pn->removed));
 				if (ret)
 					goto fail;
 			}
 			pn553_disable_irq(pn);
+			if (READ_ONCE(pn->removed)) {
+				ret = -ENODEV;
+				goto fail;
+			}
 			if (READ_ONCE(pn->release_read)) {	/* released by close() */
 				ret = 0;
 				goto fail;
@@ -247,6 +273,10 @@ static ssize_t pn553_write(struct file *filp, const char __user *buf, size_t cou
 	u8 tmp[MAX_BUFFER_SIZE];
 	int ret;
 
+	guard(rwsem_read)(&pn->io);
+	if (READ_ONCE(pn->removed))
+		return -ENODEV;
+
 	if (!count)
 		return 0;
 	if (count > MAX_BUFFER_SIZE)
@@ -268,6 +298,10 @@ static ssize_t pn553_write(struct file *filp, const char __user *buf, size_t cou
 static int pn553_flush(struct file *filp, fl_owner_t id)
 {
 	struct pn553_dev *pn = filp->private_data;
+
+	guard(rwsem_read)(&pn->io);
+	if (READ_ONCE(pn->removed))
+		return 0;
 
 	/* wake a reader blocked on the IRQ line so that the HAL can stop its reader thread */
 	WRITE_ONCE(pn->release_read, true);
@@ -805,6 +839,10 @@ static long pn553_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	struct pn553_dev *pn = filp->private_data;
 	long ret = 0;
 
+	guard(rwsem_read)(&pn->io);
+	if (READ_ONCE(pn->removed))
+		return -ENODEV;
+
 	if (_IOC_TYPE(cmd) != PN544_MAGIC)
 		return -ENOTTY;
 
@@ -871,6 +909,7 @@ static int pn553_open(struct inode *inode, struct file *filp)
 	/* one user at a time: the node carries the controller's NCI stream (card data) */
 	if (atomic_cmpxchg(&pn->in_use, 0, 1))
 		return -EBUSY;
+	kref_get(&pn->refs);
 	filp->private_data = pn;
 	return 0;
 }
@@ -879,13 +918,18 @@ static int pn553_release(struct inode *inode, struct file *filp)
 {
 	struct pn553_dev *pn = filp->private_data;
 
-	mutex_lock(&pn->p61_state_mutex);
-	if (pn->shared_dwl_gpio >= 0) {
-		pn553_release_dwl(pn);
-		WRITE_ONCE(pn->fw_onloading, false);
+	down_read(&pn->io);
+	if (!READ_ONCE(pn->removed)) {
+		mutex_lock(&pn->p61_state_mutex);
+		if (pn->shared_dwl_gpio >= 0) {
+			pn553_release_dwl(pn);
+			WRITE_ONCE(pn->fw_onloading, false);
+		}
+		mutex_unlock(&pn->p61_state_mutex);
 	}
-	mutex_unlock(&pn->p61_state_mutex);
 	atomic_set(&pn->in_use, 0);
+	up_read(&pn->io);
+	pn553_put(pn);
 	return 0;
 }
 
@@ -968,9 +1012,14 @@ static int pn553_probe(struct i2c_client *client)
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
 		return dev_err_probe(dev, -ENODEV, "adapter lacks I2C_FUNC_I2C\n");
 
-	pn = devm_kzalloc(dev, sizeof(*pn), GFP_KERNEL);
+	pn = kzalloc(sizeof(*pn), GFP_KERNEL);
 	if (!pn)
 		return -ENOMEM;
+	kref_init(&pn->refs);
+	init_rwsem(&pn->io);
+	ret = devm_add_action_or_reset(dev, pn553_put, pn);
+	if (ret)
+		return ret;
 
 	ret = pn553_gpio(dev, "nxp,pn544-irq", GPIOF_IN, "nfc_irq_gpio", true, &pn->irq_gpio) ?:
 	      pn553_gpio(dev, "nxp,pn544-ven", GPIOF_OUT_INIT_LOW, "nfc_reset_gpio", true, &pn->ven) ?:
@@ -1047,6 +1096,9 @@ static void pn553_remove(struct i2c_client *client)
 	struct pn553_dev *pn = i2c_get_clientdata(client);
 
 	misc_deregister(&pn->misc);
+	WRITE_ONCE(pn->removed, true);
+	wake_up_all(&pn->read_wq);
+	guard(rwsem_write)(&pn->io);
 	timer_shutdown_sync(&pn->secure_timer);
 	cancel_work_sync(&pn->secure_timer_work);
 	free_irq(client->irq, pn);
