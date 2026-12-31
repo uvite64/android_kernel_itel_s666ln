@@ -23,31 +23,6 @@ static u64 g_pnp_fre_status[4];
 
 /* ---- thresholds ---- */
 
-int fre_is_enable(int mask)
-{
-	return g_tran_pnp_forecast_resuce_en & mask;
-}
-
-int fre_chk_magic_size(int type)
-{
-	if (type != 1 && type != 2)
-		return 0;
-	return 0;
-}
-
-int fre_get_prebuilt_chkdata(int type, int sub_type)
-{
-	u32 v;
-
-	if (type == 2)
-		v = 0x1e78;
-	else if (type == 1)
-		v = 0x1280;
-	else
-		return 0;
-	return sub_type == 1 ? v : 0;
-}
-
 void fre_set_mode_threshold(int mode, int kind, s64 val)
 {
 	unsigned long flags;
@@ -68,22 +43,6 @@ void fre_set_mode_threshold(int mode, int kind, s64 val)
 			g_fre_mode_1_max_threshold = val;
 	}
 	fbt_potential_unlock(flags);
-}
-
-s64 fre_get_mode_threshold(int mode, int kind)
-{
-	unsigned long flags;
-	s64 v = 0;
-
-	flags = fbt_potential_lock();
-	if ((mode == 1 || mode == 2) && (kind == 1 || kind == 2)) {
-		if (mode == 1)
-			v = kind == 1 ? g_fre_mode_1_max_threshold : g_fre_mode_1_total_threshold;
-		else
-			v = kind == 1 ? g_fre_mode_2_max_threshold : g_fre_mode_2_total_threshold;
-	}
-	fbt_potential_unlock(flags);
-	return v;
 }
 
 /* ---- boost status ---- */
@@ -115,19 +74,6 @@ int fre_set_boost_status(int status)
 	return 0;
 }
 
-int fre_runtime_boost_in_progress(void)
-{
-	unsigned long flags;
-	int v = 0;
-
-	if (fre_gcb_ready()) {
-		spin_lock_irqsave(&fre_gcb.lock, flags);
-		v = fre_gcb.boost_flag;
-		spin_unlock_irqrestore(&fre_gcb.lock, flags);
-	}
-	return v;
-}
-
 int fre_runtime_clear_boost_progress_once(u32 app)
 {
 	unsigned long flags;
@@ -142,18 +88,6 @@ int fre_runtime_clear_boost_progress_once(u32 app)
 	return v;
 }
 
-int fre_runtime_reset_boost_progress(void)
-{
-	unsigned long flags;
-
-	if (!fre_gcb_ready())
-		return -1;
-	spin_lock_irqsave(&fre_gcb.lock, flags);
-	fre_gcb.boost_flag = 0;
-	spin_unlock_irqrestore(&fre_gcb.lock, flags);
-	return 0;
-}
-
 int fre_runtime_clear_predict_flag_once(u32 app)
 {
 	unsigned long flags;
@@ -163,18 +97,6 @@ int fre_runtime_clear_predict_flag_once(u32 app)
 		fre_gcb.predict_flag &= ~BIT(app & 0x1f);
 		spin_unlock_irqrestore(&fre_gcb.lock, flags);
 	}
-	return 0;
-}
-
-int fre_runtime_reset_predict_flag(void)
-{
-	unsigned long flags;
-
-	if (!fre_gcb_ready())
-		return -1;
-	spin_lock_irqsave(&fre_gcb.lock, flags);
-	fre_gcb.predict_flag = 0;
-	spin_unlock_irqrestore(&fre_gcb.lock, flags);
 	return 0;
 }
 

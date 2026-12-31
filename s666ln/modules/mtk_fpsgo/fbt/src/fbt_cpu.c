@@ -484,51 +484,6 @@ int fbt_cpu_set_rescue_percent(int percent)
 	return 0;
 }
 
-int fbt_cpu_set_min_rescue_percent(int percent)
-{
-	if (percent < 0 || percent > 100)
-		return -EINVAL;
-
-	mutex_lock(&fbt_mlock);
-	min_rescue_percent = percent;
-	mutex_unlock(&fbt_mlock);
-
-	return 0;
-}
-
-int fbt_cpu_set_run_time_percent(int percent)
-{
-	if (percent < 0 || percent > 100)
-		return -EINVAL;
-
-	mutex_lock(&fbt_mlock);
-	run_time_percent = percent;
-	mutex_unlock(&fbt_mlock);
-
-	return 0;
-}
-
-int fbt_cpu_set_short_rescue_ns(int value)
-{
-	mutex_lock(&fbt_mlock);
-	short_rescue_ns = value;
-	mutex_unlock(&fbt_mlock);
-
-	return 0;
-}
-
-int fbt_cpu_set_short_min_rescue_p(int percent)
-{
-	if (percent < 0 || percent > 100)
-		return -EINVAL;
-
-	mutex_lock(&fbt_mlock);
-	short_min_rescue_p = percent;
-	mutex_unlock(&fbt_mlock);
-
-	return 0;
-}
-
 int fbt_cpu_set_variance(int var)
 {
 	if (var < 0 || var > 100)
@@ -3290,38 +3245,6 @@ done:
 }
 
 extern bool mtk_get_gpu_loading(unsigned int *pLoading);
-
-int fbt_get_max_dep_pct(struct render_info *thread_info)
-{
-	int pct = 0;
-	long long runtime = 0;
-	struct task_struct *p;
-
-	rcu_read_lock();
-	p = find_task_by_vpid(thread_info->pid);
-	if (!p) {
-		fpsgo_main_trace(" %5d not found to erase", thread_info->pid);
-		rcu_read_unlock();
-		return -ESRCH;
-	}
-	get_task_struct(p);
-	rcu_read_unlock();
-
-	runtime = (u64)fpsgo_task_sched_runtime(p);
-	put_task_struct(p);
-
-	if (!thread_info->last_sched_runtime) {
-		thread_info->last_sched_runtime = runtime;
-		return pct;
-	}
-
-	pct = (runtime - thread_info->last_sched_runtime);
-	pct = pct * thread_info->boost_info.gcc_target_fps;
-	pct = pct >> 20;
-	thread_info->last_sched_runtime = runtime;
-
-	return pct;
-}
 
 static int fbt_boost_policy(
 	long long t_cpu_cur,

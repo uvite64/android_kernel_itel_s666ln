@@ -229,11 +229,6 @@ static void wake_up_core_ctl_thread(struct cluster_data *cluster)
 	wake_up_process(cluster->core_ctl_thread);
 }
 
-bool is_cluster_init(unsigned int cid)
-{
-	return  cluster_state[cid].inited;
-}
-
 static bool demand_eval(struct cluster_data *cluster)
 {
 	unsigned long flags;
