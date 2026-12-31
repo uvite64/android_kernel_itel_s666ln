@@ -3519,6 +3519,21 @@ ddk_module(
 )
 
 ddk_module(
+    name = "panel_s666ln",
+    srcs = ["panel_s666ln/panel_s666ln.c"],
+    out = "panel_s666ln.ko",
+    hdrs = ["panel_s666ln/commands.h"],
+    kernel_build = "//common/s666ln:s666ln",
+    includes = ["include", "include/include/uapi"],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_panel_ext",
+        ":tran_touch",
+        ":tran_drm_panel_i2c",
+    ],
+)
+
+ddk_module(
     name = "td4160",
     srcs = [
         "td4160/omnivision_tcm_core.c",
@@ -3796,6 +3811,7 @@ kernel_module_group(
         ":sd_tray",
         ":regulator_vibrator",
         ":prop_ta_class",
+        ":panel_s666ln",
         ":tran_drm_panel_i2c",
         ":tran_touch",
         ":td4160",
