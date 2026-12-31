@@ -95,7 +95,7 @@ static struct proc_dir_entry *tran_proc_limit_current_file;
 /* helpers                                                                 */
 /* ---------------------------------------------------------------------- */
 
-struct mtk_charger *tran_get_mtk_charger(void)
+static struct mtk_charger *tran_get_mtk_charger(void)
 {
 	struct power_supply *psy;
 
