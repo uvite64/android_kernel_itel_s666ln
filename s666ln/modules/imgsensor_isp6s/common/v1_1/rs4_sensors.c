@@ -500,7 +500,12 @@ static u32 rs4_feature(struct rs4_sensor *s, MSDK_SENSOR_FEATURE_ENUM feature,
 		} else {
 			if (*len < sizeof(u16))
 				return ERROR_INVALID_PARA;
+			/* HI5022Q takes frames per second, S5KJN1 tenths of them. */
 			fps = *(u16 *)data;
+			if (s == &hi)
+				fps *= 10;
+			else if (s == &gc)
+				break;
 		}
 		if (fps && s->opened) {
 			s->min_frame = clamp_t(u32, div_u64((u64)m->pclk * 10, fps) /
