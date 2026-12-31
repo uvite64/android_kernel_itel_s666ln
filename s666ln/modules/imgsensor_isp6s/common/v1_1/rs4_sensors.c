@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0
 /* itel s666ln legacy ISP6S sensors. I2C addresses use MTK's 8-bit notation. */
 #include <linux/delay.h>
+#include <linux/export.h>
+#include <linux/i2c.h>
 #include <linux/kernel.h>
 #include "kd_camera_typedef.h"
 #include "kd_imgsensor.h"
 #include "kd_imgsensor_define.h"
 #include "kd_imgsensor_errcode.h"
 #include "imgsensor_sensor_list.h"
+#include "gc08a8_otp.h"
 
 extern int iReadRegI2CTiming(u8 *, u16, u8 *, u16, u16, u16);
 extern int iBurstWriteReg_multi(u8 *, u32, u16, u16, u16);
@@ -207,6 +210,110 @@ static void hi_apply_cal(struct rs4_sensor *s)
 	pr_info("RS4 camera 5022: calibration %s\n", ret ? "failed" : "applied");
 }
 
+/*
+ * GC08A8 modules have no EEPROM. AWB and LSC data are in the OTP of the sensor,
+ * in two groups; a flag of 7 selects the second one. OTP addresses count bits.
+ */
+#define GC_OTP_AWB_FLAG		0x15a8
+#define GC_OTP_LSC_FLAG		0x15b8
+#define GC_OTP_GROUP2		7
+#define GC_OTP_AWB1		0x1600
+#define GC_OTP_AWB2		0x5158
+#define GC_OTP_LSC1		0x16b0
+#define GC_OTP_LSC2		0x5208
+#define GC_AWB_SIZE		12
+#define GC_LSC_SIZE		0x74c
+
+/* Each block is followed by its checksum byte. */
+static u8 gc_awb[GC_AWB_SIZE + 1];
+static u8 gc_lsc[GC_LSC_SIZE + 1];
+static bool gc_otp_valid;
+
+static int gc_otp_read(u16 addr, u8 *data, unsigned int size)
+{
+	const u8 start[] = {
+		0x03, 0x13, 0x00,
+		0x0a, 0x69, addr >> 8,
+		0x0a, 0x6a, addr,
+		0x03, 0x13, 0x20,
+		0x03, 0x13, 0x12,
+	};
+	u8 cmd[] = { 0x0a, 0x6c };
+	unsigned int i;
+
+	if (rs4_table(&gc, start, sizeof(start)))
+		return -EIO;
+	usleep_range(5000, 5500);
+	/* The address moves on by one byte with every read. */
+	for (i = 0; i < size; i++)
+		if (iReadRegI2CTiming(cmd, 2, &data[i], 1, gc.addr, 400))
+			return -EIO;
+	return 0;
+}
+
+/* Needs a powered sensor. The registers are set up again by the next open. */
+static void gc_load_otp(void)
+{
+	static const u8 clock_on[] = { 0x03, 0x1c, 0x60, 0x03, 0x15, 0x80 };
+	static const u8 otp_on[] = {
+		0x03, 0x24, 0x42, 0x03, 0x16, 0x09, 0x0a, 0x67, 0x80,
+		0x03, 0x13, 0x00, 0x0a, 0x53, 0x0e, 0x0a, 0x65, 0x17,
+		0x0a, 0x68, 0xa1, 0x0a, 0x47, 0x00, 0x0a, 0x58, 0x00,
+		0x0a, 0xce, 0x0c,
+	};
+	static const u8 otp_off[] = { 0x03, 0x16, 0x01, 0x0a, 0x67, 0x00 };
+	u8 awb = 0, lsc = 0;
+	int ret;
+
+	if (gc_otp_valid)
+		return;
+	ret = rs4_table(&gc, clock_on, sizeof(clock_on));
+	if (!ret) {
+		usleep_range(10000, 11000);
+		ret = rs4_table(&gc, otp_on, sizeof(otp_on));
+	}
+	if (!ret) {
+		usleep_range(10000, 11000);
+		ret = gc_otp_read(GC_OTP_AWB_FLAG, &awb, 1) ||
+		      gc_otp_read(awb == GC_OTP_GROUP2 ? GC_OTP_AWB2 : GC_OTP_AWB1,
+				  gc_awb, sizeof(gc_awb)) ||
+		      gc_otp_read(GC_OTP_LSC_FLAG, &lsc, 1) ||
+		      gc_otp_read(lsc == GC_OTP_GROUP2 ? GC_OTP_LSC2 : GC_OTP_LSC1,
+				  gc_lsc, sizeof(gc_lsc));
+	}
+	rs4_table(&gc, otp_off, sizeof(otp_off));
+	pr_info("RS4 camera 08a8: OTP flags %u/%u, read %s\n", awb, lsc,
+		ret ? "failed" : "done");
+	/* Pairs with gc08a8_read_region(). */
+	if (!ret)
+		smp_store_release(&gc_otp_valid, true);
+}
+
+/* The camera HAL uses the addresses of the first group for both groups. */
+unsigned int gc08a8_read_region(struct i2c_client *client, unsigned int addr,
+				unsigned char *data, unsigned int size)
+{
+	const u8 *src;
+
+	if (!smp_load_acquire(&gc_otp_valid))
+		return 0;
+	if (addr == GC_OTP_AWB1 && (size == GC_AWB_SIZE || size == 4))
+		src = gc_awb;
+	else if (addr == GC_OTP_AWB1 + 6 * 8 && size == 4)
+		src = gc_awb + 6;
+	else if (addr == GC_OTP_AWB1 + GC_AWB_SIZE * 8 && size == 1)
+		src = gc_awb + GC_AWB_SIZE;
+	else if (addr == GC_OTP_LSC1 && size == GC_LSC_SIZE)
+		src = gc_lsc;
+	else if (addr == GC_OTP_LSC1 + GC_LSC_SIZE * 8 && size == 1)
+		src = gc_lsc + GC_LSC_SIZE;
+	else
+		return 0;
+	memcpy(data, src, size);
+	return size;
+}
+EXPORT_SYMBOL_GPL(gc08a8_read_region);
+
 static u32 rs4_open(struct rs4_sensor *s)
 {
 	unsigned int offset = 0;
@@ -392,6 +499,8 @@ static u32 rs4_feature(struct rs4_sensor *s, MSDK_SENSOR_FEATURE_ENUM feature,
 		if (*len < sizeof(*out))
 			return ERROR_INVALID_PARA;
 		*out = rs4_detect(s) ? s->id : U32_MAX;
+		if (s == &gc && *out != U32_MAX)
+			gc_load_otp();
 		return *out == U32_MAX ? ERROR_SENSOR_CONNECT_FAIL : ERROR_NONE;
 	case SENSOR_FEATURE_GET_CROP_INFO:
 	case SENSOR_FEATURE_GET_VC_INFO:
