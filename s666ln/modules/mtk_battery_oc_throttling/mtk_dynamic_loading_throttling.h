@@ -1,0 +1,1 @@
+../pmic_lbat_service/mtk_dynamic_loading_throttling.h

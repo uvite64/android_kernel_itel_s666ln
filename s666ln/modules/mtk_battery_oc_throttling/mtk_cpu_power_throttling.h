@@ -1,0 +1,1 @@
+../pmic_lbat_service/mtk_cpu_power_throttling.h
