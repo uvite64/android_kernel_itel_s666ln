@@ -365,7 +365,7 @@ int mmdvfs_dbg_clk_set(int step, bool is_force)
 }
 EXPORT_SYMBOL_GPL(mmdvfs_dbg_clk_set);
 
-int set_force_step(const char *val, const struct kernel_param *kp)
+static int set_force_step(const char *val, const struct kernel_param *kp)
 {
 	int result;
 	int new_force_step;
@@ -384,7 +384,7 @@ static struct kernel_param_ops set_force_step_ops = {
 module_param_cb(force_step, &set_force_step_ops, NULL, 0644);
 MODULE_PARM_DESC(force_step, "force mmdvfs to specified step");
 
-int set_vote_step(const char *val, const struct kernel_param *kp)
+static int set_vote_step(const char *val, const struct kernel_param *kp)
 {
 	int result;
 	int vote_step;
@@ -410,7 +410,7 @@ MODULE_PARM_DESC(log_level, "mmdvfs log level");
 
 #define MAX_DUMP (PAGE_SIZE - 1)
 struct mmdvfs_drv_data *drv_data;
-int dump_setting(char *buf, const struct kernel_param *kp)
+static int dump_setting(char *buf, const struct kernel_param *kp)
 {
 	u32 i, j;
 	int length = 0;

@@ -969,7 +969,7 @@ static int __init mtk_smi_dbg_init(void)
 	return 0;
 }
 
-int smi_ut_dump_get(char *buf, const struct kernel_param *kp)
+static int smi_ut_dump_get(char *buf, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32 i, ret;
@@ -999,7 +999,7 @@ static struct kernel_param_ops smi_ut_dump_ops = {
 module_param_cb(smi_ut_dump, &smi_ut_dump_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_ut_dump, "dump smi current setting");
 
-int smi_get_larb_dump(const char *val, const struct kernel_param *kp)
+static int smi_get_larb_dump(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32		result, larb_id, ret;
@@ -1024,7 +1024,7 @@ static struct kernel_param_ops smi_get_larb_dump_ops = {
 module_param_cb(smi_larb_enable_dump, &smi_get_larb_dump_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_larb_enable_dump, "enable smi larb and dump current setting");
 
-int smi_put_larb(const char *val, const struct kernel_param *kp)
+static int smi_put_larb(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32		result, larb_id;
@@ -1052,7 +1052,7 @@ late_initcall(mtk_smi_dbg_init);
 #endif
 MODULE_LICENSE("GPL v2");
 
-int smi_larb_force_all_on(char *buf, const struct kernel_param *kp)
+static int smi_larb_force_all_on(char *buf, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32 i, ret;
@@ -1075,7 +1075,7 @@ static struct kernel_param_ops smi_larb_force_all_on_ops = {
 module_param_cb(smi_force_all_on, &smi_larb_force_all_on_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_force_all_on, "smi larb force all on");
 
-int smi_larb_force_all_put(char *buf, const struct kernel_param *kp)
+static int smi_larb_force_all_put(char *buf, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32 i;
