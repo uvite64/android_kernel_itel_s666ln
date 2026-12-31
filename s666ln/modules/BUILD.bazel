@@ -125,6 +125,16 @@ ddk_module(
 )
 
 ddk_module(
+    name = "arm_dsu_pmu",
+    srcs = [
+        "arm_dsu_pmu/arm_dsu_pmu.c",
+    ],
+    out = "arm_dsu_pmu.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "atf_logger",
     srcs = [
         "atf_logger/tfa_debug.c",
@@ -1073,6 +1083,73 @@ ddk_module(
 )
 
 ddk_module(
+    name = "cpudvfs",
+    srcs = [
+        "cpudvfs/eem-dbg-lite.c",
+        "cpudvfs/cpufreq-dbg-lite.c",
+        "cpudvfs/devinfo.c",
+    ],
+    out = "cpudvfs.ko",
+    hdrs = glob(["cpudvfs/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "cpudvfs",
+        "include/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "cpufreq_sugov_ext",
+    srcs = [
+        "cpufreq_sugov_ext/cpufreq_sugov_main.c",
+        "cpufreq_sugov_ext/nonlinear_opp_cap.c",
+        "cpufreq_sugov_ext/common.c",
+    ],
+    out = "cpufreq_sugov_ext.ko",
+    hdrs = glob(["cpufreq_sugov_ext/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "cpufreq_sugov_ext",
+        "include/drivers/thermal/mediatek",
+        "include/drivers/misc/mediatek/sched",
+        "include/drivers/misc/mediatek/include/upower",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_OPP_CAP_INFO=1",
+    ],
+    copts = [
+        "-include",
+        "linux/sched/cputime.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":task_turbo",
+    ],
+)
+
+ddk_module(
+    name = "cpuqos_v3",
+    srcs = [
+        "cpuqos_v3/mpam_proto.c",
+        "cpuqos_v3/cpuqos_sys_common.c",
+    ],
+    out = "cpuqos_v3.ko",
+    hdrs = glob(["cpuqos_v3/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "cpuqos_v3",
+        "include",
+    ],
+    copts = [
+        "-include",
+        "linux/sched/cputime.h",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "cqhci",
     srcs = [
         "cqhci/cqhci-core.c",
@@ -1265,6 +1342,21 @@ ddk_module(
         ":s666ln_headers",
         ":charger_class",
     ],
+)
+
+ddk_module(
+    name = "trace_mmstat",
+    srcs = [
+        "trace_mmstat/trace_mmstat.c",
+    ],
+    out = "trace_mmstat.ko",
+    hdrs = glob(["trace_mmstat/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "trace_mmstat",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -2146,6 +2238,24 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mediatek_cpufreq_hw",
+    srcs = [
+        "mediatek_cpufreq_hw/mediatek_cpufreq_hw.c",
+    ],
+    out = "mediatek_cpufreq_hw.ko",
+    hdrs = glob(["mediatek_cpufreq_hw/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mediatek_cpufreq_hw",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_CPU_FREQ_CBE_PMI=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mediatek_drm",
     srcs = [
         "mediatek_drm_v2/mtk_drm_drv.c",
@@ -2850,6 +2960,72 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_cm_ipi",
+    srcs = [
+        "mtk_cm_ipi/mtk_cm_ipi.c",
+    ],
+    out = "mtk_cm_ipi.ko",
+    hdrs = glob(["mtk_cm_ipi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_cm_ipi",
+        "include/drivers/misc/mediatek/tinysys_scmi",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tinysys_scmi",
+    ],
+)
+
+ddk_module(
+    name = "mtk_cm_mgr",
+    srcs = [
+        "mtk_cm_mgr/mtk_cm_mgr_common.c",
+    ],
+    out = "mtk_cm_mgr.ko",
+    hdrs = glob(["mtk_cm_mgr/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_cm_mgr",
+        "include/drivers/gpu/drm/mediatek/mediatek_v2",
+    ],
+    local_defines = [
+        "CONFIG_MTK_CM_IPI=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_cm_ipi",
+        ":mtk_disp_notify",
+    ],
+)
+
+ddk_module(
+    name = "mtk_cm_mgr_mt6789",
+    srcs = [
+        "mtk_cm_mgr_mt6789/mtk_cm_mgr_mt6789.c",
+    ],
+    out = "mtk_cm_mgr_mt6789.ko",
+    hdrs = glob(["mtk_cm_mgr_mt6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_cm_mgr_mt6789",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    local_defines = [
+        "CONFIG_MTK_CM_IPI=1",
+        "CONFIG_MTK_DRAMC=1",
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_cm_ipi",
+        ":mtk_cm_mgr",
+        ":mtk_dramc",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
     name = "mtk_cmdq_drv_ext",
     srcs = [
         "mtk_cmdq_drv_ext/mtk-cmdq-mailbox-ext.c",
@@ -2875,6 +3051,74 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":mtk_smi_dbg",
+    ],
+)
+
+ddk_module(
+    name = "mtk_core_ctl",
+    srcs = [
+        "mtk_core_ctl/sched_avg.c",
+        "mtk_core_ctl/core_ctl.c",
+    ],
+    out = "mtk_core_ctl.ko",
+    hdrs = glob(["mtk_core_ctl/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_core_ctl",
+        "include/drivers/misc/mediatek/sched",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include",
+        "cpufreq_sugov_ext",
+        "thermal_interface",
+    ],
+    local_defines = [
+        "CONFIG_MTK_CORE_PAUSE=1",
+    ],
+    deps = [
+        ":cpufreq_sugov_ext",
+        ":scheduler",
+        ":s666ln_headers",
+        ":thermal_interface",
+    ],
+)
+
+ddk_module(
+    name = "load_track",
+    srcs = [
+        "load_track/load_track.c",
+    ],
+    out = "load_track.ko",
+    hdrs = glob(["load_track/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "load_track",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_LOAD_TRACKER=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "uload_ind",
+    srcs = [
+        "uload_ind/uload_ind.c",
+    ],
+    out = "uload_ind.ko",
+    hdrs = glob(["uload_ind/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "uload_ind",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_LOAD_TRACKER=1",
+    ],
+    deps = [
+        ":load_track",
+        ":s666ln_headers",
     ],
 )
 
@@ -3778,6 +4022,20 @@ ddk_module(
         ":mtk_charger_algorithm_class",
         ":mtk_charger_framework",
     ],
+)
+
+ddk_module(
+    name = "mtk_perf_ioctl",
+    srcs = [
+        "mtk_perf_ioctl/perf_ioctl.c",
+    ],
+    out = "mtk_perf_ioctl.ko",
+    hdrs = glob(["mtk_perf_ioctl/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_perf_ioctl",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -4956,6 +5214,25 @@ ddk_module(
 )
 
 ddk_module(
+    name = "task_turbo",
+    srcs = [
+        "task_turbo/task_turbo.c",
+    ],
+    out = "task_turbo.ko",
+    hdrs = glob(["task_turbo/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "task_turbo",
+        "include",
+    ],
+    copts = [
+        "-include",
+        "linux/sched/cputime.h",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "tcpc_class",
     srcs = [
         "tcpc_class/tcpci_core.c",
@@ -5829,6 +6106,49 @@ ddk_module(
 )
 
 ddk_module(
+    name = "scheduler",
+    srcs = [
+        "scheduler/eas/sched_main.c",
+        "scheduler/eas/sched_sys_common.c",
+        "scheduler/eas/eas_plus.c",
+        "scheduler/eas/static_power.c",
+        "scheduler/eas/topology.c",
+        "scheduler/common.c",
+        "scheduler/fair.c",
+        "scheduler/eas/core_pause.c",
+        "scheduler/eas/rotate.c",
+    ],
+    out = "scheduler.ko",
+    hdrs = glob(["scheduler/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "scheduler",
+        "scheduler/eas",
+        "include/drivers/misc/mediatek/sched",
+        "include/drivers/thermal/mediatek",
+        "include",
+        "thermal_interface",
+    ],
+    local_defines = [
+        "CONFIG_MTK_SCHEDULER=1",
+        "CONFIG_MTK_EAS=1",
+        "CONFIG_MTK_THERMAL_AWARE_SCHEDULING=1",
+        "CONFIG_MTK_LEAKAGE_AWARE_TEMP=1",
+        "CONFIG_MTK_NEWIDLE_BALANCE=1",
+        "CONFIG_MTK_CORE_PAUSE=1",
+        "CONFIG_MTK_SCHED_BIG_TASK_ROTATE=1",
+        "CONFIG_MTK_THERMAL_INTERFACE=1",
+        "CONFIG_MTK_CPUFREQ_SUGOV_EXT=1",
+        "CONFIG_MTK_OPP_CAP_INFO=1",
+    ],
+    deps = [
+        ":cpufreq_sugov_ext",
+        ":s666ln_headers",
+        ":thermal_interface",
+    ],
+)
+
+ddk_module(
     name = "sd_tray",
     srcs = [
         "sd_tray/sd_tray.c",
@@ -5837,6 +6157,22 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "sd_tray",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "tran_rhi",
+    srcs = [
+        "tran_rhi/tran_rhi.c",
+    ],
+    out = "tran_rhi.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_rhi",
         "include",
     ],
     deps = [
@@ -5854,6 +6190,38 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "tnek",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "tran_perf_util",
+    srcs = [
+        "tran_perf_util/tran_perf_util.c",
+    ],
+    out = "tran_perf_util.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_perf_util",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "transsion_resmonitor",
+    srcs = [
+        "transsion_resmonitor/transsion_resmonitor.c",
+    ],
+    out = "transsion_resmonitor.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "transsion_resmonitor",
         "include",
     ],
     deps = [
@@ -5910,6 +6278,74 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_fpsgo",
+    srcs = [
+        "mtk_fpsgo/fpsgo_main.c",
+        "mtk_fpsgo/base/src/fpsgo_base.c",
+        "mtk_fpsgo/base/src/fpsgo_sysfs.c",
+        "mtk_fpsgo/base/src/fpsgo_cpu_policy.c",
+        "mtk_fpsgo/composer/src/fps_composer.c",
+        "mtk_fpsgo/fbt/src/fbt_cpu.c",
+        "mtk_fpsgo/fbt/src/fbt_cpu_ctrl.c",
+        "mtk_fpsgo/fbt/src/xgf.c",
+        "mtk_fpsgo/fbt/src/uboost.c",
+        "mtk_fpsgo/fbt/src/thermal_aware.c",
+        "mtk_fpsgo/fbt/platform/fbt_cpu_platform.c",
+        "mtk_fpsgo/fbt/src/mini_top.c",
+        "mtk_fpsgo/fstb/fstb.c",
+        "mtk_fpsgo/gbe/gbe1_main.c",
+        "mtk_fpsgo/gbe/gbe2_main.c",
+        "mtk_fpsgo/gbe/gbe_common.c",
+        "mtk_fpsgo/gbe/gbe_sysfs.c",
+        "mtk_fpsgo/tran/fpsgo_tran.c",
+    ],
+    out = "mtk_fpsgo.ko",
+    hdrs = glob(["mtk_fpsgo/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_fpsgo/tran",
+        "mtk_fpsgo",
+        "mtk_fpsgo/base/include",
+        "mtk_fpsgo/fbt/include",
+        "mtk_fpsgo/fstb",
+        "mtk_fpsgo/composer/include",
+        "mtk_fpsgo/gbe",
+        "mtk_fpsgo/fbt/platform",
+        "include/drivers/misc/mediatek/performance/fpsgo_v3",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/gpu/mediatek/ged/include",
+        "mediatek_drm_v2",
+        "thermal_interface",
+        "include",
+        "include",
+            "include/drivers/misc/mediatek/performance/perf_ioctl",
+        "mtk_fpsgo/local_include",
+        "mtk_fpsgo/fbt/include",
+        "include/drivers/misc/mediatek/performance/fpsgo_v3/fbt/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/sched",
+],
+    local_defines = [
+        "CONFIG_MTK_FPSGO_V3=1",
+        "NR_FREQ_CPU=32",
+    ],
+    copts = [
+        "-Wno-frame-larger-than",
+    ],
+    deps = [
+        ":s666ln_headers",
+            ":cpufreq_sugov_ext",
+        ":ged",
+        ":mediatek_drm",
+        ":mtk_cm_mgr",
+        ":mtk_dvfsrc",
+        ":mtk_gpu_hal",
+        ":mtk_perf_ioctl",
+        ":thermal_interface",
+    ],
+)
+
+ddk_module(
     name = "tran_fp",
     srcs = [
         "tran_fp/tran_fp_core.c",
@@ -5930,6 +6366,55 @@ ddk_module(
         ":mtk_disp_notify",
         ":mcDrvModule",
         ":spi_mt65xx",
+    ],
+)
+
+ddk_module(
+    name = "fpsgo",
+    srcs = [
+        "fpsgo/fpsgo_main.c",
+        "fpsgo/fpsgo_xgf.c",
+        "fpsgo/fpsgo_fstb.c",
+        "fpsgo/fpsgo_ema2.c",
+    ],
+    out = "fpsgo.ko",
+    hdrs = glob(["fpsgo/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "fpsgo",
+        "mtk_fpsgo/fbt/include",
+        "mtk_fpsgo/fstb",
+        "mtk_fpsgo/base/include",
+        "include",
+        "include/drivers/misc/mediatek/performance/fpsgo_v3",
+    ],
+    copts = [
+        "-Wno-frame-larger-than",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_fpsgo",
+    ],
+)
+
+ddk_module(
+    name = "tran_fre",
+    srcs = [
+        "tran_fre/tran_fre.c",
+        "tran_fre/tran_fre_db.c",
+        "tran_fre/tran_fre_thm.c",
+    ],
+    out = "tran_fre.ko",
+    hdrs = glob(["tran_fre/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_fre",
+        "include",
+        "include/drivers/misc/mediatek/performance/fpsgo_v3",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_fpsgo",
     ],
 )
 
@@ -5986,6 +6471,33 @@ ddk_module(
 )
 
 ddk_module(
+    name = "fair",
+    srcs = [
+        "fair/fair.c",
+    ],
+    out = "fair.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "fair",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "hiber",
+    srcs = [
+        "hiber/hiber.c",
+    ],
+    out = "hiber.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "hiber",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "kfifo_buf",
     srcs = [
         "kfifo_buf/kfifo_buf.c",
@@ -6017,15 +6529,24 @@ ddk_module(
 kernel_module_group(
     name = "s666ln_modules",
     srcs = [
+        ":fair",
+        ":hiber",
         ":sec",
         ":tkv",
         ":tkv_recovery",
         ":industrialio_triggered_buffer",
         ":kfifo_buf",
         ":tran_fp",
+        ":tran_fre",
+        ":fpsgo",
+        ":mtk_fpsgo",
         ":tran_expand_key",
         ":monitor_hang",
+        ":transsion_resmonitor",
+        ":tran_perf_util",
         ":tnek",
+        ":tran_rhi",
+        ":scheduler",
         ":sd_tray",
         ":regulator_vibrator",
         ":mtk_pep50",
@@ -6053,6 +6574,7 @@ kernel_module_group(
         ":aee_hangdet",
         ":aee_rs",
         ":archcounter_timesync",
+        ":arm_dsu_pmu",
         ":atf_logger",
         ":ax88179_178a",
         ":backlight_cooling",
@@ -6097,6 +6619,9 @@ kernel_module_group(
         ":cmdq_platform_mt6789",
         ":cmdq_sec_drv",
         ":cmdq_test",
+        ":cpudvfs",
+        ":cpufreq_sugov_ext",
+        ":cpuqos_v3",
         ":cqhci",
         ":dbgtop_drm",
         ":device_apc_common",
@@ -6109,6 +6634,7 @@ kernel_module_group(
         ":mtk_irtx_pwm",
         ":pinctrl_mtk_common_v2_debug",
         ":sc8950",
+        ":trace_mmstat",
         ":tran_common_class",
         ":tran_chg",
         ":tran_battery_aging",
@@ -6139,6 +6665,7 @@ kernel_module_group(
         ":mcupm",
         ":md_cooling_all",
         ":mddp",
+        ":mediatek_cpufreq_hw",
         ":mediatek_drm",
         ":meta",
         ":s666ln_ufs_screen",
@@ -6166,7 +6693,13 @@ kernel_module_group(
         ":mtk_charger_framework",
         ":mtk_chg_det",
         ":mtk_chg_type_det",
+        ":mtk_cm_ipi",
+        ":mtk_cm_mgr",
+        ":mtk_cm_mgr_mt6789",
         ":mtk_cmdq_drv_ext",
+        ":mtk_core_ctl",
+        ":load_track",
+        ":uload_ind",
         ":mtk_cpu_power_throttling",
         ":mtk_dcm",
         ":mtk_disp_notify",
@@ -6206,6 +6739,7 @@ kernel_module_group(
         ":mtk_pbm",
         ":mtk_pd_adapter",
         ":mtk_pd_charging",
+        ":mtk_perf_ioctl",
         ":mtk_pm_domain_disable_unused",
         ":mtk_pmic_keys",
         ":mtk_pmic_wrap",
@@ -6264,6 +6798,7 @@ kernel_module_group(
         ":sspm_v3",
         ":syscon_reboot_mode",
         ":system_heap",
+        ":task_turbo",
         ":tcpc_class",
         ":tcpc_rt1711h",
         ":tcpci_late_sync",
