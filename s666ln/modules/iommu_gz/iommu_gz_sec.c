@@ -21,7 +21,7 @@ unsigned int _shm_size = PAGE_ALIGN(sizeof(struct gz_m4u_msg));
 unsigned int _shm_order;
 int _num_PA;
 
-TZ_RESULT _reg_shmem(KREE_SESSION_HANDLE mem_sn,
+static TZ_RESULT _reg_shmem(KREE_SESSION_HANDLE mem_sn,
 	       KREE_SECUREMEM_HANDLE *mem_hd, KREE_SHAREDMEM_PARAM *shm_param)
 {
 	int ret;
@@ -37,7 +37,7 @@ TZ_RESULT _reg_shmem(KREE_SESSION_HANDLE mem_sn,
 	return TZ_RESULT_SUCCESS;
 }
 
-TZ_RESULT _unreg_shmem(KREE_SESSION_HANDLE mem_sn, KREE_SECUREMEM_HANDLE mem_hd)
+static TZ_RESULT _unreg_shmem(KREE_SESSION_HANDLE mem_sn, KREE_SECUREMEM_HANDLE mem_hd)
 {
 	int ret;
 
@@ -52,7 +52,7 @@ TZ_RESULT _unreg_shmem(KREE_SESSION_HANDLE mem_sn, KREE_SECUREMEM_HANDLE mem_hd)
 	return TZ_RESULT_SUCCESS;
 }
 
-TZ_RESULT _prepare_region(KREE_SHAREDMEM_PARAM *shm_param)
+static TZ_RESULT _prepare_region(KREE_SHAREDMEM_PARAM *shm_param)
 {
 	uint64_t pa = 0;
 	int num_Pa = 0;
@@ -83,14 +83,14 @@ TZ_RESULT _prepare_region(KREE_SHAREDMEM_PARAM *shm_param)
 }
 
 
-TZ_RESULT _release_region(void)
+static TZ_RESULT _release_region(void)
 {
 	if (!shared_buf)
 		free_pages((unsigned long)shared_buf, _shm_order);
 	return TZ_RESULT_SUCCESS;
 }
 
-int m4u_gz_ha_init(struct m4u_gz_sec_context *ctx)
+static int m4u_gz_ha_init(struct m4u_gz_sec_context *ctx)
 {
 	TZ_RESULT ret;
 	struct m4u_sec_ty_context *ty_ctx = ctx->imp;

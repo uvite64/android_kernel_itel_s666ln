@@ -241,7 +241,7 @@ static void dump_run_cases_results(u64 cmd, bool run_all_cases)
 	}
 }
 
-int invoke_ut_test_case(u64 cmd)
+static int invoke_ut_test_case(u64 cmd)
 {
 	struct UT_TEST_CASE *t_case, *tmp;
 	enum UT_RET_STATE case_ret = UT_STATE_UNSUPPORTED_CMD;

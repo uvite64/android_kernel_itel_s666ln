@@ -305,7 +305,7 @@ dmabuf_root_to_dump_fd_data(const struct rb_root *root)
 	return container_of(root, struct dump_fd_data, dmabuf_root);
 }
 
-void dump_pid_map(struct dump_fd_data *fd_data)
+static void dump_pid_map(struct dump_fd_data *fd_data)
 {
 	struct pid_map *map = fd_data->pid_map;
 	struct seq_file *s = fd_data->constd.s;
@@ -320,7 +320,7 @@ void dump_pid_map(struct dump_fd_data *fd_data)
 	dmabuf_dump(s, "\n");
 }
 
-char *pid_map_get_name(struct dump_fd_data *fd_data, pid_t num)
+static char *pid_map_get_name(struct dump_fd_data *fd_data, pid_t num)
 {
 	struct pid_map *map = fd_data->pid_map;
 	int idx = fd_data->cache_idx_r;
@@ -347,7 +347,7 @@ char *pid_map_get_name(struct dump_fd_data *fd_data, pid_t num)
  * return 0 means pass
  * return error code when fail
  */
-int add_pid_map_entry(struct dump_fd_data *fddata, pid_t num, const char *comm)
+static int add_pid_map_entry(struct dump_fd_data *fddata, pid_t num, const char *comm)
 {
 	struct pid_map *map = fddata->pid_map;
 	struct seq_file *s = fddata->constd.s;
@@ -415,7 +415,7 @@ static int is_dmabuf_from_dma_heap(const struct dma_buf *dmabuf)
 }
 
 /* not support @heap == NULL */
-int is_dmabuf_from_heap(const struct dma_buf *dmabuf, struct dma_heap *heap)
+static int is_dmabuf_from_heap(const struct dma_buf *dmabuf, struct dma_heap *heap)
 {
 	struct dmaheap_buf_copy *heap_buf = dmabuf->priv;
 
@@ -642,7 +642,7 @@ dmabuf_rbtree_dbg_add_return(struct dump_fd_data *fd_data, const struct dma_buf 
 }
 
 /* clear rbtree before every time iterate */
-unsigned long dmabuf_dbg_rbtree_clear(struct dump_fd_data *fd_data)
+static unsigned long dmabuf_dbg_rbtree_clear(struct dump_fd_data *fd_data)
 {
 	struct rb_root *root = &fd_data->dmabuf_root;
 	struct seq_file *s = fd_data->constd.s;
@@ -1057,7 +1057,7 @@ static int dmabuf_rbtree_add_fd_cb(const void *data, struct file *file,
 	return 0;
 }
 
-int dmabuf_rbtree_dbg_add_cb(const struct dma_buf *dmabuf, void *priv)
+static int dmabuf_rbtree_dbg_add_cb(const struct dma_buf *dmabuf, void *priv)
 {
 	struct dmabuf_debug_node *node;
 	struct dump_fd_data *fd_data = priv;
@@ -1209,7 +1209,7 @@ struct dump_fd_data *dmabuf_rbtree_add_all(struct dma_heap *heap,
 	return fddata;
 }
 
-void dmabuf_rbtree_dump_stats(struct dump_fd_data *fd_data)
+static void dmabuf_rbtree_dump_stats(struct dump_fd_data *fd_data)
 {
 	unsigned long pss = 0, rss = 0;
 	unsigned long krn_rss = 0;
