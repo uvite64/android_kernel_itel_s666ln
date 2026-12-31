@@ -527,6 +527,60 @@ static void imgsensor_init_sensor_list(void)
 	}
 }
 
+/*
+ * The camera HAL reads the module names of the detected sensors. They carry
+ * the Transsion part number, not the name of the sensor driver.
+ */
+static const struct {
+	MUINT32 id;
+	const char *name;
+} tran_imgsensor_modules[] = {
+	{ HI5022Q_SENSOR_ID, "hi5022q_17201859" },
+	{ S5KJN1_SENSOR_ID, "s5kjn1_17201858" },
+	{ GC08A8_SENSOR_ID, "gc08a8_17201890" },
+};
+
+static const char *tran_imgsensor_name[IMGSENSOR_SENSOR_IDX_MAIN2 + 1];
+static struct device *tran_imgsensor_dev;
+
+static void tran_imgsensor_set_name(unsigned int idx, MUINT32 id)
+{
+	unsigned int i;
+
+	if (idx >= ARRAY_SIZE(tran_imgsensor_name))
+		return;
+
+	for (i = 0; i < ARRAY_SIZE(tran_imgsensor_modules); i++) {
+		if (tran_imgsensor_modules[i].id == id)
+			WRITE_ONCE(tran_imgsensor_name[idx],
+				   tran_imgsensor_modules[i].name);
+	}
+}
+
+static const char *tran_imgsensor_get_name(unsigned int idx)
+{
+	const char *name = READ_ONCE(tran_imgsensor_name[idx]);
+
+	return name ? name : "no";
+}
+
+static ssize_t tran_imgsensor_info_show(struct device *dev,
+					struct device_attribute *attr, char *buf)
+{
+	return sysfs_emit(buf,
+			  "BACK_CAMERA=%s\nFRONT_CAMERA=%s\nMAIN2_CAMERA=%s\n",
+			  tran_imgsensor_get_name(IMGSENSOR_SENSOR_IDX_MAIN),
+			  tran_imgsensor_get_name(IMGSENSOR_SENSOR_IDX_SUB),
+			  tran_imgsensor_get_name(IMGSENSOR_SENSOR_IDX_MAIN2));
+}
+static DEVICE_ATTR_RO(tran_imgsensor_info);
+
+static struct attribute *tran_imgsensor_attrs[] = {
+	&dev_attr_tran_imgsensor_info.attr,
+	NULL
+};
+ATTRIBUTE_GROUPS(tran_imgsensor);
+
 /******************************************************************************
  * imgsensor_check_is_alive
  ******************************************************************************/
@@ -653,6 +707,8 @@ static int imgsensor_set_driver(struct IMGSENSOR_SENSOR *psensor)
 					if (psensor->pfunc->SensorSetPlatformInfo)
 						psensor->pfunc->SensorSetPlatformInfo(
 							phw->g_platform_id);
+					tran_imgsensor_set_name(psensor_inst->sensor_idx,
+								psensor_inst->psensor_list->id);
 					ret = 0;
 					break;
 				}
@@ -2414,6 +2470,14 @@ static int imgsensor_probe(struct platform_device *pplatform_device)
 		return -ENODEV;
 	}
 
+	tran_imgsensor_dev = device_create_with_groups(pimgsensor->pclass, NULL,
+						       MKDEV(0, 0), NULL,
+						       tran_imgsensor_groups,
+						       "tran_imgsensor");
+	if (IS_ERR(tran_imgsensor_dev))
+		pr_err("failed to create tran_imgsensor: %ld\n",
+		       PTR_ERR(tran_imgsensor_dev));
+
 	phw->common.pplatform_device = pplatform_device;
 
 	imgsensor_hw_init(phw);
@@ -2438,6 +2502,8 @@ static void imgsensor_remove(struct platform_device *pplatform_device)
 	cdev_del(pimgsensor->pcdev);
 	unregister_chrdev_region(pimgsensor->dev_no, 1);
 
+	if (!IS_ERR_OR_NULL(tran_imgsensor_dev))
+		device_unregister(tran_imgsensor_dev);
 	device_destroy(pimgsensor->pclass, pimgsensor->dev_no);
 	class_destroy(pimgsensor->pclass);
 	imgsensor_proc_exit();
