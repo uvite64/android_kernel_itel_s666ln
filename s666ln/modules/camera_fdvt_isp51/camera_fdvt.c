@@ -1008,7 +1008,7 @@ static inline unsigned int fdvt_us_to_jiffies(unsigned int us)
  *
  *****************************************************************************/
 
-struct dma_buf *aie_imem_sec_alloc(u32 size, bool IsSecure)
+static struct dma_buf *aie_imem_sec_alloc(u32 size, bool IsSecure)
 {
 	struct dma_heap *dma_heap;
 	struct dma_buf *my_dma_buf;
@@ -1030,7 +1030,7 @@ struct dma_buf *aie_imem_sec_alloc(u32 size, bool IsSecure)
 	return my_dma_buf;
 }
 
-unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
+static unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
 				struct imem_buf_info *bufinfo, int type)
 {
 	struct dma_buf_attachment *attach;
@@ -1059,7 +1059,7 @@ unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
 	return iova;
 }
 
-void *aie_get_va(struct dma_buf *my_dma_buf)
+static void *aie_get_va(struct dma_buf *my_dma_buf)
 {
 	struct iosys_map map;
 	int vmap_ret = dma_buf_vmap(my_dma_buf, &map);
@@ -1071,7 +1071,7 @@ void *aie_get_va(struct dma_buf *my_dma_buf)
 	return map.vaddr;
 }
 
-void aie_result_dmabuf2fd(void)
+static void aie_result_dmabuf2fd(void)
 {
 	int file_desp = 0;
 	if (fdvt_sec_dma.tzmp1_first_time == 1) {
@@ -4692,7 +4692,7 @@ static int fdvt_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
-int FDVT_pm_suspend(struct device *device)
+static int FDVT_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -4705,7 +4705,7 @@ int FDVT_pm_suspend(struct device *device)
 	return FDVT_suspend(pdev, PMSG_SUSPEND);
 }
 
-int FDVT_pm_resume(struct device *device)
+static int FDVT_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -4723,7 +4723,7 @@ int FDVT_pm_resume(struct device *device)
 /*extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity);*/
 #endif
 
-int FDVT_pm_restore_noirq(struct device *device)
+static int FDVT_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
 #ifndef CONFIG_OF
@@ -5009,7 +5009,7 @@ static const struct file_operations fdvt_reg_proc_fops = {
  *
  *****************************************************************************/
 
-int32_t FDVT_ClockOnCallback(uint64_t engineFlag)
+static int32_t FDVT_ClockOnCallback(uint64_t engineFlag)
 {
 	/* log_dbg("FDVT_ClockOnCallback"); */
 	/* log_dbg("+CmdqEn:%d", clock_enable_count); */
@@ -5018,7 +5018,7 @@ int32_t FDVT_ClockOnCallback(uint64_t engineFlag)
 	return 0;
 }
 
-int32_t FDVT_DumpCallback(uint64_t engineFlag, int level)
+static int32_t FDVT_DumpCallback(uint64_t engineFlag, int level)
 {
 	log_dbg("[FDVT]DumpCallback");
 
@@ -5027,7 +5027,7 @@ int32_t FDVT_DumpCallback(uint64_t engineFlag, int level)
 	return 0;
 }
 
-int32_t FDVT_ResetCallback(uint64_t engineFlag)
+static int32_t FDVT_ResetCallback(uint64_t engineFlag)
 {
 	log_dbg("[FDVT]ResetCallback");
 	fdvt_reset();
@@ -5035,7 +5035,7 @@ int32_t FDVT_ResetCallback(uint64_t engineFlag)
 	return 0;
 }
 
-int32_t FDVT_ClockOffCallback(uint64_t engineFlag)
+static int32_t FDVT_ClockOffCallback(uint64_t engineFlag)
 {
 	/* log_dbg("FDVT_ClockOffCallback"); */
 	/* fdvt_enable_clock(MFALSE); */

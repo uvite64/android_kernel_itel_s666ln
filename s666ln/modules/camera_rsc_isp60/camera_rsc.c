@@ -902,7 +902,7 @@ for (i = start; i <= end; i += 0x10) {                                     \
 }                                                                          \
 }
 
-signed int rsc_enque_cb(struct frame *frames, void *req)
+static signed int rsc_enque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
 	/*TODO: define engine request struct */
@@ -957,7 +957,7 @@ signed int rsc_enque_cb(struct frame *frames, void *req)
 	return 0;
 }
 
-signed int rsc_deque_cb(struct frame *frames, void *req)
+static signed int rsc_deque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
 	struct RSC_Request *_req;
@@ -1092,7 +1092,7 @@ void rsc_cmdq_cb_destroy(struct cmdq_cb_data data)
 
 unsigned long FD_OFFSET_ADDR[NUM_BASEADDR];
 #endif
-signed int CmdqRSCHW(struct frame *frame)
+static signed int CmdqRSCHW(struct frame *frame)
 {
 	struct RSC_Config *pRscConfig = NULL;
 #if CHECK_SERVICE_IF_0
@@ -1386,7 +1386,7 @@ signed int CmdqRSCHW(struct frame *frame)
 	return 0;
 }
 
-signed int rsc_feedback(struct frame *frame)
+static signed int rsc_feedback(struct frame *frame)
 {
 	struct RSC_Config *pRscConfig;
 
@@ -3320,7 +3320,7 @@ static int rsc_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
-int RSC_pm_suspend(struct device *device)
+static int RSC_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -3331,7 +3331,7 @@ int RSC_pm_suspend(struct device *device)
 	return RSC_suspend(pdev, PMSG_SUSPEND);
 }
 
-int RSC_pm_resume(struct device *device)
+static int RSC_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -3345,7 +3345,7 @@ int RSC_pm_resume(struct device *device)
 /*extern void mt_irq_set_sens(unsigned int irq, unsigned int sens);*/
 /*extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity);*/
 #endif
-int RSC_pm_restore_noirq(struct device *device)
+static int RSC_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
 #ifndef CONFIG_OF

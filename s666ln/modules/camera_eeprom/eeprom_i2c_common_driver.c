@@ -94,7 +94,7 @@ static int Read_I2C_CAM_CAL(u16 a_u2Addr, u32 ui4_length, u8 *a_puBuff)
 	return 0;
 }
 
-int iReadData_CAM_CAL(unsigned int ui4_offset,
+static int iReadData_CAM_CAL(unsigned int ui4_offset,
 	unsigned int ui4_length, unsigned char *pinputdata)
 {
 	int i4RetValue = 0;

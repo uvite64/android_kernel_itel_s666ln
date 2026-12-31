@@ -7644,7 +7644,7 @@ static int dip_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
-int DIP_pm_suspend(struct device *device)
+static int DIP_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -7655,7 +7655,7 @@ int DIP_pm_suspend(struct device *device)
 	return DIP_suspend(pdev, PMSG_SUSPEND);
 }
 
-int DIP_pm_resume(struct device *device)
+static int DIP_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -7669,7 +7669,7 @@ int DIP_pm_resume(struct device *device)
 /* extern void mt_irq_set_sens(unsigned int irq, unsigned int sens); */
 /* extern void mt_irq_set_polarity(unsigned int irq,                 */
 /*  unsigned int polarity); */
-int DIP_pm_restore_noirq(struct device *device)
+static int DIP_pm_restore_noirq(struct device *device)
 {
 	/*pr_debug("calling %s()\n", __func__);*/
 	return 0;

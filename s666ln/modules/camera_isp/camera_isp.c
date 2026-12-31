@@ -927,7 +927,7 @@ struct _isp_bk_reg_t {
 static struct _isp_bk_reg_t g_BkReg[ISP_IRQ_TYPE_AMOUNT];
 
 /* CAM_REG_TG_INTER_ST 0x3b3c, CAMSV_REG_TG_INTER_ST 0x016C */
-void __iomem *CAMX_REG_TG_INTER_ST(unsigned int reg_module)
+static void __iomem *CAMX_REG_TG_INTER_ST(unsigned int reg_module)
 {
 	void __iomem *_regVal;
 
@@ -954,7 +954,7 @@ void __iomem *CAMX_REG_TG_INTER_ST(unsigned int reg_module)
 }
 
 /* CAM_REG_TG_VF_CON 0x3b04, CAMSV_REG_TG_VF_CON 0x0134 */
-void __iomem *CAMX_REG_TG_VF_CON(unsigned int reg_module)
+static void __iomem *CAMX_REG_TG_VF_CON(unsigned int reg_module)
 {
 	void __iomem *_regVal;
 
@@ -981,7 +981,7 @@ void __iomem *CAMX_REG_TG_VF_CON(unsigned int reg_module)
 }
 
 /* CAM_REG_TG_SEN_MODE 0x3b00, CAMSV_REG_TG_SEN_MODE 0x0130 */
-void __iomem *CAMX_REG_TG_SEN_MODE(unsigned int reg_module)
+static void __iomem *CAMX_REG_TG_SEN_MODE(unsigned int reg_module)
 {
 	void __iomem *_regVal;
 
@@ -1009,7 +1009,7 @@ void __iomem *CAMX_REG_TG_SEN_MODE(unsigned int reg_module)
 
 /* if isp has been suspend, frame cnt needs to add previous value*/
 /* CAM_REG_TG_INTER_ST 0x3b3c, CAMSV_REG_TG_INTER_ST 0x016C */
-unsigned int ISP_RD32_TG_CAMX_FRM_CNT(unsigned int IrqType, unsigned int reg_module)
+static unsigned int ISP_RD32_TG_CAMX_FRM_CNT(unsigned int IrqType, unsigned int reg_module)
 {
 	unsigned int _regVal;
 
@@ -1738,7 +1738,7 @@ static void ISP_DumpDebugData(enum ISP_IRQ_TYPE_ENUM module, unsigned int debug_
 	ISP_WR32(CAM_REG_DBG_SET(innerRegModule), 0x00040000);
 }
 
-void dumpAllRegs(enum ISP_DEV_NODE_ENUM module)
+static void dumpAllRegs(enum ISP_DEV_NODE_ENUM module)
 {
 	unsigned int i = 0;
 	unsigned int log_ba = 0;
@@ -1784,7 +1784,7 @@ void dumpAllRegs(enum ISP_DEV_NODE_ENUM module)
 	g_is_dumping[module] = MFALSE;
 }
 
-int STT_FBC_Reset(unsigned int reg_module)
+static int STT_FBC_Reset(unsigned int reg_module)
 {
 	unsigned int DmaEnStatus[_cam_max_];
 	union FBC_CTRL_2 fbc_ctrl2[_cam_max_ + 1];
@@ -7220,7 +7220,7 @@ static int ISP_resume(struct platform_device *pDev)
 /*---------------------------------------------------------------------------*/
 #ifdef CONFIG_PM
 /*---------------------------------------------------------------------------*/
-int ISP_pm_suspend(struct device *device)
+static int ISP_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -7231,7 +7231,7 @@ int ISP_pm_suspend(struct device *device)
 	return ISP_suspend(pdev, PMSG_SUSPEND);
 }
 
-int ISP_pm_resume(struct device *device)
+static int ISP_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
 
@@ -7244,7 +7244,7 @@ int ISP_pm_resume(struct device *device)
 
 /* extern void mt_irq_set_sens(unsigned int irq, unsigned int sens); */
 /* extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity); */
-int ISP_pm_restore_noirq(struct device *device)
+static int ISP_pm_restore_noirq(struct device *device)
 {
 /*pr_debug("calling %s()\n", __func__); */
 #ifndef CONFIG_OF
@@ -7721,7 +7721,7 @@ static void __exit ISP_Exit(void)
 	LOG_DBG("- E.");
 }
 
-void IRQ_INT_ERR_CHECK_CAM(unsigned int WarnStatus, unsigned int ErrStatus,
+static void IRQ_INT_ERR_CHECK_CAM(unsigned int WarnStatus, unsigned int ErrStatus,
 			   unsigned int warnTwo, enum ISP_IRQ_TYPE_ENUM module)
 {
 	/* ERR print */
@@ -7921,7 +7921,7 @@ void IRQ_INT_ERR_CHECK_CAM(unsigned int WarnStatus, unsigned int ErrStatus,
 	}
 }
 
-enum CAM_FrameST Irq_CAM_FrameStatus(enum ISP_DEV_NODE_ENUM module,
+static enum CAM_FrameST Irq_CAM_FrameStatus(enum ISP_DEV_NODE_ENUM module,
 				     enum ISP_IRQ_TYPE_ENUM irq_mod,
 				     unsigned int delayCheck, unsigned int *FBCurStat)
 {
@@ -9606,7 +9606,7 @@ static void Set_CQ_continuous(unsigned int tmp_module)
 	}
 }
 
-int CQ_Recover_start(enum ISP_IRQ_TYPE_ENUM irq_module,
+static int CQ_Recover_start(enum ISP_IRQ_TYPE_ENUM irq_module,
 unsigned int *reg_module, unsigned int *reg_module_array,
 unsigned int *reg_module_count)
 {
@@ -9737,7 +9737,7 @@ unsigned int *reg_module_count)
 	return 0;
 }
 
-int CQ_Recover_middle(unsigned int reg_module,
+static int CQ_Recover_middle(unsigned int reg_module,
 unsigned int *reg_module_array, unsigned int reg_module_count)
 {
 	union CAMCQ_CQ_CTL_ cq_ctrl;
@@ -10527,7 +10527,7 @@ unsigned int *reg_module_array, unsigned int reg_module_count)
 	return 0;
 }
 
-int CQ_Recover_final(unsigned int reg_module,
+static int CQ_Recover_final(unsigned int reg_module,
 unsigned int *reg_module_array, unsigned int reg_module_count)
 {
 	unsigned int i = 0;
