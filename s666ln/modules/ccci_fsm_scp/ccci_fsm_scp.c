@@ -497,7 +497,7 @@ static int fsm_scp_hw_init(struct ccci_fsm_scp *scp_ctl, struct device *dev)
 	return 0;
 }
 
-int fsm_scp_init(struct ccci_fsm_scp *scp_ctl, struct device *dev)
+static int fsm_scp_init(struct ccci_fsm_scp *scp_ctl, struct device *dev)
 {
 	int ret = 0;
 

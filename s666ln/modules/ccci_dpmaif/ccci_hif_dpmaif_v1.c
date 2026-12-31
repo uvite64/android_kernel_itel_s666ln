@@ -4365,7 +4365,7 @@ static int dpmaif_stop_tx_sw(unsigned char hif_id)
 	return 0;
 }
 
-void dpmaif_hw_reset_for_other(unsigned char md_id)
+static void dpmaif_hw_reset_for_other(unsigned char md_id)
 {
 	unsigned int reg_value;
 	int count = 0;
@@ -4426,7 +4426,7 @@ void dpmaif_hw_reset_for_other(unsigned char md_id)
 		DPMAIF_SLEEP_PROTECT_CTRL);
 }
 
-void dpmaif_hw_reset_for_6789(unsigned char md_id)
+static void dpmaif_hw_reset_for_6789(unsigned char md_id)
 {
 	unsigned int reg_value;
 	int count = 0;

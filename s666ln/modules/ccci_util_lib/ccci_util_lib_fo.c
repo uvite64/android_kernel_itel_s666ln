@@ -1383,7 +1383,7 @@ int get_md1_md3_resv_smem_info(int md_id, phys_addr_t *rw_base,
 }
 EXPORT_SYMBOL(get_md1_md3_resv_smem_info);
 
-unsigned int get_md_smem_align(int md_id)
+static unsigned int get_md_smem_align(int md_id)
 {
 	return 0x4000;
 }
@@ -1651,7 +1651,7 @@ void ccci_md_mem_reserve(void)
 #define CCCI_MD2_MEM_RESERVED_KEY "mediatek,reserve-memory-ccci_md2"
 #define CCCI_MD3_MEM_RESERVED_KEY "mediatek,reserve-memory-ccci_md3_ccif"
 #define CCCI_MD1MD3_SMEM_RESERVED_KEY "mediatek,reserve-memory-ccci_share"
-int ccci_reserve_mem_of_init(struct reserved_mem *rmem)
+static int ccci_reserve_mem_of_init(struct reserved_mem *rmem)
 {
 	phys_addr_t rptr = 0;
 	unsigned int rsize = 0;

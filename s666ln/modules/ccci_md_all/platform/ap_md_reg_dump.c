@@ -34,7 +34,7 @@ static size_t mdreg_write32(size_t reg_id, size_t value)
  * With ap_md_reg_dump_code_gentool.py v0.1
  * Date 2019-10-04 09:48:58.843141
  */
-void internal_md_dump_debug_register(unsigned int md_index)
+static void internal_md_dump_debug_register(unsigned int md_index)
 {
 	void __iomem *dump_reg0;
 
@@ -801,7 +801,7 @@ static int dump_emi_last_bm(struct ccci_modem *md)
 	return 0;
 }
 
-void md_dump_register_for_gen93(struct ccci_modem *md)
+static void md_dump_register_for_gen93(struct ccci_modem *md)
 {
 	/* MD no need dump because of bus hang happened - open for debug */
 	struct ccci_per_md *per_md_data = &md->per_md_data;

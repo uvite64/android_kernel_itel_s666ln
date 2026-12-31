@@ -2024,7 +2024,7 @@ static unsigned short dpmaif_relase_tx_buffer(unsigned char q_num,
 	return idx;
 }
 
-int dpmaif_empty_query_v3(int qno)
+static int dpmaif_empty_query_v3(int qno)
 {
 	struct dpmaif_tx_queue *txq = NULL;
 

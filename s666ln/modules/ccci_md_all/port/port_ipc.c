@@ -77,7 +77,7 @@ static struct ipc_task_id_map *unify_xx_id_2_local_id(u32 unify_id, int AP)
 	return NULL;
 }
 
-int port_ipc_recv_match(struct port_t *port, struct sk_buff *skb)
+static int port_ipc_recv_match(struct port_t *port, struct sk_buff *skb)
 {
 	struct ccci_header *ccci_h = (struct ccci_header *)skb->data;
 	struct ccci_ipc_ctrl *ipc_ctrl =
@@ -101,7 +101,7 @@ int port_ipc_recv_match(struct port_t *port, struct sk_buff *skb)
 static int send_new_time_to_md_before_6295(int md_id, int tz);
 int current_time_zone;
 
-long port_ipc_ioctl(struct file *file, unsigned int cmd,
+static long port_ipc_ioctl(struct file *file, unsigned int cmd,
 	unsigned long arg)
 {
 	long ret = 0;
@@ -177,7 +177,7 @@ long port_ipc_ioctl(struct file *file, unsigned int cmd,
 	return ret;
 }
 
-void port_ipc_md_state_notify(struct port_t *port, unsigned int state)
+static void port_ipc_md_state_notify(struct port_t *port, unsigned int state)
 {
 	struct ccci_ipc_ctrl *ipc_ctrl =
 		(struct ccci_ipc_ctrl *)port->private_data;
@@ -208,7 +208,7 @@ int port_ipc_write_check_id(struct port_t *port, struct sk_buff *skb)
 	return id_map->extq_id;
 }
 
-unsigned int port_ipc_poll(struct file *fp, struct poll_table_struct *poll)
+static unsigned int port_ipc_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	struct port_t *port = fp->private_data;
 	struct ccci_ipc_ctrl *ipc_ctrl =
@@ -448,7 +448,7 @@ retry:
 	}
 	return 0;
 }
-int port_ipc_init(struct port_t *port)
+static int port_ipc_init(struct port_t *port)
 {
 	struct cdev *dev = NULL;
 	int ret = 0;

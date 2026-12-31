@@ -239,7 +239,7 @@ static ssize_t ccci_log_read(struct file *file, char __user *buf,
 	return read_len;
 }
 
-unsigned int ccci_log_poll(struct file *fp, struct poll_table_struct *poll)
+static unsigned int ccci_log_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	unsigned int mask = 0;
 
@@ -816,7 +816,7 @@ _out:
 	return (ssize_t)has_read;
 }
 
-unsigned int ccci_dump_fops_poll(struct file *fp, struct poll_table_struct *poll)
+static unsigned int ccci_dump_fops_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	return POLLIN | POLLRDNORM;
 }

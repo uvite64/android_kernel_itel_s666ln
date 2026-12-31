@@ -174,7 +174,7 @@ static void swtp_tx_delayed_work(struct work_struct *work)
 	}
 }
 
-int swtp_md_tx_power_req_hdlr(int md_id, int data)
+static int swtp_md_tx_power_req_hdlr(int md_id, int data)
 {
 	struct swtp_t *swtp = NULL;
 

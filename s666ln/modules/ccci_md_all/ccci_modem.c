@@ -466,7 +466,7 @@ static void ccci_6297_md_smem_layout_config(struct ccci_modem *md)
 	mm_str->md_bank4_cacheable = md1_6297_cacheable;
 }
 
-void ccci_md_smem_layout_config(struct ccci_modem *md)
+static void ccci_md_smem_layout_config(struct ccci_modem *md)
 {
 	struct ccci_mem_layout *mm_str = &md->mem_layout;
 	unsigned int md_resv_mem_offset = 0, ccb_offset = 0;
@@ -673,7 +673,7 @@ void s666ln_connmd_window(int md_id)
 	iounmap(reg);
 }
 
-void ccci_md_config(struct ccci_modem *md)
+static void ccci_md_config(struct ccci_modem *md)
 {
 	phys_addr_t md_resv_mem_addr = 0,
 		md_resv_smem_addr = 0, md1_md3_smem_phy = 0;
@@ -942,7 +942,7 @@ void ccci_md_config_layout_6293(struct ccci_modem *md)
 			WARN_ON(1);
 }
 
-int boot_md_show(int md_id, char *buf, int size)
+static int boot_md_show(int md_id, char *buf, int size)
 {
 	int curr = 0;
 
@@ -952,7 +952,7 @@ int boot_md_show(int md_id, char *buf, int size)
 	return curr;
 }
 
-int boot_md_store(int md_id)
+static int boot_md_store(int md_id)
 {
 	return -EACCES;
 }
@@ -1004,7 +1004,7 @@ static struct kobj_type ccci_md_ktype = {
 	.default_groups = ccci_md_default_groups
 };
 
-void ccci_sysfs_add_md(int md_id, void *kobj)
+static void ccci_sysfs_add_md(int md_id, void *kobj)
 {
 	ccci_sysfs_add_modem(md_id, (void *)kobj, (void *)&ccci_md_ktype,
 		boot_md_show, boot_md_store);

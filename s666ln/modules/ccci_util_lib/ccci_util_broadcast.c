@@ -216,7 +216,7 @@ void inject_md_status_event(int md_id, int event_type, char reason[])
 }
 EXPORT_SYMBOL(inject_md_status_event);
 
-int get_lock_rst_user_cnt(int md_id)
+static int get_lock_rst_user_cnt(int md_id)
 {
 	if (md_id == 0)
 		return s_md1_user_request_lock_cnt;
@@ -225,7 +225,7 @@ int get_lock_rst_user_cnt(int md_id)
 	return 0;
 }
 
-int get_lock_rst_user_list(int md_id, char list_buff[], int size)
+static int get_lock_rst_user_list(int md_id, char list_buff[], int size)
 {
 	int cpy_size;
 	int total_size = 0;
@@ -564,7 +564,7 @@ static long ccci_util_bc_ioctl(struct file *filp, unsigned int cmd,
 }
 
 #ifdef CONFIG_COMPAT
-long ccci_util_bc_compat_ioctl(struct file *filp, unsigned int cmd,
+static long ccci_util_bc_compat_ioctl(struct file *filp, unsigned int cmd,
 	unsigned long arg)
 {
 	struct ccci_util_bc_user_ctlb *user_ctlb;

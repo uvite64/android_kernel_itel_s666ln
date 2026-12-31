@@ -1651,7 +1651,7 @@ static int md_ccif_start_queue(unsigned char hif_id,
 	return 0;
 }
 
-int md_ccif_exp_ring_buf_init(struct md_ccif_ctrl *md_ctrl)
+static int md_ccif_exp_ring_buf_init(struct md_ccif_ctrl *md_ctrl)
 {
 	int i = 0;
 	unsigned char *buf;
@@ -2343,7 +2343,7 @@ static int ccif_hif_hw_init(struct device *dev, struct md_ccif_ctrl *md_ctrl)
 
 }
 
-int ccci_ccif_hif_init(struct platform_device *pdev,
+static int ccci_ccif_hif_init(struct platform_device *pdev,
 	unsigned char hif_id, unsigned char md_id)
 {
 	int i, ret;
@@ -2407,7 +2407,7 @@ int ccci_ccif_hif_init(struct platform_device *pdev,
 	return 0;
 }
 
-int ccci_hif_ccif_probe(struct platform_device *pdev)
+static int ccci_hif_ccif_probe(struct platform_device *pdev)
 {
 	int ret;
 

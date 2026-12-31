@@ -93,7 +93,7 @@ char md_img_info_str[MAX_MD_NUM][256];
 
 static char *s_ap_platform_info;
 
-char *ccci_get_ap_platform(void)
+static char *ccci_get_ap_platform(void)
 {
 	struct device_node *node;
 	int ret;

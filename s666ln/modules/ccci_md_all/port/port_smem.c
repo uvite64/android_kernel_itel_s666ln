@@ -208,7 +208,7 @@ static void collect_ccb_info(int md_id, struct ccci_smem_port *smem_port)
 		}
 }
 
-int port_smem_tx_nofity(struct port_t *port, unsigned int user_data)
+static int port_smem_tx_nofity(struct port_t *port, unsigned int user_data)
 {
 	struct ccci_smem_port *smem_port =
 		(struct ccci_smem_port *)port->private_data;
@@ -227,7 +227,7 @@ int port_smem_tx_nofity(struct port_t *port, unsigned int user_data)
 	return 0;
 }
 
-int port_smem_rx_poll(struct port_t *port, unsigned int user_data)
+static int port_smem_rx_poll(struct port_t *port, unsigned int user_data)
 {
 	struct ccci_smem_port *smem_port =
 		(struct ccci_smem_port *)port->private_data;
@@ -324,7 +324,7 @@ int port_smem_rx_poll(struct port_t *port, unsigned int user_data)
 	return ret;
 }
 
-int port_smem_rx_wakeup(struct port_t *port)
+static int port_smem_rx_wakeup(struct port_t *port)
 {
 	struct ccci_smem_port *smem_port =
 		(struct ccci_smem_port *)port->private_data;
@@ -412,7 +412,7 @@ static struct port_t *find_smem_port_by_user_id(int md_id, int user_id)
 	return port_get_by_minor(md_id, user_id + CCCI_SMEM_MINOR_BASE);
 }
 
-long port_ccb_ioctl(struct port_t *port, unsigned int cmd, unsigned long arg)
+static long port_ccb_ioctl(struct port_t *port, unsigned int cmd, unsigned long arg)
 {
 	int md_id = port->md_id;
 	long ret = 0;
@@ -525,7 +525,7 @@ long port_ccb_ioctl(struct port_t *port, unsigned int cmd, unsigned long arg)
 	return ret;
 }
 
-long port_smem_ioctl(struct port_t *port, unsigned int cmd, unsigned long arg)
+static long port_smem_ioctl(struct port_t *port, unsigned int cmd, unsigned long arg)
 {
 	long ret = 0;
 	int md_id = port->md_id;
@@ -742,7 +742,7 @@ static const struct file_operations smem_dev_fops = {
 
 };
 
-int port_smem_init(struct port_t *port)
+static int port_smem_init(struct port_t *port)
 {
 	struct cdev *dev = NULL;
 	int ret = 0;

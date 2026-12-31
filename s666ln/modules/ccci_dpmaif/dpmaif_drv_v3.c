@@ -807,7 +807,7 @@ void drv3_dpmaif_hw_init_done(void)
 	DPMA_WRITE_AO_DL_NOSRAM(NRL2_DPMAIF_AO_DL_INIT_SET, DPMAIF_DL_INIT_DONE_MASK);
 }
 
-void drv3_dpmaif_md_hw_bus_remap(void)
+static void drv3_dpmaif_md_hw_bus_remap(void)
 {
 	unsigned int value;
 	phys_addr_t md_base_at_ap;

@@ -62,7 +62,7 @@ static struct notifier_block mddp_netdev_notifier __read_mostly = {
 	.notifier_call = mddp_netdev_notify_cb,
 };
 
-void mddp_netdev_notifier_init(void)
+static void mddp_netdev_notifier_init(void)
 {
 	if (register_netdevice_notifier(&mddp_netdev_notifier) == 0)
 		mddp_netdev_notifier_is_init = 1;

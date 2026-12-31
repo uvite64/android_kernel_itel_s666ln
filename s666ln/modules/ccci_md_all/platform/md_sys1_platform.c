@@ -499,7 +499,7 @@ static int md_cd_topclkgen_off(struct ccci_modem *md)
  * 2.wait sequencer done
  * 3.revert mux of sequencer to AOC1.0
  */
-int md1_revert_sequencer_setting(struct ccci_modem *md)
+static int md1_revert_sequencer_setting(struct ccci_modem *md)
 {
 	void __iomem *reg = NULL;
 	int count = 0;
@@ -1157,7 +1157,7 @@ static void md1_post_access_md_reg(struct ccci_modem *md)
 		reg_value);
 }
 
-void md1_pll_init_6739(struct ccci_modem *md)
+static void md1_pll_init_6739(struct ccci_modem *md)
 {
 	struct md_sys1_info *md_info = (struct md_sys1_info *)md->private_data;
 	struct md_pll_reg *md_pll = md_info->md_pll_base;
@@ -1234,7 +1234,7 @@ void md1_pll_init_6739(struct ccci_modem *md)
 	CCCI_BOOTUP_LOG(md->index, TAG, "pll init: end\n");
 }
 
-void md1_pll_init(struct ccci_modem *md)
+static void md1_pll_init(struct ccci_modem *md)
 {
 	struct md_sys1_info *md_info = (struct md_sys1_info *)md->private_data;
 	struct md_pll_reg *md_pll = md_info->md_pll_base;
@@ -1355,7 +1355,7 @@ static int md_cd_vcore_config_old (unsigned int hold_req)
 }
 
 
-int md_cd_vcore_config(unsigned int md_id, unsigned int hold_req)
+static int md_cd_vcore_config(unsigned int md_id, unsigned int hold_req)
 {
 	static int is_hold;
 	int volt_cnt, volt;

@@ -301,7 +301,7 @@ int ccmni_send_pkt(int md_id, int ccmni_idx, void *data, int is_ack)
 	return ret;
 }
 
-int ccmni_napi_poll(int md_id, int ccmni_idx,
+static int ccmni_napi_poll(int md_id, int ccmni_idx,
 	struct napi_struct *napi, int weight)
 {
 	CCCI_ERROR_LOG(md_id, NET,
@@ -596,7 +596,7 @@ static void port_net_md_state_notify(struct port_t *port, unsigned int state)
 	ccmni_ops.md_state_callback(port->md_id, GET_CCMNI_IDX(port), state);
 }
 
-void port_net_md_dump_info(struct port_t *port, unsigned int flag)
+static void port_net_md_dump_info(struct port_t *port, unsigned int flag)
 {
 	if (port == NULL) {
 		CCCI_ERROR_LOG(0, NET, "%s: port==NULL\n", __func__);

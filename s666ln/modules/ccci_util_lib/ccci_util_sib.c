@@ -45,7 +45,7 @@ static ssize_t ccci_sib_read(struct file *file, char __user *buf,
 	return read_len;
 }
 
-unsigned int ccci_sib_poll(struct file *fp, struct poll_table_struct *poll)
+static unsigned int ccci_sib_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	unsigned int *read_ptr;
 	unsigned int read_pos;

@@ -24,7 +24,7 @@
 /* struct work_struct flow_control; */
 /* struct work_struct dtr_status; */
 
-struct usb_function_instance *via_gps_alloc_inst(void)
+static struct usb_function_instance *via_gps_alloc_inst(void)
 {
 	return alloc_inst_rawbulk(RAWBULK_TID_GPS);
 }

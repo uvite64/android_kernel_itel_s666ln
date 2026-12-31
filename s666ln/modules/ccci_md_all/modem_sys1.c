@@ -60,7 +60,7 @@ void ccci_set_spm_md_sleep_cb(bool (*spm_md_sleep_cb)(void))
 }
 EXPORT_SYMBOL(ccci_set_spm_md_sleep_cb);
 
-bool spm_is_md1_sleep_ccci(void)
+static bool spm_is_md1_sleep_ccci(void)
 {
 	struct arm_smccc_res res;
 
@@ -82,7 +82,7 @@ bool spm_is_md1_sleep_ccci(void)
 		return 2; /* not support, no wait */
 }
 
-void ccif_enable_irq(struct ccci_modem *md)
+static void ccif_enable_irq(struct ccci_modem *md)
 {
 	struct md_sys1_info *md_info = (struct md_sys1_info *)md->private_data;
 
@@ -92,7 +92,7 @@ void ccif_enable_irq(struct ccci_modem *md)
 	}
 }
 
-void ccif_disable_irq(struct ccci_modem *md)
+static void ccif_disable_irq(struct ccci_modem *md)
 {
 	struct md_sys1_info *md_info = (struct md_sys1_info *)md->private_data;
 
@@ -102,7 +102,7 @@ void ccif_disable_irq(struct ccci_modem *md)
 	}
 }
 
-void wdt_enable_irq(struct ccci_modem *md)
+static void wdt_enable_irq(struct ccci_modem *md)
 {
 	if (atomic_cmpxchg(&md->wdt_enabled, 0, 1) == 0) {
 		enable_irq(md->md_wdt_irq_id);
@@ -110,7 +110,7 @@ void wdt_enable_irq(struct ccci_modem *md)
 	}
 }
 
-void wdt_disable_irq(struct ccci_modem *md)
+static void wdt_disable_irq(struct ccci_modem *md)
 {
 	if (atomic_cmpxchg(&md->wdt_enabled, 1, 0) == 1) {
 		/*
@@ -1239,7 +1239,7 @@ static void md_cd_sysfs_init(struct ccci_modem *md)
 			ccci_md_attr_parameter.attr.name, ret);
 }
 
-void ccci_hif_cldma_restore_reg(struct ccci_modem *md)
+static void ccci_hif_cldma_restore_reg(struct ccci_modem *md)
 {
 }
 
