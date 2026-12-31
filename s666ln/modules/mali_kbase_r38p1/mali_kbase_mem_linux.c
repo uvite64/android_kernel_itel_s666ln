@@ -740,9 +740,6 @@ unsigned long kbase_mem_evictable_reclaim_count_objects(struct shrinker *s,
 
 #if !IS_ENABLED(CONFIG_MALI_MTK_DEBUG)
 	// avoid to report when shrinking for mtk_iova_dbg_alloc
-	WARN((sc->gfp_mask & __GFP_ATOMIC),
-	     "Shrinkers cannot be called for GFP_ATOMIC allocations. Check kernel mm for problems. gfp_mask==%x\n",
-	     sc->gfp_mask);
 	WARN(in_atomic(),
 	     "Shrinker called whilst in atomic context. The caller must switch to using GFP_ATOMIC or similar. gfp_mask==%x\n",
 	     sc->gfp_mask);
