@@ -127,7 +127,7 @@ static int dvfsrc_get_voltage_sel(struct regulator_dev *rdev)
 		return -EINVAL;
 	}
 
-	pr_debug("X6837-DVFSRC: id=%d dev=%p ret=%d val=%d\n",
+	pr_debug("s666ln-DVFSRC: id=%d dev=%p ret=%d val=%d\n",
 		 id, dvfsrc_dev, ret, val);
 
 	if (ret != 0)

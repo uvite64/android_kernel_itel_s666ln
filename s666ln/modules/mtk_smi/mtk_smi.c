@@ -167,7 +167,7 @@ struct mtk_smi {
 	int			commid;
 	atomic_t		ref_count;
 	atomic_t		api_ref_count;
-	bool			X6837_sys_saved;
+	bool			s666ln_sys_saved;
 };
 
 #define LARB_MAX_COMMON		(2)
@@ -2364,7 +2364,7 @@ static int mtk_smi_larb_sys_suspend_noirq(struct device *dev)
 	if (pm_runtime_status_suspended(dev))
 		return 0;
 
-	larb->smi.X6837_sys_saved = true;
+	larb->smi.s666ln_sys_saved = true;
 	return mtk_smi_larb_suspend(dev);
 }
 
@@ -2372,10 +2372,10 @@ static int mtk_smi_larb_sys_resume_noirq(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 
-	if (!larb->smi.X6837_sys_saved)
+	if (!larb->smi.s666ln_sys_saved)
 		return 0;
 
-	larb->smi.X6837_sys_saved = false;
+	larb->smi.s666ln_sys_saved = false;
 	return mtk_smi_larb_resume(dev);
 }
 #endif
@@ -3292,7 +3292,7 @@ static int mtk_smi_common_sys_suspend_noirq(struct device *dev)
 	if (pm_runtime_status_suspended(dev))
 		return 0;
 
-	common->X6837_sys_saved = true;
+	common->s666ln_sys_saved = true;
 	return mtk_smi_common_suspend(dev);
 }
 
@@ -3300,10 +3300,10 @@ static int mtk_smi_common_sys_resume_noirq(struct device *dev)
 {
 	struct mtk_smi *common = dev_get_drvdata(dev);
 
-	if (!common->X6837_sys_saved)
+	if (!common->s666ln_sys_saved)
 		return 0;
 
-	common->X6837_sys_saved = false;
+	common->s666ln_sys_saved = false;
 	return mtk_smi_common_resume(dev);
 }
 #endif
