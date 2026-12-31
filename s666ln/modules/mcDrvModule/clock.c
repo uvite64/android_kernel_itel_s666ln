@@ -1,4 +1,4 @@
-/* X6837_NO_BOUNDS: 5.10-era vendor code, no UBSAN bounds traps on 6.12 */
+/* s666ln: 5.10-era vendor code, no UBSAN bounds traps on 6.12 */
 #pragma clang diagnostic ignored "-Wpragma-clang-attribute"
 #pragma clang attribute push(__attribute__((no_sanitize("bounds"))), apply_to = function)
 // SPDX-License-Identifier: GPL-2.0
