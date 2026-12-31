@@ -910,7 +910,21 @@ static int ram_config(struct aw_haptic *aw_haptic, int duration)
 		return 0;
 	}
 
-	if ((duration > 0) && (duration < aw_haptic->info.duration_time[0])) {
+	/* Waveform 2 of the RS4 file is silent, so the generic order below
+	 * does not fit it. Use the ranges and exceptions of the stock driver.
+	 */
+	if (aw_haptic->ram_file_num == AW8622X_RS4_RAM_FILE &&
+	    duration >= aw_haptic->info.duration_time[0] &&
+	    (duration < aw_haptic->info.duration_time[2] || duration == 95)) {
+		aw_haptic->activate_mode = AW_RAM_MODE;
+		if (duration < aw_haptic->info.duration_time[1] ||
+		    duration == 65 || duration == 95) {
+			wavseq = 1;
+		} else {
+			wavseq = 5;
+			wavloop = 14;
+		}
+	} else if ((duration > 0) && (duration < aw_haptic->info.duration_time[0])) {
 		wavseq = 3;
 		aw_haptic->activate_mode = AW_RAM_MODE;
 	} else if ((duration >= aw_haptic->info.duration_time[0]) &&
