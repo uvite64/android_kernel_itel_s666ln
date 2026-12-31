@@ -4,7 +4,7 @@
  */
 
 #include <drm/drm_fourcc.h>
-#include "X6837_log.h"
+#include "s666ln_log.h"
 #include <linux/kthread.h>
 #include <linux/wait.h>
 #include <linux/mutex.h>
@@ -29,7 +29,7 @@
 static void mtk_drm_idlemgr_enable_crtc(struct drm_crtc *crtc);
 static void mtk_drm_idlemgr_disable_crtc(struct drm_crtc *crtc);
 
-int X6837_vb_watch;
+int s666ln_vb_watch;
 
 #ifdef SHARE_WROT_SRAM
 static int register_share_sram;
@@ -325,14 +325,14 @@ static void mtk_drm_idlemgr_leave_idle_nolock(struct drm_crtc *crtc)
 
 	mode = mtk_dsi_is_cmd_mode(output_comp);
 	CRTC_MMP_EVENT_START(index, leave_idle, mode, 0);
-	X6837_PR("X6837-VB: leave-idle-nolock begin crtc=%d cmd_mode=%d\n", index, mode);
+	S666LN_PR("s666ln-VB: leave-idle-nolock begin crtc=%d cmd_mode=%d\n", index, mode);
 
 	if (mode)
 		mtk_drm_cmd_mode_leave_idle(crtc);
 	else
 		mtk_drm_vdo_mode_leave_idle(crtc);
 
-	X6837_PR("X6837-VB: leave-idle-nolock end crtc=%d cmd_mode=%d\n", index, mode);
+	S666LN_PR("s666ln-VB: leave-idle-nolock end crtc=%d cmd_mode=%d\n", index, mode);
 	CRTC_MMP_EVENT_END(index, leave_idle, mode, 0);
 }
 
@@ -388,8 +388,8 @@ void mtk_drm_idlemgr_kick(const char *source, struct drm_crtc *crtc,
 		DDPINFO("[LP] kick idle from [%s]\n", source);
 		if (mtk_crtc->esd_ctx)
 			atomic_set(&mtk_crtc->esd_ctx->target_time, 0);
-		X6837_vb_watch = 1;
-		X6837_PR("X6837-VB: idle-leave triggered source=%s crtc=%d\n",
+		s666ln_vb_watch = 1;
+		S666LN_PR("s666ln-VB: idle-leave triggered source=%s crtc=%d\n",
 			source, drm_crtc_index(crtc));
 		mtk_drm_idlemgr_leave_idle_nolock(crtc);
 		idlemgr_ctx->is_idle = 0;
@@ -798,7 +798,7 @@ static void mtk_drm_idlemgr_enable_crtc(struct drm_crtc *crtc)
 	struct mtk_crtc_state *mtk_state = to_mtk_crtc_state(crtc->state);
 
 	DDPINFO("crtc%d do %s+\n", crtc_id, __func__);
-	X6837_PR("X6837-VB: enable-crtc begin crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc begin crtc=%d\n", crtc_id);
 
 	if (mode) {
 		DDPINFO("crtc%d mode:%d bypass exit idle\n", crtc_id, mode);
@@ -807,23 +807,23 @@ static void mtk_drm_idlemgr_enable_crtc(struct drm_crtc *crtc)
 	}
 
 	/* 0. CMDQ power on */
-	X6837_PR("X6837-VB: enable-crtc pre-cmdq-mbox crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc pre-cmdq-mbox crtc=%d\n", crtc_id);
 	cmdq_mbox_enable(mtk_crtc->gce_obj.client[CLIENT_CFG]->chan);
-	X6837_PR("X6837-VB: enable-crtc post-cmdq-mbox crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-cmdq-mbox crtc=%d\n", crtc_id);
 
 	/* 1. power on mtcmos */
-	X6837_PR("X6837-VB: enable-crtc pre-top-clk crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc pre-top-clk crtc=%d\n", crtc_id);
 	mtk_drm_top_clk_prepare_enable(crtc->dev);
-	X6837_PR("X6837-VB: enable-crtc post-top-clk pre-gce-restore crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-top-clk pre-gce-restore crtc=%d\n", crtc_id);
 	mtk_gce_backup_slot_restore(mtk_crtc, __func__);
-	X6837_PR("X6837-VB: enable-crtc post-gce-restore crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-gce-restore crtc=%d\n", crtc_id);
 
 	/* 2. prepare modules would be used in this CRTC */
-	X6837_PR("X6837-VB: enable-crtc pre-connector-enable crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc pre-connector-enable crtc=%d\n", crtc_id);
 	mtk_drm_idlemgr_enable_connector(crtc);
-	X6837_PR("X6837-VB: enable-crtc post-connector pre-ddp-prepare crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-connector pre-ddp-prepare crtc=%d\n", crtc_id);
 	mtk_crtc_ddp_prepare(mtk_crtc);
-	X6837_PR("X6837-VB: enable-crtc post-ddp-prepare crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-ddp-prepare crtc=%d\n", crtc_id);
 
 	//mtk_gce_backup_slot_init(mtk_crtc);
 
@@ -842,17 +842,17 @@ static void mtk_drm_idlemgr_enable_crtc(struct drm_crtc *crtc)
 			(mtk_crtc_is_frame_trigger_mode(crtc)))
 			mtk_crtc_start_event_loop(crtc);
 
-		X6837_PR("X6837-VB: enable-crtc pre-trig-loop crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-VB: enable-crtc pre-trig-loop crtc=%d\n", crtc_id);
 		mtk_crtc_start_trig_loop(crtc);
-		X6837_PR("X6837-VB: enable-crtc post-trig-loop pre-hw-block-ready crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-VB: enable-crtc post-trig-loop pre-hw-block-ready crtc=%d\n", crtc_id);
 		mtk_crtc_hw_block_ready(crtc);
-		X6837_PR("X6837-VB: enable-crtc post-hw-block-ready crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-VB: enable-crtc post-hw-block-ready crtc=%d\n", crtc_id);
 	}
 
 	/* 4. connect path */
-	X6837_PR("X6837-VB: enable-crtc pre-connect-path crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc pre-connect-path crtc=%d\n", crtc_id);
 	mtk_crtc_connect_default_path(mtk_crtc);
-	X6837_PR("X6837-VB: enable-crtc post-connect-path crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-connect-path crtc=%d\n", crtc_id);
 
 #ifdef SHARE_WROT_SRAM
 	if (mtk_drm_helper_get_opt(priv->helper_opt, MTK_DRM_OPT_SHARE_SRAM))
@@ -860,9 +860,9 @@ static void mtk_drm_idlemgr_enable_crtc(struct drm_crtc *crtc)
 #endif
 
 	/* 5. config ddp engine & set dirty for cmd mode */
-	X6837_PR("X6837-VB: enable-crtc pre-config-path crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc pre-config-path crtc=%d\n", crtc_id);
 	mtk_crtc_config_default_path(mtk_crtc);
-	X6837_PR("X6837-VB: enable-crtc post-config-path crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-config-path crtc=%d\n", crtc_id);
 
 	/* 6. conect addon module and config */
 	mtk_crtc_connect_addon_module(crtc);
@@ -895,13 +895,13 @@ static void mtk_drm_idlemgr_enable_crtc(struct drm_crtc *crtc)
 				&en);
 
 	/* 11. set vblank */
-	X6837_PR("X6837-VB: enable-crtc pre-vblank-on crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc pre-vblank-on crtc=%d\n", crtc_id);
 	drm_crtc_vblank_on(crtc);
-	X6837_PR("X6837-VB: enable-crtc post-vblank-on crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc post-vblank-on crtc=%d\n", crtc_id);
 
 	/* 12. enable fake vsync if need */
 	mtk_drm_fake_vsync_switch(crtc, true);
 
-	X6837_PR("X6837-VB: enable-crtc end crtc=%d\n", crtc_id);
+	S666LN_PR("s666ln-VB: enable-crtc end crtc=%d\n", crtc_id);
 	DDPINFO("crtc%d do %s-\n", crtc_id, __func__);
 }

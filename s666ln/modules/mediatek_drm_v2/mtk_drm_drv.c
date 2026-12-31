@@ -6,10 +6,10 @@
 #include <drm/drm_atomic_helper.h>
 #include <linux/vmalloc.h>
 #include <drivers/misc/mediatek/smi/mtk-smi-larb.h>
-#include "X6837_log.h"
-int X6837_log;
-module_param(X6837_log, int, 0644);
-MODULE_PARM_DESC(X6837_log, "print X6837 diagnostic markers (0 = silent)");
+#include "s666ln_log.h"
+int s666ln_log;
+module_param(s666ln_log, int, 0644);
+MODULE_PARM_DESC(s666ln_log, "print s666ln diagnostic markers (0 = silent)");
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/drm_gem.h>
@@ -984,13 +984,13 @@ static void mtk_atomic_doze_finish(struct drm_device *dev,
 	}
 }
 
-int X6837_lk_takeover = 1;
-module_param(X6837_lk_takeover, int, 0644);
-static int X6837_lk_alive = -1;
-static int X6837_lk_alive_ro = -1;
-module_param_named(X6837_lk_alive, X6837_lk_alive_ro, int, 0444);
+int s666ln_lk_takeover = 1;
+module_param(s666ln_lk_takeover, int, 0644);
+static int s666ln_lk_alive = -1;
+static int s666ln_lk_alive_ro = -1;
+module_param_named(s666ln_lk_alive, s666ln_lk_alive_ro, int, 0444);
 
-unsigned int X6837_lk_islcmfound(void)
+unsigned int s666ln_lk_islcmfound(void)
 {
 	struct device_node *chosen_node = of_find_node_by_path("/chosen");
 	struct tag_videolfb *videolfb_tag = NULL;
@@ -1003,15 +1003,15 @@ unsigned int X6837_lk_islcmfound(void)
 	return videolfb_tag ? videolfb_tag->islcmfound : 0;
 }
 
-bool X6837_lk_display_alive(void)
+bool s666ln_lk_display_alive(void)
 {
-	return X6837_lk_alive == 1;
+	return s666ln_lk_alive == 1;
 }
 
-void X6837_lk_set_alive(int alive)
+void s666ln_lk_set_alive(int alive)
 {
-	X6837_lk_alive = alive;
-	X6837_lk_alive_ro = alive;
+	s666ln_lk_alive = alive;
+	s666ln_lk_alive_ro = alive;
 }
 
 static bool mtk_drm_is_enable_from_lk(struct drm_crtc *crtc)
@@ -1021,7 +1021,7 @@ static bool mtk_drm_is_enable_from_lk(struct drm_crtc *crtc)
 #ifndef CONFIG_MTK_DISP_NO_LK
 		return true;
 #else
-		return X6837_lk_display_alive();
+		return s666ln_lk_display_alive();
 #endif
 	return false;
 }
@@ -1495,14 +1495,14 @@ static void mtk_atomic_complete(struct mtk_drm_private *private,
 {
 	struct drm_device *drm = private->drm;
 
-	X6837_PR("X6837-AC: atomic-complete begin state=%px\n", state);
+	S666LN_PR("s666ln-AC: atomic-complete begin state=%px\n", state);
 	if (mtk_atomic_skip_config(state)) {
 		drm_atomic_helper_commit_planes(drm, state,
 			DRM_PLANE_COMMIT_ACTIVE_ONLY);
-		X6837_PR("X6837-AC: atomic-complete end (skip-config)\n");
+		S666LN_PR("s666ln-AC: atomic-complete end (skip-config)\n");
 		return;
 	}
-	X6837_PR("X6837-AC: complete-step wait-for-fences\n");
+	S666LN_PR("s666ln-AC: complete-step wait-for-fences\n");
 	mtk_atomic_wait_for_fences(state);
 
 	/*
@@ -1523,20 +1523,20 @@ static void mtk_atomic_complete(struct mtk_drm_private *private,
 	 * To change the CRTC doze state, call the encorder enable/disable
 	 * directly if the actvie state doesn't change.
 	 */
-	X6837_PR("X6837-AC: complete-step doze-preparation\n");
+	S666LN_PR("s666ln-AC: complete-step doze-preparation\n");
 	mtk_atomic_doze_preparation(drm, state);
 
-	X6837_PR("X6837-AC: complete-step modeset-disables\n");
+	S666LN_PR("s666ln-AC: complete-step modeset-disables\n");
 	drm_atomic_helper_commit_modeset_disables(drm, state);
-	X6837_PR("X6837-AC: complete-step modeset-enables\n");
+	S666LN_PR("s666ln-AC: complete-step modeset-enables\n");
 	drm_atomic_helper_commit_modeset_enables(drm, state);
-	X6837_PR("X6837-AC: complete-step post-modeset-enables\n");
+	S666LN_PR("s666ln-AC: complete-step post-modeset-enables\n");
 
 	mtk_set_first_config(drm, state);
 
-	X6837_PR("X6837-AC: complete-step enable-trig\n");
+	S666LN_PR("s666ln-AC: complete-step enable-trig\n");
 	mtk_drm_enable_trig(drm, state);
-	X6837_PR("X6837-AC: complete-step post-enable-trig\n");
+	S666LN_PR("s666ln-AC: complete-step post-enable-trig\n");
 
 	mtk_atomic_disp_rsz_roi(drm, state);
 
@@ -1544,15 +1544,15 @@ static void mtk_atomic_complete(struct mtk_drm_private *private,
 
 	mtk_atomic_check_plane_sec_state(drm, state);
 
-	X6837_PR("X6837-AC: complete-step mml\n");
+	S666LN_PR("s666ln-AC: complete-step mml\n");
 	mtk_atomic_mml(drm, state);
-	X6837_PR("X6837-AC: complete-step post-mml\n");
+	S666LN_PR("s666ln-AC: complete-step post-mml\n");
 
 	if (!mtk_atomic_skip_plane_update(private, state)) {
-		X6837_PR("X6837-AC: complete-step commit-planes\n");
+		S666LN_PR("s666ln-AC: complete-step commit-planes\n");
 		drm_atomic_helper_commit_planes(drm, state,
 						DRM_PLANE_COMMIT_ACTIVE_ONLY);
-		X6837_PR("X6837-AC: complete-step post-commit-planes\n");
+		S666LN_PR("s666ln-AC: complete-step post-commit-planes\n");
 		drm_atomic_esd_chk_first_enable(drm, state);
 	}
 
@@ -1560,13 +1560,13 @@ static void mtk_atomic_complete(struct mtk_drm_private *private,
 
 	if (!mtk_drm_helper_get_opt(private->helper_opt,
 				    MTK_DRM_OPT_COMMIT_NO_WAIT_VBLANK)) {
-		X6837_PR("X6837-AC: complete-step wait-for-vblanks\n");
+		S666LN_PR("s666ln-AC: complete-step wait-for-vblanks\n");
 		drm_atomic_helper_wait_for_vblanks(drm, state);
-		X6837_PR("X6837-AC: complete-step post-wait-for-vblanks\n");
+		S666LN_PR("s666ln-AC: complete-step post-wait-for-vblanks\n");
 	}
 
 	drm_atomic_helper_cleanup_planes(drm, state);
-	X6837_PR("X6837-AC: atomic-complete end\n");
+	S666LN_PR("s666ln-AC: atomic-complete end\n");
 	drm_atomic_state_put(state);
 }
 
@@ -1586,7 +1586,7 @@ static int mtk_atomic_check(struct drm_device *dev,
 	struct mtk_crtc_state *old_state, *new_state;
 	int i, ret = 0;
 
-	X6837_PR("X6837-AC: atomic-check begin state=%px\n", state);
+	S666LN_PR("s666ln-AC: atomic-check begin state=%px\n", state);
 	ret = drm_atomic_helper_check(dev, state);
 	if (ret)
 		return ret;
@@ -1608,12 +1608,12 @@ static int mtk_atomic_check(struct drm_device *dev,
 		if (ret) {
 			DDPINFO("DRM add conn failed! state:%p, ret:%d\n",
 					state, ret);
-			X6837_PR("X6837-AC: atomic-check end ret=%d (add-conn-fail)\n", ret);
+			S666LN_PR("s666ln-AC: atomic-check end ret=%d (add-conn-fail)\n", ret);
 			return ret;
 		}
 	}
 
-	X6837_PR("X6837-AC: atomic-check end ret=%d\n", ret);
+	S666LN_PR("s666ln-AC: atomic-check end ret=%d\n", ret);
 	return ret;
 }
 
@@ -1627,11 +1627,11 @@ static int mtk_atomic_commit(struct drm_device *drm,
 	int ret, i = 0;
 	int index;
 
-	X6837_PR("X6837-AC: atomic-commit begin async=%d state=%px\n", async, state);
+	S666LN_PR("s666ln-AC: atomic-commit begin async=%d state=%px\n", async, state);
 	DDP_PROFILE("[PROFILE] %s+\n", __func__);
 	ret = drm_atomic_helper_prepare_planes(drm, state);
 	if (ret) {
-		X6837_PR("X6837-AC: atomic-commit end ret=%d (prepare-planes-fail)\n", ret);
+		S666LN_PR("s666ln-AC: atomic-commit end ret=%d (prepare-planes-fail)\n", ret);
 		return ret;
 	}
 
@@ -1724,7 +1724,7 @@ commit_unlock:
 	mutex_unlock(&private->commit.lock);
 	DDP_PROFILE("[PROFILE] %s-\n", __func__);
 
-	X6837_PR("X6837-AC: atomic-commit end ret=0\n");
+	S666LN_PR("s666ln-AC: atomic-commit end ret=0\n");
 	return 0;
 }
 
@@ -4233,13 +4233,13 @@ void mtk_drm_top_clk_prepare_enable(struct drm_device *drm)
 		priv->data->sodi_config(drm, DDP_COMPONENT_ID_MAX, NULL, &en);
 }
 
-static int X6837_top_clk_isr_wait_retries;
-module_param(X6837_top_clk_isr_wait_retries, int, 0644);
-MODULE_PARM_DESC(X6837_top_clk_isr_wait_retries,
+static int s666ln_top_clk_isr_wait_retries;
+module_param(s666ln_top_clk_isr_wait_retries, int, 0644);
+MODULE_PARM_DESC(s666ln_top_clk_isr_wait_retries,
 	"top_isr_ref wait retries (x20-40us); 0 (default) = wait unbounded, like vendor");
-static unsigned long X6837_top_clk_isr_race_hits;
-module_param(X6837_top_clk_isr_race_hits, ulong, 0444);
-MODULE_PARM_DESC(X6837_top_clk_isr_race_hits,
+static unsigned long s666ln_top_clk_isr_race_hits;
+module_param(s666ln_top_clk_isr_race_hits, ulong, 0444);
+MODULE_PARM_DESC(s666ln_top_clk_isr_race_hits,
 	"mtk_drm_top_clk_disable_unprepare() giving up with top_isr_ref still > 0 — count");
 
 void mtk_drm_top_clk_disable_unprepare(struct drm_device *drm)
@@ -4256,8 +4256,8 @@ void mtk_drm_top_clk_disable_unprepare(struct drm_device *drm)
 	atomic_dec(&top_clk_ref);
 	if (atomic_read(&top_clk_ref) == 0) {
 		while (atomic_read(&top_isr_ref) > 0 &&
-		       (X6837_top_clk_isr_wait_retries <= 0 ||
-		        cnt++ < X6837_top_clk_isr_wait_retries)) {
+		       (s666ln_top_clk_isr_wait_retries <= 0 ||
+		        cnt++ < s666ln_top_clk_isr_wait_retries)) {
 			spin_unlock_irqrestore(&top_clk_lock, flags);
 			pr_notice("%s waiting for isr job, %d\n",
 				  __func__, cnt);
@@ -4265,7 +4265,7 @@ void mtk_drm_top_clk_disable_unprepare(struct drm_device *drm)
 			spin_lock_irqsave(&top_clk_lock, flags);
 		}
 		if (atomic_read(&top_isr_ref) > 0) {
-			X6837_top_clk_isr_race_hits++;
+			s666ln_top_clk_isr_race_hits++;
 		}
 		priv->power_state = false;
 	}
@@ -4938,23 +4938,23 @@ int _parse_tag_videolfb(unsigned int *vramsize, phys_addr_t *fb_base,
 			*fps = videolfb_tag->fps;
 			if (*fps == 0)
 				*fps = 6000;
-			DDPMSG("X6837-LK-TAG: fb_base=0x%llx vram=0x%x fps=%d islcmfound=0x%x\n",
+			DDPMSG("s666ln-LK-TAG: fb_base=0x%llx vram=0x%x fps=%d islcmfound=0x%x\n",
 			       (unsigned long long)videolfb_tag->fb_base,
 			       videolfb_tag->vram, videolfb_tag->fps,
 			       videolfb_tag->islcmfound);
 			goto found;
 		} else {
-			DDPMSG("X6837-LK-TAG: atag,videolfb absent\n");
+			DDPMSG("s666ln-LK-TAG: atag,videolfb absent\n");
 			return -1;
 		}
 	} else {
-		DDPMSG("X6837-LK-TAG: /chosen absent\n");
+		DDPMSG("s666ln-LK-TAG: /chosen absent\n");
 		return -1;
 	}
 
 found:
 #ifdef CONFIG_MTK_DISP_NO_LK
-	return X6837_lk_takeover ? 0 : -1;
+	return s666ln_lk_takeover ? 0 : -1;
 #else
 	DDPINFO("[DT][videolfb] fb_base    = 0x%lx\n", (unsigned long)*fb_base);
 	DDPINFO("[DT][videolfb] vram       = 0x%x (%d)\n", *vramsize,
@@ -4997,7 +4997,7 @@ int mtk_drm_get_info_ioctl(struct drm_device *dev, void *data,
 	struct drm_mtk_session_info *info = data;
 	int s_type = MTK_SESSION_TYPE(info->session_id);
 
-	X6837_PR("X6837-RT: get-info-ioctl session_id=0x%08x s_type=%d\n",
+	S666LN_PR("s666ln-RT: get-info-ioctl session_id=0x%08x s_type=%d\n",
 		info->session_id, s_type);
 
 	if (s_type == MTK_SESSION_PRIMARY) {
@@ -5058,7 +5058,7 @@ int mtk_drm_set_ddp_mode(struct drm_device *dev, void *data,
 	int ret = 0;
 	unsigned int *session_mode = data;
 
-	X6837_PR("X6837-RT: set-ddp-mode session_mode=%u\n", *session_mode);
+	S666LN_PR("s666ln-RT: set-ddp-mode session_mode=%u\n", *session_mode);
 
 	ret = mtk_session_set_mode(dev, *session_mode);
 	return ret;
@@ -5578,11 +5578,11 @@ int mtk_drm_fm_lcm_auto_test(struct drm_device *dev, void *data,
 static int mrk_##fn(struct drm_device *dev, void *data, struct drm_file *file_priv) \
 { \
 	int __ret; \
-	X6837_PR("X6837-IOC: enter cmd=0x%08x nr=0x%02x pid=%d name=%s\n", \
+	S666LN_PR("s666ln-IOC: enter cmd=0x%08x nr=0x%02x pid=%d name=%s\n", \
 		(unsigned int)DRM_IOCTL_##IOCTL, (unsigned int)DRM_##IOCTL, \
 		current->pid, #IOCTL); \
 	__ret = fn(dev, data, file_priv); \
-	X6837_PR("X6837-IOC: exit  cmd=0x%08x nr=0x%02x ret=%d pid=%d name=%s\n", \
+	S666LN_PR("s666ln-IOC: exit  cmd=0x%08x nr=0x%02x ret=%d pid=%d name=%s\n", \
 		(unsigned int)DRM_IOCTL_##IOCTL, (unsigned int)DRM_##IOCTL, \
 		__ret, current->pid, #IOCTL); \
 	return __ret; \

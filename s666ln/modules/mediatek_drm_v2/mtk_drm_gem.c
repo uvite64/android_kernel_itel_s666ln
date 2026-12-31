@@ -4,7 +4,7 @@
  */
 
 #include <drm/drm_gem.h>
-#include "X6837_log.h"
+#include "s666ln_log.h"
 MODULE_IMPORT_NS("DMA_BUF");
 #include <drm/drm_gem_dma_helper.h> /* drm_gem_dma_vm_ops, real DMA GEM helper */
 #include <linux/dma-buf.h>
@@ -275,7 +275,7 @@ int mtk_drm_gem_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
 	struct mtk_drm_gem_obj *mtk_gem;
 	int ret;
 
-	X6837_PR("X6837-AC: dumb-create begin w=%u h=%u bpp=%u\n",
+	S666LN_PR("s666ln-AC: dumb-create begin w=%u h=%u bpp=%u\n",
 		args->width, args->height, args->bpp);
 	args->pitch = DIV_ROUND_UP(args->width * args->bpp, 8);
 	args->size = (__u64)args->pitch * (__u64)args->height;
@@ -297,12 +297,12 @@ int mtk_drm_gem_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
 
 	mtk_gem->is_dumb = 1;
 
-	X6837_PR("X6837-AC: dumb-create end ret=0\n");
+	S666LN_PR("s666ln-AC: dumb-create end ret=0\n");
 	return 0;
 
 err_handle_create:
 	mtk_drm_gem_free_object(&mtk_gem->base);
-	X6837_PR("X6837-AC: dumb-create end ret=%d (handle-create-fail)\n", ret);
+	S666LN_PR("s666ln-AC: dumb-create end ret=%d (handle-create-fail)\n", ret);
 	return ret;
 }
 
@@ -313,7 +313,7 @@ int mtk_drm_gem_dumb_map_offset(struct drm_file *file_priv,
 	struct drm_gem_object *obj;
 	int ret;
 
-	X6837_PR("X6837-AC: dumb-map-offset begin handle=%u\n", handle);
+	S666LN_PR("s666ln-AC: dumb-map-offset begin handle=%u\n", handle);
 	obj = drm_gem_object_lookup(file_priv, handle);
 	if (!obj) {
 		DDPPR_ERR("failed to lookup gem object.\n");
@@ -329,7 +329,7 @@ int mtk_drm_gem_dumb_map_offset(struct drm_file *file_priv,
 
 out:
 	drm_gem_object_put(obj);
-	X6837_PR("X6837-AC: dumb-map-offset end ret=%d\n", ret);
+	S666LN_PR("s666ln-AC: dumb-map-offset end ret=%d\n", ret);
 	return ret;
 }
 
@@ -363,15 +363,15 @@ int mtk_drm_gem_mmap_buf(struct drm_gem_object *obj, struct vm_area_struct *vma)
 {
 	int ret;
 
-	X6837_PR("X6837-AC: gem-mmap-buf begin obj=%px size=%zu\n", obj, obj->size);
+	S666LN_PR("s666ln-AC: gem-mmap-buf begin obj=%px size=%zu\n", obj, obj->size);
 	ret = drm_gem_mmap_obj(obj, obj->size, vma);
 	if (ret) {
-		X6837_PR("X6837-AC: gem-mmap-buf end ret=%d (mmap-obj-fail)\n", ret);
+		S666LN_PR("s666ln-AC: gem-mmap-buf end ret=%d (mmap-obj-fail)\n", ret);
 		return ret;
 	}
 
 	ret = mtk_drm_gem_object_mmap(obj, vma);
-	X6837_PR("X6837-AC: gem-mmap-buf end ret=%d\n", ret);
+	S666LN_PR("s666ln-AC: gem-mmap-buf end ret=%d\n", ret);
 	return ret;
 }
 
@@ -480,7 +480,7 @@ mtk_gem_prime_import_sg_table(struct drm_device *dev,
 	dma_addr_t expected, last_iova = 0;
 #endif
 
-	X6837_PR("X6837-AC: gem-prime-import begin dev=%px attach=%px sg=%px\n",
+	S666LN_PR("s666ln-AC: gem-prime-import begin dev=%px attach=%px sg=%px\n",
 		dev, attach, sg);
 	DDPDBG("%s:%d dev:0x%p, attach:0x%p, sg:0x%p +\n",
 			__func__, __LINE__,
@@ -493,7 +493,7 @@ mtk_gem_prime_import_sg_table(struct drm_device *dev,
 		DDPPR_ERR("%s:%d mtk_gem error:0x%p\n",
 				__func__, __LINE__,
 				mtk_gem);
-		X6837_PR("X6837-AC: gem-prime-import end ret=err (gem-init-fail)\n");
+		S666LN_PR("s666ln-AC: gem-prime-import end ret=err (gem-init-fail)\n");
 		return ERR_PTR(PTR_ERR(mtk_gem));
 	}
 
@@ -536,7 +536,7 @@ mtk_gem_prime_import_sg_table(struct drm_device *dev,
 			mtk_gem->size,
 			mtk_gem->sg);
 
-	X6837_PR("X6837-AC: gem-prime-import end ret=0 obj=%px\n", &mtk_gem->base);
+	S666LN_PR("s666ln-AC: gem-prime-import end ret=0 obj=%px\n", &mtk_gem->base);
 	return &mtk_gem->base;
 
 #ifdef IF_ZERO

@@ -7,7 +7,7 @@
 #include <drm/drm_atomic_helper.h>
 #include <linux/vmalloc.h>
 #include <drivers/misc/mediatek/smi/mtk-smi-dbg.h>
-#include "X6837_log.h"
+#include "s666ln_log.h"
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
@@ -2346,7 +2346,7 @@ void clear_dsi_underrun_event(void)
 	dsi_underrun_trigger = 1;
 }
 
-extern int X6837_vb_watch;
+extern int s666ln_vb_watch;
 
 irqreturn_t mtk_dsi_irq_status(int irq, void *dev_id)
 {
@@ -2372,22 +2372,22 @@ irqreturn_t mtk_dsi_irq_status(int irq, void *dev_id)
 	IF_DEBUG_IRQ_TS(find_work,
 		dsi->ddp_comp.ts_works[work_id].irq_time, i)
 
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: dsi-irq enter\n");
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: dsi-irq enter\n");
 	if (mtk_drm_top_clk_isr_get("dsi_irq") == false) {
-		if (X6837_vb_watch)
-			X6837_PR("X6837-VB: dsi-irq clk-gate-fail\n");
+		if (s666ln_vb_watch)
+			S666LN_PR("s666ln-VB: dsi-irq clk-gate-fail\n");
 		DDPIRQ("%s, top clk off\n", __func__);
 		return IRQ_NONE;
 	}
 
 	IF_DEBUG_IRQ_TS(find_work,
 		dsi->ddp_comp.ts_works[work_id].irq_time, i)
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: dsi-irq pre-readl\n");
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: dsi-irq pre-readl\n");
 	status = readl(dsi->regs + DSI_INTSTA);
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: dsi-irq post-readl status=0x%x\n", status);
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: dsi-irq post-readl status=0x%x\n", status);
 	if (!status) {
 		ret = IRQ_NONE;
 		goto out;
@@ -2568,8 +2568,8 @@ irqreturn_t mtk_dsi_irq_status(int irq, void *dev_id)
 	ret = IRQ_HANDLED;
 
 out:
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: dsi-irq exit ret=%d\n", ret);
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: dsi-irq exit ret=%d\n", ret);
 	mtk_drm_top_clk_isr_put("dsi_irq");
 
 	IF_DEBUG_IRQ_TS(find_work,
@@ -2779,7 +2779,7 @@ static void mtk_dsi_exit_ulps(struct mtk_dsi *dsi)
 static int mtk_dsi_stop_vdo_mode(struct mtk_dsi *dsi, void *handle);
 static int mtk_dsi_start_vdo_mode(struct mtk_ddp_comp *comp, void *handle);
 
-static void X6837_lk_panelon_work_fn(struct work_struct *work)
+static void s666ln_lk_panelon_work_fn(struct work_struct *work)
 {
 	static const u8 dcs_exit_sleep = 0x11;
 	static const u8 dcs_display_on = 0x29;
@@ -2794,7 +2794,7 @@ static void X6837_lk_panelon_work_fn(struct work_struct *work)
 	msg.tx_buf[0] = &dcs_exit_sleep;
 	msg.tx_cmd_num = 1;
 	ret = mtk_ddic_dsi_send_cmd(&msg, true);
-	DDPMSG("X6837-LK-PANELON: exit_sleep(0x11) ret=%d\n", ret);
+	DDPMSG("s666ln-LK-PANELON: exit_sleep(0x11) ret=%d\n", ret);
 	if (ret < 0)
 		return;
 
@@ -2802,46 +2802,46 @@ static void X6837_lk_panelon_work_fn(struct work_struct *work)
 
 	msg.tx_buf[0] = &dcs_display_on;
 	ret = mtk_ddic_dsi_send_cmd(&msg, true);
-	DDPMSG("X6837-LK-PANELON: display_on(0x29) ret=%d\n", ret);
+	DDPMSG("s666ln-LK-PANELON: display_on(0x29) ret=%d\n", ret);
 	if (ret < 0)
 		return;
 
 	msleep(20);
 	ret = mtk_disp_notifier_call_chain(MTK_DISP_EVENT_LK_PANEL_ON, NULL);
-	DDPMSG("X6837-LK-PANELON: notified LK_PANEL_ON ret=%d\n", ret);
+	DDPMSG("s666ln-LK-PANELON: notified LK_PANEL_ON ret=%d\n", ret);
 }
-static DECLARE_DELAYED_WORK(X6837_lk_panelon_work, X6837_lk_panelon_work_fn);
+static DECLARE_DELAYED_WORK(s666ln_lk_panelon_work, s666ln_lk_panelon_work_fn);
 
-static int X6837_lk_panelon;
-static int X6837_lk_panelon_delay_ms = 2000;
-module_param(X6837_lk_panelon_delay_ms, int, 0644);
-module_param(X6837_lk_panelon, int, 0644);
-static bool X6837_lk_panel_pending;
+static int s666ln_lk_panelon;
+static int s666ln_lk_panelon_delay_ms = 2000;
+module_param(s666ln_lk_panelon_delay_ms, int, 0644);
+module_param(s666ln_lk_panelon, int, 0644);
+static bool s666ln_lk_panel_pending;
 
-static int X6837_lk_recycle;
-static int X6837_lk_recycle_delay_ms = 700;
-module_param(X6837_lk_recycle, int, 0644);
-module_param(X6837_lk_recycle_delay_ms, int, 0644);
-static bool X6837_lk_recycle_pending;
-static struct mtk_dsi *X6837_lk_recycle_dsi;
-static bool X6837_lk_esd_hold_flag;
+static int s666ln_lk_recycle;
+static int s666ln_lk_recycle_delay_ms = 700;
+module_param(s666ln_lk_recycle, int, 0644);
+module_param(s666ln_lk_recycle_delay_ms, int, 0644);
+static bool s666ln_lk_recycle_pending;
+static struct mtk_dsi *s666ln_lk_recycle_dsi;
+static bool s666ln_lk_esd_hold_flag;
 
 bool mtk_dsi_lk_esd_hold(void)
 {
-	return READ_ONCE(X6837_lk_esd_hold_flag);
+	return READ_ONCE(s666ln_lk_esd_hold_flag);
 }
 
-static void X6837_lk_recycle_work_fn(struct work_struct *work)
+static void s666ln_lk_recycle_work_fn(struct work_struct *work)
 {
-	struct mtk_dsi *dsi = X6837_lk_recycle_dsi;
+	struct mtk_dsi *dsi = s666ln_lk_recycle_dsi;
 	struct drm_crtc *crtc;
 	struct mtk_drm_crtc *mtk_crtc;
 	struct mtk_drm_private *priv;
 	int ret;
 
 	if (!dsi || !dsi->encoder.crtc) {
-		DDPMSG("X6837-LK-RECYCLE: no crtc, skip\n");
-		WRITE_ONCE(X6837_lk_esd_hold_flag, false);
+		DDPMSG("s666ln-LK-RECYCLE: no crtc, skip\n");
+		WRITE_ONCE(s666ln_lk_esd_hold_flag, false);
 		return;
 	}
 	crtc = dsi->encoder.crtc;
@@ -2850,22 +2850,22 @@ static void X6837_lk_recycle_work_fn(struct work_struct *work)
 
 	mutex_lock(&priv->commit.lock);
 	DDP_MUTEX_LOCK(&mtk_crtc->lock, __func__, __LINE__);
-	DDPMSG("X6837-LK-RECYCLE: start, crtc enabled=%d output_en=%d clk_refcnt=%d\n",
+	DDPMSG("s666ln-LK-RECYCLE: start, crtc enabled=%d output_en=%d clk_refcnt=%d\n",
 	       mtk_crtc->enabled, dsi->output_en, dsi->clk_refcnt);
 	if (dsi->panel) {
-		DDPMSG("X6837-LK-RECYCLE: drm panel flags prepared=%d enabled=%d -> 1/1 (LK state)\n",
+		DDPMSG("s666ln-LK-RECYCLE: drm panel flags prepared=%d enabled=%d -> 1/1 (LK state)\n",
 		       dsi->panel->prepared, dsi->panel->enabled);
 		dsi->panel->prepared = true;
 		dsi->panel->enabled = true;
 	}
 	ret = mtk_drm_esd_recover(crtc);
-	DDPMSG("X6837-LK-RECYCLE: done ret=%d, crtc enabled=%d output_en=%d clk_refcnt=%d\n",
+	DDPMSG("s666ln-LK-RECYCLE: done ret=%d, crtc enabled=%d output_en=%d clk_refcnt=%d\n",
 	       ret, mtk_crtc->enabled, dsi->output_en, dsi->clk_refcnt);
-	WRITE_ONCE(X6837_lk_esd_hold_flag, false);
+	WRITE_ONCE(s666ln_lk_esd_hold_flag, false);
 	DDP_MUTEX_UNLOCK(&mtk_crtc->lock, __func__, __LINE__);
 	mutex_unlock(&priv->commit.lock);
 }
-static DECLARE_DELAYED_WORK(X6837_lk_recycle_work, X6837_lk_recycle_work_fn);
+static DECLARE_DELAYED_WORK(s666ln_lk_recycle_work, s666ln_lk_recycle_work_fn);
 
 static void mipi_dsi_dcs_write_gce2(struct mtk_dsi *dsi, struct cmdq_pkt *dummy,
 					  const void *data, size_t len);
@@ -3786,37 +3786,37 @@ static void check_panel_connection(struct drm_crtc *crtc, struct mtk_dsi *dsi)
 	}
 }
 
-static struct mtk_dsi *X6837_pendclr_dsi;
+static struct mtk_dsi *s666ln_pendclr_dsi;
 
-static int X6837_dsi_pm_event(struct notifier_block *nb,
+static int s666ln_dsi_pm_event(struct notifier_block *nb,
 				unsigned long event, void *unused)
 {
-	struct mtk_dsi *dsi = READ_ONCE(X6837_pendclr_dsi);
+	struct mtk_dsi *dsi = READ_ONCE(s666ln_pendclr_dsi);
 
 	if (event != PM_SUSPEND_PREPARE || !dsi)
 		return NOTIFY_DONE;
 
 	if (dsi->pending_switch) {
 		dsi->pending_switch = false;
-		DDPMSG("X6837-DSI-PENDCLR: stale pending_switch cleared on suspend entry, next enable runs full panel init\n");
+		DDPMSG("s666ln-DSI-PENDCLR: stale pending_switch cleared on suspend entry, next enable runs full panel init\n");
 	}
 	return NOTIFY_DONE;
 }
 
-static struct notifier_block X6837_dsi_pm_nb = {
-	.notifier_call = X6837_dsi_pm_event,
+static struct notifier_block s666ln_dsi_pm_nb = {
+	.notifier_call = s666ln_dsi_pm_event,
 };
 
-static void X6837_dsi_pendclr_arm(struct mtk_dsi *dsi)
+static void s666ln_dsi_pendclr_arm(struct mtk_dsi *dsi)
 {
 	static bool armed;
 
 	if (armed || dsi->is_slave)
 		return;
 	armed = true;
-	WRITE_ONCE(X6837_pendclr_dsi, dsi);
-	register_pm_notifier(&X6837_dsi_pm_nb);
-	DDPMSG("X6837-DSI-PENDCLR: armed\n");
+	WRITE_ONCE(s666ln_pendclr_dsi, dsi);
+	register_pm_notifier(&s666ln_dsi_pm_nb);
+	DDPMSG("s666ln-DSI-PENDCLR: armed\n");
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
@@ -3833,30 +3833,30 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
 
 	DDPINFO("%s +\n", __func__);
 
-	X6837_dsi_pendclr_arm(dsi);
+	s666ln_dsi_pendclr_arm(dsi);
 
-	DDPMSG("X6837-NOLK-ENABLE: called, output_en=%d force=%d pending=%d doze=%d->%d scen=0x%llx\n",
+	DDPMSG("s666ln-NOLK-ENABLE: called, output_en=%d force=%d pending=%d doze=%d->%d scen=0x%llx\n",
 		dsi->output_en, force_lcm_update, dsi->pending_switch,
 		dsi->doze_enabled, new_doze_state,
 		(unsigned long long)mtk_state->prop_val[CRTC_PROP_USER_SCEN]);
 
 	if (dsi->output_en) {
-		if (!X6837_lk_recycle)
-			WRITE_ONCE(X6837_lk_esd_hold_flag, false);
-		if (X6837_lk_recycle && X6837_lk_recycle_pending) {
-			X6837_lk_recycle_pending = false;
-			X6837_lk_panel_pending = false;
-			X6837_lk_recycle_dsi = dsi;
-			DDPMSG("X6837-LK-RECYCLE: scheduling full display cycle in %d ms\n",
-			       X6837_lk_recycle_delay_ms);
-			schedule_delayed_work(&X6837_lk_recycle_work,
-					      msecs_to_jiffies(X6837_lk_recycle_delay_ms));
+		if (!s666ln_lk_recycle)
+			WRITE_ONCE(s666ln_lk_esd_hold_flag, false);
+		if (s666ln_lk_recycle && s666ln_lk_recycle_pending) {
+			s666ln_lk_recycle_pending = false;
+			s666ln_lk_panel_pending = false;
+			s666ln_lk_recycle_dsi = dsi;
+			DDPMSG("s666ln-LK-RECYCLE: scheduling full display cycle in %d ms\n",
+			       s666ln_lk_recycle_delay_ms);
+			schedule_delayed_work(&s666ln_lk_recycle_work,
+					      msecs_to_jiffies(s666ln_lk_recycle_delay_ms));
 		}
-		if (X6837_lk_panelon && X6837_lk_panel_pending && dsi->panel) {
-			X6837_lk_panel_pending = false;
-			DDPMSG("X6837-LK-PANELON: scheduling panel display-on after takeover\n");
-			schedule_delayed_work(&X6837_lk_panelon_work,
-					      msecs_to_jiffies(X6837_lk_panelon_delay_ms));
+		if (s666ln_lk_panelon && s666ln_lk_panel_pending && dsi->panel) {
+			s666ln_lk_panel_pending = false;
+			DDPMSG("s666ln-LK-PANELON: scheduling panel display-on after takeover\n");
+			schedule_delayed_work(&s666ln_lk_panelon_work,
+					      msecs_to_jiffies(s666ln_lk_panelon_delay_ms));
 		}
 		if (mtk_dsi_doze_status_change(dsi)) {
 			mtk_dsi_pre_cmd(dsi, crtc);
@@ -4146,8 +4146,8 @@ static bool mtk_dsi_encoder_mode_fixup(struct drm_encoder *encoder,
 				       const struct drm_display_mode *mode,
 				       struct drm_display_mode *adjusted_mode)
 {
-	X6837_PR("X6837-AC: dsi-mode-fixup begin encoder=%d\n", encoder->base.id);
-	X6837_PR("X6837-AC: dsi-mode-fixup end ret=true\n");
+	S666LN_PR("s666ln-AC: dsi-mode-fixup begin encoder=%d\n", encoder->base.id);
+	S666LN_PR("s666ln-AC: dsi-mode-fixup end ret=true\n");
 	return true;
 }
 
@@ -4173,11 +4173,11 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
-	X6837_PR("X6837-AC: dsi-mode-set begin encoder=%d\n", encoder->base.id);
+	S666LN_PR("s666ln-AC: dsi-mode-set begin encoder=%d\n", encoder->base.id);
 	mtk_dsi_mode_set(dsi, adjusted);
 	if (dsi->slave_dsi)
 		mtk_dsi_mode_set(dsi->slave_dsi, adjusted);
-	X6837_PR("X6837-AC: dsi-mode-set end\n");
+	S666LN_PR("s666ln-AC: dsi-mode-set end\n");
 }
 
 static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
@@ -4188,7 +4188,7 @@ static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
 	int index = drm_crtc_index(crtc);
 	int data = MTK_DISP_BLANK_POWERDOWN;
 
-	X6837_PR("X6837-AC: dsi-encoder-disable begin crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: dsi-encoder-disable begin crtc=%d\n", index);
 	CRTC_MMP_EVENT_START(index, dsi_suspend,
 			(unsigned long)crtc, index);
 
@@ -4213,7 +4213,7 @@ static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
 		mtk_disp_sub_notifier_call_chain(MTK_DISP_EVENT_BLANK,
 					&data);
 
-	X6837_PR("X6837-AC: dsi-encoder-disable end crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: dsi-encoder-disable end crtc=%d\n", index);
 	CRTC_MMP_EVENT_END(index, dsi_suspend,
 			(unsigned long)dsi->output_en, 0);
 }
@@ -4240,7 +4240,7 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 	int index = drm_crtc_index(crtc);
 	int data = MTK_DISP_BLANK_UNBLANK;
 
-	X6837_PR("X6837-AC: dsi-encoder-enable begin crtc=%d comp_id=%d\n",
+	S666LN_PR("s666ln-AC: dsi-encoder-enable begin crtc=%d comp_id=%d\n",
 		index, comp->id);
 	CRTC_MMP_EVENT_START(index, dsi_resume,
 			(unsigned long)crtc, index);
@@ -4262,9 +4262,9 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 	if (is_bdg_supported())
 		mtk_output_bdg_enable(dsi, false);
 
-	X6837_PR("X6837-AC: dsi-encoder-enable step pre-output-dsi-enable\n");
+	S666LN_PR("s666ln-AC: dsi-encoder-enable step pre-output-dsi-enable\n");
 	mtk_output_dsi_enable(dsi, false);
-	X6837_PR("X6837-AC: dsi-encoder-enable step post-output-dsi-enable\n");
+	S666LN_PR("s666ln-AC: dsi-encoder-enable step post-output-dsi-enable\n");
 	DDPINFO("%s-\n", __func__);
 
 	if (comp->id == DDP_COMPONENT_DSI0) {
@@ -4283,7 +4283,7 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 		DDP_PROFILE("[PROFILE] %s after notify end\n", __func__);
 	}
 
-	X6837_PR("X6837-AC: dsi-encoder-enable end crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: dsi-encoder-enable end crtc=%d\n", index);
 	CRTC_MMP_EVENT_END(index, dsi_resume,
 			(unsigned long)dsi->output_en, 0);
 }
@@ -4291,9 +4291,9 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 static enum drm_connector_status
 mtk_dsi_connector_detect(struct drm_connector *connector, bool force)
 {
-	X6837_PR("X6837-AC: dsi-connector-detect begin conn=%d force=%d\n",
+	S666LN_PR("s666ln-AC: dsi-connector-detect begin conn=%d force=%d\n",
 		connector->base.id, force);
-	X6837_PR("X6837-AC: dsi-connector-detect end ret=connected\n");
+	S666LN_PR("s666ln-AC: dsi-connector-detect end ret=connected\n");
 	return connector_status_connected;
 }
 
@@ -4339,8 +4339,8 @@ static int mtk_dsi_connector_set_property(struct drm_connector *connector,
 				   struct drm_property *property,
 				   uint64_t val)
 {
-	X6837_PR("X6837-AC: dsi-set-prop begin conn=%d\n", connector->base.id);
-	X6837_PR("X6837-AC: dsi-set-prop end ret=0\n");
+	S666LN_PR("s666ln-AC: dsi-set-prop begin conn=%d\n", connector->base.id);
+	S666LN_PR("s666ln-AC: dsi-set-prop end ret=0\n");
 	return 0;
 }
 static int mtk_dsi_connector_get_property(struct drm_connector *connector,
@@ -4351,17 +4351,17 @@ static int mtk_dsi_connector_get_property(struct drm_connector *connector,
 	struct mtk_dsi *dsi = connector_to_dsi(connector);
 	int i;
 
-	X6837_PR("X6837-AC: dsi-get-prop begin conn=%d\n", connector->base.id);
+	S666LN_PR("s666ln-AC: dsi-get-prop begin conn=%d\n", connector->base.id);
 	for (i = 0; i < CONNECTOR_PROP_MAX; i++) {
 		if (dsi->connector_property[i] == property) {
 			*val = dsi->prop_val[i];
 			DDPINFO("get property:%s %lld\n", property->name, *val);
-			X6837_PR("X6837-AC: dsi-get-prop end ret=0\n");
+			S666LN_PR("s666ln-AC: dsi-get-prop end ret=0\n");
 			return 0;
 		}
 	}
 
-	X6837_PR("X6837-AC: dsi-get-prop end ret=-EINVAL\n");
+	S666LN_PR("s666ln-AC: dsi-get-prop end ret=-EINVAL\n");
 	return -EINVAL;
 }
 
@@ -4370,10 +4370,10 @@ static int mtk_dsi_connector_get_modes(struct drm_connector *connector)
 	struct mtk_dsi *dsi = connector_to_dsi(connector);
 	int ret;
 
-	X6837_PR("X6837-AC: dsi-get-modes begin conn=%d panel=%px\n",
+	S666LN_PR("s666ln-AC: dsi-get-modes begin conn=%d panel=%px\n",
 		connector->base.id, dsi->panel);
 	ret = drm_panel_get_modes(dsi->panel, connector);
-	X6837_PR("X6837-AC: dsi-get-modes end ret=%d\n", ret);
+	S666LN_PR("s666ln-AC: dsi-get-modes end ret=%d\n", ret);
 	return ret;
 }
 
@@ -4386,7 +4386,7 @@ static int mtk_dsi_atomic_check(struct drm_encoder *encoder,
 		container_of(conn_state->crtc, struct mtk_drm_crtc, base);
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
-	X6837_PR("X6837-AC: dsi-atomic-check begin encoder=%d\n", encoder->base.id);
+	S666LN_PR("s666ln-AC: dsi-atomic-check begin encoder=%d\n", encoder->base.id);
 	if (mtk_crtc->bpc != 10) {	/* no MIPI_DSI_FMT_RGB101010 in kernel-5.10 */
 		switch (dsi->format) {
 		case MIPI_DSI_FMT_RGB565:
@@ -4402,7 +4402,7 @@ static int mtk_dsi_atomic_check(struct drm_encoder *encoder,
 			break;
 		}
 	}
-	X6837_PR("X6837-AC: dsi-atomic-check end ret=0\n");
+	S666LN_PR("s666ln-AC: dsi-atomic-check end ret=0\n");
 	return 0;
 }
 
@@ -9916,10 +9916,10 @@ static const struct of_device_id mtk_dsi_of_match[] = {
 };
 
 #ifdef CONFIG_MTK_DISP_NO_LK
-static int X6837_lk_panelon_early;
-module_param(X6837_lk_panelon_early, int, 0644);
+static int s666ln_lk_panelon_early;
+module_param(s666ln_lk_panelon_early, int, 0644);
 
-static void X6837_lk_dcs_early(struct mtk_dsi *dsi, u8 cmd)
+static void s666ln_lk_dcs_early(struct mtk_dsi *dsi, u8 cmd)
 {
 	struct mipi_dsi_msg msg;
 
@@ -9931,7 +9931,7 @@ static void X6837_lk_dcs_early(struct mtk_dsi *dsi, u8 cmd)
 	mtk_dsi_vm_cmdq(dsi, &msg, NULL);
 }
 
-static void X6837_hwdump(const char *tag, phys_addr_t pa, void __iomem *base, u32 len)
+static void s666ln_hwdump(const char *tag, phys_addr_t pa, void __iomem *base, u32 len)
 {
 	void __iomem *m = base;
 	u32 i;
@@ -9941,48 +9941,48 @@ static void X6837_hwdump(const char *tag, phys_addr_t pa, void __iomem *base, u3
 	if (!m)
 		return;
 	for (i = 0; i < len; i += 16)
-		pr_info("X6837-HW %s %08llx: %08x %08x %08x %08x\n", tag,
+		pr_info("s666ln-HW %s %08llx: %08x %08x %08x %08x\n", tag,
 			(unsigned long long)(pa + i), readl(m + i), readl(m + i + 4),
 			readl(m + i + 8), readl(m + i + 12));
 	if (!base)
 		iounmap(m);
 }
 
-static void __iomem *X6837_dump_dsi_regs;
-static void X6837_hwdump_late_fn(struct work_struct *w)
+static void __iomem *s666ln_dump_dsi_regs;
+static void s666ln_hwdump_late_fn(struct work_struct *w)
 {
-	X6837_hwdump("LATE-MIPITX", 0x11f60000, NULL, 0x100);
-	X6837_hwdump("LATE-DSI", 0x14013000, X6837_dump_dsi_regs, 0x200);
-	X6837_hwdump("LATE-DSCW", 0x14012000, NULL, 0x80);
-	X6837_hwdump("LATE-OVL0", 0x14005000, NULL, 0x100);
-	X6837_hwdump("LATE-RDMA0", 0x14007000, NULL, 0x100);
+	s666ln_hwdump("LATE-MIPITX", 0x11f60000, NULL, 0x100);
+	s666ln_hwdump("LATE-DSI", 0x14013000, s666ln_dump_dsi_regs, 0x200);
+	s666ln_hwdump("LATE-DSCW", 0x14012000, NULL, 0x80);
+	s666ln_hwdump("LATE-OVL0", 0x14005000, NULL, 0x100);
+	s666ln_hwdump("LATE-RDMA0", 0x14007000, NULL, 0x100);
 }
-static DECLARE_DELAYED_WORK(X6837_hwdump_late, X6837_hwdump_late_fn);
+static DECLARE_DELAYED_WORK(s666ln_hwdump_late, s666ln_hwdump_late_fn);
 
-static void X6837_lk_probe_check(struct mtk_dsi *dsi, struct device *dev)
+static void s666ln_lk_probe_check(struct mtk_dsi *dsi, struct device *dev)
 {
-	X6837_dump_dsi_regs = dsi->regs;
-	schedule_delayed_work(&X6837_hwdump_late, msecs_to_jiffies(8000));
-	X6837_hwdump("MIPITX", 0x11f60000, NULL, 0x100);
-	X6837_hwdump("DSI", 0x14013000, dsi->regs, 0x200);
-	X6837_hwdump("DSCW", 0x14012000, NULL, 0x80);
-	X6837_hwdump("MMSYS", 0x14000000, NULL, 0x100);
-	X6837_hwdump("MUTEX", 0x14001000, NULL, 0x80);
+	s666ln_dump_dsi_regs = dsi->regs;
+	schedule_delayed_work(&s666ln_hwdump_late, msecs_to_jiffies(8000));
+	s666ln_hwdump("MIPITX", 0x11f60000, NULL, 0x100);
+	s666ln_hwdump("DSI", 0x14013000, dsi->regs, 0x200);
+	s666ln_hwdump("DSCW", 0x14012000, NULL, 0x80);
+	s666ln_hwdump("MMSYS", 0x14000000, NULL, 0x100);
+	s666ln_hwdump("MUTEX", 0x14001000, NULL, 0x80);
 	unsigned int alias = mtk_ddp_comp_get_alias(dsi->ddp_comp.id);
-	unsigned int found = X6837_lk_islcmfound();
+	unsigned int found = s666ln_lk_islcmfound();
 	u32 start, lccon, intsta;
 	bool alive;
 	int ret;
 
-	if (!X6837_lk_takeover) {
-		X6837_lk_set_alive(0);
+	if (!s666ln_lk_takeover) {
+		s666ln_lk_set_alive(0);
 		return;
 	}
 	if (disp_helper_get_stage() != DISP_HELPER_STAGE_NORMAL ||
 	    !(found & BIT(alias))) {
-		DDPMSG("X6837-LK-TAKEOVER: islcmfound=0x%x alias=%u -> cold init\n",
+		DDPMSG("s666ln-LK-TAKEOVER: islcmfound=0x%x alias=%u -> cold init\n",
 		       found, alias);
-		X6837_lk_set_alive(0);
+		s666ln_lk_set_alive(0);
 		return;
 	}
 
@@ -9992,10 +9992,10 @@ static void X6837_lk_probe_check(struct mtk_dsi *dsi, struct device *dev)
 	start = readl(dsi->regs + DSI_START);
 	lccon = readl(dsi->regs + DSI_PHY_LCCON);
 	alive = !ret && (start & BIT(0)) && (lccon & LC_HS_TX_EN);
-	DDPMSG("X6837-LK-TAKEOVER: islcmfound=0x%x DSI_START=0x%x LCCON=0x%x INTSTA=0x%x -> %s\n",
+	DDPMSG("s666ln-LK-TAKEOVER: islcmfound=0x%x DSI_START=0x%x LCCON=0x%x INTSTA=0x%x -> %s\n",
 	       found, start, lccon, intsta, alive ? "take over" : "cold init");
 	if (!alive) {
-		X6837_lk_set_alive(0);
+		s666ln_lk_set_alive(0);
 		return;
 	}
 
@@ -10012,16 +10012,16 @@ static void X6837_lk_probe_check(struct mtk_dsi *dsi, struct device *dev)
 	dsi->clk_refcnt = 1;
 	if (dsi->ext && dsi->ext->is_connected == -1)
 		dsi->ext->is_connected = found & BIT(alias);
-	X6837_lk_set_alive(1);
-	X6837_lk_panel_pending = true;
-	X6837_lk_recycle_pending = true;
-	WRITE_ONCE(X6837_lk_esd_hold_flag, !!X6837_lk_recycle);
+	s666ln_lk_set_alive(1);
+	s666ln_lk_panel_pending = true;
+	s666ln_lk_recycle_pending = true;
+	WRITE_ONCE(s666ln_lk_esd_hold_flag, !!s666ln_lk_recycle);
 
-	if (X6837_lk_panelon_early) {
-		X6837_lk_dcs_early(dsi, 0x11);
+	if (s666ln_lk_panelon_early) {
+		s666ln_lk_dcs_early(dsi, 0x11);
 		msleep(120);				/* datasheet-mandated pause before display_on */
-		X6837_lk_dcs_early(dsi, 0x29);
-		DDPMSG("X6837-LK-PANELON-EARLY: DCS 0x11+0x29 sent on takeover\n");
+		s666ln_lk_dcs_early(dsi, 0x29);
+		DDPMSG("s666ln-LK-PANELON-EARLY: DCS 0x11+0x29 sent on takeover\n");
 	}
 }
 #endif
@@ -10180,9 +10180,9 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	pm_runtime_enable(dev);
 
 #ifdef CONFIG_MTK_DISP_NO_LK
-	DDPMSG("X6837-NOLK-PROBE: NO_LK build, LK assumption block skipped\n");
+	DDPMSG("s666ln-NOLK-PROBE: NO_LK build, LK assumption block skipped\n");
 #else
-	DDPMSG("X6837-NOLK-PROBE: legacy build, LK assumption block active\n");
+	DDPMSG("s666ln-NOLK-PROBE: legacy build, LK assumption block active\n");
 #endif
 
 #ifndef CONFIG_MTK_DISP_NO_LK
@@ -10214,7 +10214,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		if (dsi->ext && dsi->ext->is_connected == -1)
 			dsi->ext->is_connected = panel_connection_from_atag() & BIT(alias);
 #else
-		X6837_lk_probe_check(dsi, dev);
+		s666ln_lk_probe_check(dsi, dev);
 #endif
 	}
 

@@ -315,7 +315,7 @@ static int mtk_leds_brightness_resend(const char *name)
 	return level;
 }
 
-static int X6837_bl_resend_notify(struct notifier_block *nb, unsigned long event, void *data)
+static int s666ln_bl_resend_notify(struct notifier_block *nb, unsigned long event, void *data)
 {
 	if (event != MTK_DISP_EVENT_LK_PANEL_ON)
 		return NOTIFY_DONE;
@@ -323,8 +323,8 @@ static int X6837_bl_resend_notify(struct notifier_block *nb, unsigned long event
 	return NOTIFY_OK;
 }
 
-static struct notifier_block X6837_bl_resend_nb = {
-	.notifier_call = X6837_bl_resend_notify,
+static struct notifier_block s666ln_bl_resend_nb = {
+	.notifier_call = s666ln_bl_resend_notify,
 };
 
 static int mtk_set_brightness(struct led_classdev *led_cdev,
@@ -582,7 +582,7 @@ static int __init mtk_leds_init(void)
 		goto err;
 	}
 
-	mtk_disp_notifier_register("leds_mtk", &X6837_bl_resend_nb);
+	mtk_disp_notifier_register("leds_mtk", &s666ln_bl_resend_nb);
 
 	pr_info("init end ---");
 	return 0;
@@ -595,7 +595,7 @@ static int __init mtk_leds_init(void)
 
 static void __exit mtk_leds_exit(void)
 {
-	mtk_disp_notifier_unregister(&X6837_bl_resend_nb);
+	mtk_disp_notifier_unregister(&s666ln_bl_resend_nb);
 	kfree(leds_info);
 	leds_info = NULL;
 }

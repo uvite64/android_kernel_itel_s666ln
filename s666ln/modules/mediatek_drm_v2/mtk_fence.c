@@ -19,9 +19,9 @@
 #include "mtk_sync.h"
 #include <linux/moduleparam.h>
 #include <drivers/gpu/drm/mediatek/mediatek_v2/mtk_fence.h>
-unsigned long X6837_pf_time_fix;
-module_param(X6837_pf_time_fix, ulong, 0444);
-MODULE_PARM_DESC(X6837_pf_time_fix, "present fence timestamps replaced by ktime_get()");
+unsigned long s666ln_pf_time_fix;
+module_param(s666ln_pf_time_fix, ulong, 0444);
+MODULE_PARM_DESC(s666ln_pf_time_fix, "present fence timestamps replaced by ktime_get()");
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_session.h"
 #include "mtk_drm_plane.h"
@@ -551,13 +551,13 @@ int mtk_release_present_fence(unsigned int session_id, unsigned int fence_idx, k
 	mtk_drm_trace_begin("present_fence_rel:%s-%d",
 		mtk_fence_session_mode_spy(session_id), fence_idx);
 	{
-		static ktime_t X6837_last_pf_time;
+		static ktime_t s666ln_last_pf_time;
 
-		if (time == 0 || time == X6837_last_pf_time) {
+		if (time == 0 || time == s666ln_last_pf_time) {
 			time = ktime_get();
-			X6837_pf_time_fix++;
+			s666ln_pf_time_fix++;
 		}
-		X6837_last_pf_time = time;
+		s666ln_last_pf_time = time;
 	}
 	mtk_sync_timeline_inc(layer_info->timeline, fence_increment, time);
 	DDPFENCE("RL+/%s%d/T%d/id%d\n",
@@ -790,46 +790,46 @@ int mtk_fence_convert_input_to_fence_layer_info(
  * @buf struct @fb_overlay_buffer
  * @return struct @mtk_fence_buf_info
  */
-unsigned long X6837_fence_timeout_fired;
-module_param(X6837_fence_timeout_fired, ulong, 0444);
-MODULE_PARM_DESC(X6837_fence_timeout_fired, "layer fences force-released by kernel timeout");
-unsigned int X6837_fence_timeout_ms = 500;
-module_param(X6837_fence_timeout_ms, uint, 0644);
-MODULE_PARM_DESC(X6837_fence_timeout_ms, "layer fence timeout in ms, 0 = disabled");
+unsigned long s666ln_fence_timeout_fired;
+module_param(s666ln_fence_timeout_fired, ulong, 0444);
+MODULE_PARM_DESC(s666ln_fence_timeout_fired, "layer fences force-released by kernel timeout");
+unsigned int s666ln_fence_timeout_ms = 500;
+module_param(s666ln_fence_timeout_ms, uint, 0644);
+MODULE_PARM_DESC(s666ln_fence_timeout_ms, "layer fence timeout in ms, 0 = disabled");
 
-struct X6837_fence_wd {
+struct s666ln_fence_wd {
 	struct delayed_work work;
 	unsigned int session_id;
 	unsigned int layer_id;
 	bool inited;
 };
-static struct X6837_fence_wd X6837_fence_wd_tbl[MTK_TIMELINE_COUNT];
-unsigned long X6837_empty_commit_jiffies;
-unsigned int X6837_wd_window_ms = 3000;
-module_param(X6837_wd_window_ms, uint, 0644);
-MODULE_PARM_DESC(X6837_wd_window_ms, "fence timeouts armed only within this window after an empty commit");
-unsigned long X6837_wd_gated;
-module_param(X6837_wd_gated, ulong, 0444);
-MODULE_PARM_DESC(X6837_wd_gated, "fence timeout firings suppressed by the empty-commit gate");
+static struct s666ln_fence_wd s666ln_fence_wd_tbl[MTK_TIMELINE_COUNT];
+unsigned long s666ln_empty_commit_jiffies;
+unsigned int s666ln_wd_window_ms = 3000;
+module_param(s666ln_wd_window_ms, uint, 0644);
+MODULE_PARM_DESC(s666ln_wd_window_ms, "fence timeouts armed only within this window after an empty commit");
+unsigned long s666ln_wd_gated;
+module_param(s666ln_wd_gated, ulong, 0444);
+MODULE_PARM_DESC(s666ln_wd_gated, "fence timeout firings suppressed by the empty-commit gate");
 
-static inline bool X6837_wd_armed(void)
+static inline bool s666ln_wd_armed(void)
 {
-	return X6837_empty_commit_jiffies &&
-	       time_before(jiffies, X6837_empty_commit_jiffies +
-				    msecs_to_jiffies(X6837_wd_window_ms));
+	return s666ln_empty_commit_jiffies &&
+	       time_before(jiffies, s666ln_empty_commit_jiffies +
+				    msecs_to_jiffies(s666ln_wd_window_ms));
 }
 
-static void X6837_fence_wd_fn(struct work_struct *w)
+static void s666ln_fence_wd_fn(struct work_struct *w)
 {
-	struct X6837_fence_wd *wd = container_of(to_delayed_work(w),
-						    struct X6837_fence_wd, work);
+	struct s666ln_fence_wd *wd = container_of(to_delayed_work(w),
+						    struct s666ln_fence_wd, work);
 	struct mtk_fence_info *li = _disp_sync_get_sync_info(wd->session_id, wd->layer_id);
 	unsigned int target, cur;
 
 	if (!li || !li->timeline)
 		return;
-	if (!X6837_wd_armed()) {
-		X6837_wd_gated++;
+	if (!s666ln_wd_armed()) {
+		s666ln_wd_gated++;
 		return;
 	}
 	mutex_lock(&li->sync_lock);
@@ -837,39 +837,39 @@ static void X6837_fence_wd_fn(struct work_struct *w)
 	cur = li->timeline->value;
 	mutex_unlock(&li->sync_lock);
 	if (cur < target) {
-		X6837_empty_commit_jiffies = jiffies;
-		X6837_fence_timeout_fired++;
-		if ((X6837_fence_timeout_fired & 0xf) == 1)
-			pr_notice("X6837-FENCEWD: L%u timeline %u < fence_idx %u — force release (n=%lu)\n",
-				  wd->layer_id, cur, target, X6837_fence_timeout_fired);
+		s666ln_empty_commit_jiffies = jiffies;
+		s666ln_fence_timeout_fired++;
+		if ((s666ln_fence_timeout_fired & 0xf) == 1)
+			pr_notice("s666ln-FENCEWD: L%u timeline %u < fence_idx %u — force release (n=%lu)\n",
+				  wd->layer_id, cur, target, s666ln_fence_timeout_fired);
 		mtk_release_fence(wd->session_id, wd->layer_id, target);
 	}
 }
 
-static void X6837_fence_wd_kick(unsigned int session_id, unsigned int layer_id);
-void X6837_fence_wd_kick_all(unsigned int session_id)
+static void s666ln_fence_wd_kick(unsigned int session_id, unsigned int layer_id);
+void s666ln_fence_wd_kick_all(unsigned int session_id)
 {
 	unsigned int i;
 
-	X6837_empty_commit_jiffies = jiffies;
+	s666ln_empty_commit_jiffies = jiffies;
 	for (i = 0; i < MTK_TIMELINE_OUTPUT_TIMELINE_ID; i++)
-		X6837_fence_wd_kick(session_id, i);
+		s666ln_fence_wd_kick(session_id, i);
 }
 
-static void X6837_fence_wd_kick(unsigned int session_id, unsigned int layer_id)
+static void s666ln_fence_wd_kick(unsigned int session_id, unsigned int layer_id)
 {
-	struct X6837_fence_wd *wd;
+	struct s666ln_fence_wd *wd;
 
-	if (!X6837_fence_timeout_ms || layer_id >= MTK_TIMELINE_COUNT)
+	if (!s666ln_fence_timeout_ms || layer_id >= MTK_TIMELINE_COUNT)
 		return;
-	wd = &X6837_fence_wd_tbl[layer_id];
+	wd = &s666ln_fence_wd_tbl[layer_id];
 	if (!wd->inited) {
-		INIT_DELAYED_WORK(&wd->work, X6837_fence_wd_fn);
+		INIT_DELAYED_WORK(&wd->work, s666ln_fence_wd_fn);
 		wd->inited = true;
 	}
 	wd->session_id = session_id;
 	wd->layer_id = layer_id;
-	mod_delayed_work(system_wq, &wd->work, msecs_to_jiffies(X6837_fence_timeout_ms));
+	mod_delayed_work(system_wq, &wd->work, msecs_to_jiffies(s666ln_fence_timeout_ms));
 }
 
 struct mtk_fence_buf_info *mtk_fence_prepare_buf(struct drm_device *dev,
@@ -913,7 +913,7 @@ struct mtk_fence_buf_info *mtk_fence_prepare_buf(struct drm_device *dev,
 	mutex_unlock(&(layer_info->sync_lock));
 
 	ret = mtk_sync_fence_create(layer_info->timeline, &data);
-	X6837_fence_wd_kick(session_id, timeline_id);
+	s666ln_fence_wd_kick(session_id, timeline_id);
 	if (ret != 0) {
 		/* Does this really happened? */
 		DDPPR_ERR("%s%d,layer%d create Fence Object failed ret=%d!\n",

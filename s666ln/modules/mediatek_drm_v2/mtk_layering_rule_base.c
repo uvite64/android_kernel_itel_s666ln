@@ -31,11 +31,11 @@
 #include <mt-plat/mtk_meminfo.h>
 #endif
 #include "mtk_layering_rule.h"
-unsigned long X6837_lr_jiffies;
-unsigned long X6837_lr_calls;
-int X6837_lr_layers;
-int X6837_lr_pid;
-unsigned int X6837_lr_last_hrt_idx;
+unsigned long s666ln_lr_jiffies;
+unsigned long s666ln_lr_calls;
+int s666ln_lr_layers;
+int s666ln_lr_pid;
+unsigned int s666ln_lr_last_hrt_idx;
 #include "mtk_drm_drv.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_plane.h"
@@ -3075,15 +3075,15 @@ static int layering_rule_start(struct drm_mtk_layering_info *disp_info_user,
 	    layering_info.layer_num[HRT_PRIMARY] > 0)
 		g_hrt_valid = true;
 
-	X6837_lr_jiffies = jiffies;
-	X6837_lr_calls++;
-	X6837_lr_layers = layering_info.layer_num[HRT_PRIMARY];
-	X6837_lr_pid = task_pid_nr(current);
+	s666ln_lr_jiffies = jiffies;
+	s666ln_lr_calls++;
+	s666ln_lr_layers = layering_info.layer_num[HRT_PRIMARY];
+	s666ln_lr_pid = task_pid_nr(current);
 
 	l_rule_info->hrt_idx++;
 	if (l_rule_info->hrt_idx == 0xffffffff)
 		l_rule_info->hrt_idx = 0;
-	X6837_lr_last_hrt_idx = l_rule_info->hrt_idx;
+	s666ln_lr_last_hrt_idx = l_rule_info->hrt_idx;
 
 	l_rule_ops->copy_hrt_bound_table(&layering_info,
 		0, g_emi_bound_table, dev);

@@ -7,64 +7,64 @@
 #include <linux/vmalloc.h>
 
 #include <linux/moduleparam.h>
-unsigned long X6837_cpu_calls;
-module_param(X6837_cpu_calls, ulong, 0444);
-MODULE_PARM_DESC(X6837_cpu_calls, "entries into mtk_drm_crtc_plane_update");
-unsigned long X6837_cpu_skipcfg;
-module_param(X6837_cpu_skipcfg, ulong, 0444);
-MODULE_PARM_DESC(X6837_cpu_skipcfg, "of those, with CRTC_PROP_SKIP_CONFIG set");
-unsigned long X6837_cpu_noenable;
-module_param(X6837_cpu_noenable, ulong, 0444);
-MODULE_PARM_DESC(X6837_cpu_noenable, "of those, with pending.enable == 0");
-unsigned long X6837_cpu_passed;
-module_param(X6837_cpu_passed, ulong, 0444);
-MODULE_PARM_DESC(X6837_cpu_passed, "of those, that reached the configuration body");
-unsigned long X6837_rif_calls;
-module_param(X6837_rif_calls, ulong, 0444);
-MODULE_PARM_DESC(X6837_rif_calls, "entries into mtk_crtc_release_input_layer_fence");
-unsigned long X6837_lostid_recovered;
-module_param(X6837_lostid_recovered, ulong, 0444);
-MODULE_PARM_DESC(X6837_lostid_recovered, "lost LYE_IDX commits recovered via last valid lyeblob");
-unsigned long X6837_lostid_released;
-module_param(X6837_lostid_released, ulong, 0444);
-MODULE_PARM_DESC(X6837_lostid_released, "lost LYE_IDX commits where all layer fences were force-released");
-unsigned long X6837_lostid_pf;
-module_param(X6837_lostid_pf, ulong, 0444);
-MODULE_PARM_DESC(X6837_lostid_pf, "lost LYE_IDX commits where present fences were force-released");
-unsigned long X6837_emptycb_pf;
-module_param(X6837_emptycb_pf, ulong, 0444);
-MODULE_PARM_DESC(X6837_emptycb_pf, "empty-commit cmdq callbacks where present fences were caught up");
-unsigned long X6837_emptycb_layers;
-module_param(X6837_emptycb_layers, ulong, 0444);
-MODULE_PARM_DESC(X6837_emptycb_layers, "empty-commit cmdq callbacks where all layer fences were released");
-unsigned long X6837_lostid_skipped;
-module_param(X6837_lostid_skipped, ulong, 0444);
-MODULE_PARM_DESC(X6837_lostid_skipped, "lost LYE_IDX commits with no valid lyeblob to fall back on");
-unsigned long X6837_fencefix_resync;
-module_param(X6837_fencefix_resync, ulong, 0444);
-MODULE_PARM_DESC(X6837_fencefix_resync, "times cur_fence <= slot last_fence (resynced)");
-unsigned long X6837_rif_pwroff;
-module_param(X6837_rif_pwroff, ulong, 0444);
-MODULE_PARM_DESC(X6837_rif_pwroff, "of those, early-returned on power_state == false");
+unsigned long s666ln_cpu_calls;
+module_param(s666ln_cpu_calls, ulong, 0444);
+MODULE_PARM_DESC(s666ln_cpu_calls, "entries into mtk_drm_crtc_plane_update");
+unsigned long s666ln_cpu_skipcfg;
+module_param(s666ln_cpu_skipcfg, ulong, 0444);
+MODULE_PARM_DESC(s666ln_cpu_skipcfg, "of those, with CRTC_PROP_SKIP_CONFIG set");
+unsigned long s666ln_cpu_noenable;
+module_param(s666ln_cpu_noenable, ulong, 0444);
+MODULE_PARM_DESC(s666ln_cpu_noenable, "of those, with pending.enable == 0");
+unsigned long s666ln_cpu_passed;
+module_param(s666ln_cpu_passed, ulong, 0444);
+MODULE_PARM_DESC(s666ln_cpu_passed, "of those, that reached the configuration body");
+unsigned long s666ln_rif_calls;
+module_param(s666ln_rif_calls, ulong, 0444);
+MODULE_PARM_DESC(s666ln_rif_calls, "entries into mtk_crtc_release_input_layer_fence");
+unsigned long s666ln_lostid_recovered;
+module_param(s666ln_lostid_recovered, ulong, 0444);
+MODULE_PARM_DESC(s666ln_lostid_recovered, "lost LYE_IDX commits recovered via last valid lyeblob");
+unsigned long s666ln_lostid_released;
+module_param(s666ln_lostid_released, ulong, 0444);
+MODULE_PARM_DESC(s666ln_lostid_released, "lost LYE_IDX commits where all layer fences were force-released");
+unsigned long s666ln_lostid_pf;
+module_param(s666ln_lostid_pf, ulong, 0444);
+MODULE_PARM_DESC(s666ln_lostid_pf, "lost LYE_IDX commits where present fences were force-released");
+unsigned long s666ln_emptycb_pf;
+module_param(s666ln_emptycb_pf, ulong, 0444);
+MODULE_PARM_DESC(s666ln_emptycb_pf, "empty-commit cmdq callbacks where present fences were caught up");
+unsigned long s666ln_emptycb_layers;
+module_param(s666ln_emptycb_layers, ulong, 0444);
+MODULE_PARM_DESC(s666ln_emptycb_layers, "empty-commit cmdq callbacks where all layer fences were released");
+unsigned long s666ln_lostid_skipped;
+module_param(s666ln_lostid_skipped, ulong, 0444);
+MODULE_PARM_DESC(s666ln_lostid_skipped, "lost LYE_IDX commits with no valid lyeblob to fall back on");
+unsigned long s666ln_fencefix_resync;
+module_param(s666ln_fencefix_resync, ulong, 0444);
+MODULE_PARM_DESC(s666ln_fencefix_resync, "times cur_fence <= slot last_fence (resynced)");
+unsigned long s666ln_rif_pwroff;
+module_param(s666ln_rif_pwroff, ulong, 0444);
+MODULE_PARM_DESC(s666ln_rif_pwroff, "of those, early-returned on power_state == false");
 
-unsigned long X6837_rif_release_when_off = 1;
-module_param(X6837_rif_release_when_off, ulong, 0644);
-MODULE_PARM_DESC(X6837_rif_release_when_off,
+unsigned long s666ln_rif_release_when_off = 1;
+module_param(s666ln_rif_release_when_off, ulong, 0644);
+MODULE_PARM_DESC(s666ln_rif_release_when_off,
 	"release layer fences even when power_state == false (1) or vendor early-return (0)");
-unsigned long X6837_rif_forced;
-module_param(X6837_rif_forced, ulong, 0444);
-MODULE_PARM_DESC(X6837_rif_forced, "fence releases done while power_state == false");
-unsigned long X6837_rif_last_fence;
-module_param(X6837_rif_last_fence, ulong, 0444);
-MODULE_PARM_DESC(X6837_rif_last_fence, "layer0 fence_idx from last non-early-return call");
-unsigned long X6837_rif_last_sub;
-module_param(X6837_rif_last_sub, ulong, 0444);
-MODULE_PARM_DESC(X6837_rif_last_sub, "layer0 subtractor from last non-early-return call");
-unsigned long X6837_rif_last_rel;
-module_param(X6837_rif_last_rel, ulong, 0444);
-MODULE_PARM_DESC(X6837_rif_last_rel, "layer0 (fence_idx - subtractor) from last non-early-return call");
+unsigned long s666ln_rif_forced;
+module_param(s666ln_rif_forced, ulong, 0444);
+MODULE_PARM_DESC(s666ln_rif_forced, "fence releases done while power_state == false");
+unsigned long s666ln_rif_last_fence;
+module_param(s666ln_rif_last_fence, ulong, 0444);
+MODULE_PARM_DESC(s666ln_rif_last_fence, "layer0 fence_idx from last non-early-return call");
+unsigned long s666ln_rif_last_sub;
+module_param(s666ln_rif_last_sub, ulong, 0444);
+MODULE_PARM_DESC(s666ln_rif_last_sub, "layer0 subtractor from last non-early-return call");
+unsigned long s666ln_rif_last_rel;
+module_param(s666ln_rif_last_rel, ulong, 0444);
+MODULE_PARM_DESC(s666ln_rif_last_rel, "layer0 (fence_idx - subtractor) from last non-early-return call");
 
-#include "X6837_log.h"
+#include "s666ln_log.h"
 #include <asm/barrier.h>
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
@@ -104,11 +104,11 @@ MODULE_PARM_DESC(X6837_rif_last_rel, "layer0 (fence_idx - subtractor) from last 
 #include <drivers/gpu/drm/mediatek/mediatek_v2/mtk_writeback.h>
 #include <linux/workqueue.h>
 #include <drivers/gpu/drm/mediatek/mediatek_v2/mtk_fence.h>
-extern unsigned long X6837_lr_jiffies, X6837_lr_calls;
-extern int X6837_lr_layers, X6837_lr_pid;
-extern unsigned int X6837_lr_last_hrt_idx;
-void X6837_fence_wd_kick_all(unsigned int session_id);
-static void X6837_pf_wd_kick(struct drm_device *dev, unsigned int idx, bool sf);
+extern unsigned long s666ln_lr_jiffies, s666ln_lr_calls;
+extern int s666ln_lr_layers, s666ln_lr_pid;
+extern unsigned int s666ln_lr_last_hrt_idx;
+void s666ln_fence_wd_kick_all(unsigned int session_id);
+static void s666ln_pf_wd_kick(struct drm_device *dev, unsigned int idx, bool sf);
 #include "mtk_sync.h"
 #include "mtk_drm_session.h"
 #include <drivers/gpu/drm/mediatek/mediatek_v2/mtk_dump.h>
@@ -233,7 +233,7 @@ static void mtk_drm_crtc_reset(struct drm_crtc *crtc)
 {
 	struct mtk_crtc_state *state;
 
-	X6837_PR("X6837-AC: crtc-reset begin crtc=%d\n", drm_crtc_index(crtc));
+	S666LN_PR("s666ln-AC: crtc-reset begin crtc=%d\n", drm_crtc_index(crtc));
 	if (crtc->state) {
 		__drm_atomic_helper_crtc_destroy_state(crtc->state);
 
@@ -242,14 +242,14 @@ static void mtk_drm_crtc_reset(struct drm_crtc *crtc)
 	} else {
 		state = kzalloc(sizeof(*state), GFP_KERNEL);
 		if (!state) {
-			X6837_PR("X6837-AC: crtc-reset end (alloc-fail)\n");
+			S666LN_PR("s666ln-AC: crtc-reset end (alloc-fail)\n");
 			return;
 		}
 		crtc->state = &state->base;
 	}
 
 	state->base.crtc = crtc;
-	X6837_PR("X6837-AC: crtc-reset end\n");
+	S666LN_PR("s666ln-AC: crtc-reset end\n");
 }
 
 static int mtk_drm_wait_blank(struct mtk_drm_crtc *mtk_crtc,
@@ -711,17 +711,17 @@ mtk_drm_crtc_duplicate_state(struct drm_crtc *crtc)
 {
 	struct mtk_crtc_state *state, *old_state;
 
-	X6837_PR("X6837-AC: crtc-dup-state begin crtc=%px\n", crtc);
+	S666LN_PR("s666ln-AC: crtc-dup-state begin crtc=%px\n", crtc);
 	state = kzalloc(sizeof(*state), GFP_KERNEL);
 	if (!state) {
-		X6837_PR("X6837-AC: crtc-dup-state end ret=NULL (alloc-fail)\n");
+		S666LN_PR("s666ln-AC: crtc-dup-state end ret=NULL (alloc-fail)\n");
 		return NULL;
 	}
 
 	if (!crtc) {
 		DDPPR_ERR("NULL crtc\n");
 		kfree(state);
-		X6837_PR("X6837-AC: crtc-dup-state end ret=NULL (null-crtc)\n");
+		S666LN_PR("s666ln-AC: crtc-dup-state end ret=NULL (null-crtc)\n");
 		return NULL;
 	}
 
@@ -750,7 +750,7 @@ mtk_drm_crtc_duplicate_state(struct drm_crtc *crtc)
 			old_state->prop_val[CRTC_PROP_PRES_FENCE_IDX];
 	}
 
-	X6837_PR("X6837-AC: crtc-dup-state end ret=%px\n", &state->base);
+	S666LN_PR("s666ln-AC: crtc-dup-state end ret=%px\n", &state->base);
 	return &state->base;
 }
 
@@ -759,12 +759,12 @@ static void mtk_drm_crtc_destroy_state(struct drm_crtc *crtc,
 {
 	struct mtk_crtc_state *s;
 
-	X6837_PR("X6837-AC: crtc-destroy-state begin crtc=%d\n", drm_crtc_index(crtc));
+	S666LN_PR("s666ln-AC: crtc-destroy-state begin crtc=%d\n", drm_crtc_index(crtc));
 	s = to_mtk_crtc_state(state);
 
 	__drm_atomic_helper_crtc_destroy_state(state);
 	kfree(s);
-	X6837_PR("X6837-AC: crtc-destroy-state end\n");
+	S666LN_PR("s666ln-AC: crtc-destroy-state end\n");
 }
 
 static int mtk_drm_crtc_set_property(struct drm_crtc *crtc,
@@ -779,9 +779,9 @@ static int mtk_drm_crtc_set_property(struct drm_crtc *crtc,
 	int ret = 0;
 	int i;
 
-	X6837_PR("X6837-AC: crtc-set-prop begin crtc=%d prop=%s\n", index, property->name);
+	S666LN_PR("s666ln-AC: crtc-set-prop begin crtc=%d prop=%s\n", index, property->name);
 	if (index < 0) {
-		X6837_PR("X6837-AC: crtc-set-prop end ret=-EINVAL (bad-index)\n");
+		S666LN_PR("s666ln-AC: crtc-set-prop end ret=-EINVAL (bad-index)\n");
 		return -EINVAL;
 	}
 
@@ -791,14 +791,14 @@ static int mtk_drm_crtc_set_property(struct drm_crtc *crtc,
 			DDPINFO("crtc:%d set property:%s %d\n",
 					index, property->name,
 					(unsigned int)val);
-			X6837_PR("X6837-AC: crtc-set-prop end ret=%d\n", ret);
+			S666LN_PR("s666ln-AC: crtc-set-prop end ret=%d\n", ret);
 			return ret;
 		}
 	}
 
 	DDPPR_ERR("fail to set property:%s %d\n", property->name,
 		  (unsigned int)val);
-	X6837_PR("X6837-AC: crtc-set-prop end ret=-EINVAL (not-found)\n");
+	S666LN_PR("s666ln-AC: crtc-set-prop end ret=-EINVAL (not-found)\n");
 	return -EINVAL;
 }
 
@@ -814,23 +814,23 @@ static int mtk_drm_crtc_get_property(struct drm_crtc *crtc,
 	int index = drm_crtc_index(crtc);
 	int i;
 
-	X6837_PR("X6837-AC: crtc-get-prop begin crtc=%d prop=%s\n", index, property->name);
+	S666LN_PR("s666ln-AC: crtc-get-prop begin crtc=%d prop=%s\n", index, property->name);
 	if (index < 0) {
 		DDPPR_ERR("%s invalid crtc index\n", __func__);
-		X6837_PR("X6837-AC: crtc-get-prop end ret=-EINVAL (bad-index)\n");
+		S666LN_PR("s666ln-AC: crtc-get-prop end ret=-EINVAL (bad-index)\n");
 		return -EINVAL;
 	}
 	for (i = 0; i < CRTC_PROP_MAX; i++) {
 		if (private->crtc_property[index][i] == property) {
 			*val = crtc_state->prop_val[i];
 			DDPINFO("get property:%s %lld\n", property->name, *val);
-			X6837_PR("X6837-AC: crtc-get-prop end ret=%d\n", ret);
+			S666LN_PR("s666ln-AC: crtc-get-prop end ret=%d\n", ret);
 			return ret;
 		}
 	}
 
 	DDPPR_ERR("fail to get property:%s %p\n", property->name, val);
-	X6837_PR("X6837-AC: crtc-get-prop end ret=-EINVAL (not-found)\n");
+	S666LN_PR("s666ln-AC: crtc-get-prop end ret=-EINVAL (not-found)\n");
 	return -EINVAL;
 }
 
@@ -882,9 +882,9 @@ static bool mtk_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 				    const struct drm_display_mode *mode,
 				    struct drm_display_mode *adjusted_mode)
 {
-	X6837_PR("X6837-AC: crtc-mode-fixup begin crtc=%d\n", drm_crtc_index(crtc));
+	S666LN_PR("s666ln-AC: crtc-mode-fixup begin crtc=%d\n", drm_crtc_index(crtc));
 	/* Nothing to do here, but this callback is mandatory. */
-	X6837_PR("X6837-AC: crtc-mode-fixup end ret=true\n");
+	S666LN_PR("s666ln-AC: crtc-mode-fixup end ret=true\n");
 	return true;
 }
 
@@ -892,14 +892,14 @@ static void mtk_drm_crtc_mode_set_nofb(struct drm_crtc *crtc)
 {
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 
-	X6837_PR("X6837-AC: crtc-mode-set-nofb begin crtc=%d w=%d h=%d\n",
+	S666LN_PR("s666ln-AC: crtc-mode-set-nofb begin crtc=%d w=%d h=%d\n",
 		drm_crtc_index(crtc), crtc->mode.hdisplay, crtc->mode.vdisplay);
 	state->pending_width = crtc->mode.hdisplay;
 	state->pending_height = crtc->mode.vdisplay;
 	state->pending_vrefresh = drm_mode_vrefresh(&crtc->mode);
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending_config = true;
-	X6837_PR("X6837-AC: crtc-mode-set-nofb end\n");
+	S666LN_PR("s666ln-AC: crtc-mode-set-nofb end\n");
 }
 
 static int mtk_crtc_enable_vblank_thread(void *data)
@@ -928,8 +928,8 @@ static int mtk_crtc_enable_vblank_thread(void *data)
 	return 0;
 }
 
-static int X6837_skip_enable_vblank;
-module_param(X6837_skip_enable_vblank, int, 0444);
+static int s666ln_skip_enable_vblank;
+module_param(s666ln_skip_enable_vblank, int, 0444);
 
 int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 {
@@ -939,11 +939,11 @@ int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(priv->crtc[pipe]);
 	struct mtk_ddp_comp *comp = mtk_crtc_get_comp(&mtk_crtc->base, 0, 0);
 
-	X6837_PR("X6837-RT: enable-vblank pipe=%u enabled=%d\n", pipe, mtk_crtc->enabled);
-	X6837_PR("X6837-AC: crtc-enable-vblank begin pipe=%u\n", pipe);
-	if (X6837_skip_enable_vblank) {
-		X6837_PR("X6837-VB: enable-vblank SKIPPED (skip=1) pipe=%u\n", pipe);
-		X6837_PR("X6837-AC: crtc-enable-vblank end ret=0 (skip=1)\n");
+	S666LN_PR("s666ln-RT: enable-vblank pipe=%u enabled=%d\n", pipe, mtk_crtc->enabled);
+	S666LN_PR("s666ln-AC: crtc-enable-vblank begin pipe=%u\n", pipe);
+	if (s666ln_skip_enable_vblank) {
+		S666LN_PR("s666ln-VB: enable-vblank SKIPPED (skip=1) pipe=%u\n", pipe);
+		S666LN_PR("s666ln-AC: crtc-enable-vblank end ret=0 (skip=1)\n");
 		return 0;
 	}
 	mtk_crtc->vblank_en = 1;
@@ -951,7 +951,7 @@ int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	if (!mtk_crtc->enabled) {
 		CRTC_MMP_MARK(pipe, enable_vblank, 0xFFFFFFFF,
 			0xFFFFFFFF);
-		X6837_PR("X6837-AC: crtc-enable-vblank end ret=0 (not-enabled)\n");
+		S666LN_PR("s666ln-AC: crtc-enable-vblank end ret=0 (not-enabled)\n");
 		return 0;
 	}
 
@@ -968,7 +968,7 @@ int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	CRTC_MMP_MARK(pipe, enable_vblank, (unsigned long)comp,
 			(unsigned long)&mtk_crtc->base);
 
-	X6837_PR("X6837-AC: crtc-enable-vblank end ret=0\n");
+	S666LN_PR("s666ln-AC: crtc-enable-vblank end ret=0\n");
 	return 0;
 }
 
@@ -1366,14 +1366,14 @@ void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(priv->crtc[pipe]);
 	struct mtk_ddp_comp *comp = mtk_crtc_get_comp(&mtk_crtc->base, 0, 0);
 
-	X6837_PR("X6837-AC: crtc-disable-vblank begin pipe=%u\n", pipe);
+	S666LN_PR("s666ln-AC: crtc-disable-vblank begin pipe=%u\n", pipe);
 	DDPINFO("%s\n", __func__);
 
 	mtk_crtc->vblank_en = 0;
 
 	CRTC_MMP_MARK(pipe, disable_vblank, (unsigned long)comp,
 			(unsigned long)&mtk_crtc->base);
-	X6837_PR("X6837-AC: crtc-disable-vblank end\n");
+	S666LN_PR("s666ln-AC: crtc-disable-vblank end\n");
 }
 
 bool mtk_crtc_get_vblank_timestamp(struct drm_crtc *crtc,
@@ -1383,9 +1383,9 @@ bool mtk_crtc_get_vblank_timestamp(struct drm_crtc *crtc,
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	X6837_PR("X6837-AC: crtc-vblank-ts begin crtc=%d\n", drm_crtc_index(crtc));
+	S666LN_PR("s666ln-AC: crtc-vblank-ts begin crtc=%d\n", drm_crtc_index(crtc));
 	*vblank_time = timespec64_to_ktime(mtk_crtc->vblank_time);
-	X6837_PR("X6837-AC: crtc-vblank-ts end ret=true\n");
+	S666LN_PR("s666ln-AC: crtc-vblank-ts end ret=true\n");
 	return true;
 }
 
@@ -3793,7 +3793,7 @@ static void mtk_crtc_frame_buffer_release(struct drm_crtc *crtc,
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 
 #ifdef CONFIG_MTK_DISP_NO_LK
-	if (!X6837_lk_display_alive())
+	if (!s666ln_lk_display_alive())
 		return;
 #endif
 
@@ -3872,12 +3872,12 @@ static void mtk_crtc_update_ddp_state(struct drm_crtc *crtc,
 				for (li = 0; li < mc->layer_nr; li++)
 					if (mc->planes[li].base.state && mc->planes[li].base.state->fb)
 						fbn++;
-				pr_notice("X6837-EMPTY: commit pid=%d comm=%s lye=%u pf=%u planes_fb=%d/%u active=%d | last LR: %ums ago pid=%d layers=%d hrt_idx=%u calls=%lu\n",
+				pr_notice("s666ln-EMPTY: commit pid=%d comm=%s lye=%u pf=%u planes_fb=%d/%u active=%d | last LR: %ums ago pid=%d layers=%d hrt_idx=%u calls=%lu\n",
 					task_pid_nr(current), current->comm, prop_lye_idx,
 					crtc_state->prop_val[CRTC_PROP_PRES_FENCE_IDX], fbn, mc->layer_nr,
 					crtc->state->active,
-					jiffies_to_msecs(jiffies - X6837_lr_jiffies), X6837_lr_pid,
-					X6837_lr_layers, X6837_lr_last_hrt_idx, X6837_lr_calls);
+					jiffies_to_msecs(jiffies - s666ln_lr_jiffies), s666ln_lr_pid,
+					s666ln_lr_layers, s666ln_lr_last_hrt_idx, s666ln_lr_calls);
 			}
 			if (index == 0 && crtc->state->active) {
 				list_for_each_entry(it, &mtk_drm->lyeblob_head, list)
@@ -3885,14 +3885,14 @@ static void mtk_crtc_update_ddp_state(struct drm_crtc *crtc,
 						last = it;
 			}
 			if (!last) {
-				X6837_lostid_skipped++;
+				s666ln_lostid_skipped++;
 				break;
 			}
-			X6837_lostid_recovered++;
-			if ((X6837_lostid_recovered & 0x1f) == 1)
-				pr_notice("X6837-LOSTID: recovered prop=%u using lye_idx=%u n=%lu skipped=%lu\n",
+			s666ln_lostid_recovered++;
+			if ((s666ln_lostid_recovered & 0x1f) == 1)
+				pr_notice("s666ln-LOSTID: recovered prop=%u using lye_idx=%u n=%lu skipped=%lu\n",
 					  prop_lye_idx, last->lye_idx,
-					  X6837_lostid_recovered, X6837_lostid_skipped);
+					  s666ln_lostid_recovered, s666ln_lostid_skipped);
 			lyeblob_ids = last;
 			mtk_crtc_disp_mode_switch_begin(crtc, old_crtc_state, crtc_state,
 							cmdq_handle);
@@ -3907,13 +3907,13 @@ static void mtk_crtc_update_ddp_state(struct drm_crtc *crtc,
 
 				for (li = 0; li < to_mtk_crtc(crtc)->layer_nr; li++)
 					mtk_release_layer_fence(sid, li);
-				X6837_lostid_released++;
+				s666ln_lostid_released++;
 				mtk_drm_suspend_release_present_fence(crtc->dev->dev, index);
 				mtk_drm_suspend_release_sf_present_fence(crtc->dev->dev, index);
-				X6837_lostid_pf++;
-				X6837_fence_wd_kick_all(sid);
-				X6837_pf_wd_kick(crtc->dev, index, false);
-				X6837_pf_wd_kick(crtc->dev, index, true);
+				s666ln_lostid_pf++;
+				s666ln_fence_wd_kick_all(sid);
+				s666ln_pf_wd_kick(crtc->dev, index, false);
+				s666ln_pf_wd_kick(crtc->dev, index, true);
 			}
 			break;
 		} else if (lyeblob_ids->lye_idx == prop_lye_idx) {
@@ -4574,18 +4574,18 @@ static void mtk_crtc_release_input_layer_fence(
 	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
 	int i;
 	unsigned int fence_idx = 0;
-	unsigned int X6837_id = drm_crtc_index(crtc);
+	unsigned int s666ln_id = drm_crtc_index(crtc);
 
-	X6837_rif_calls++;
+	s666ln_rif_calls++;
 	/* fence release already during suspend */
 	if (priv->power_state == false) {
-		X6837_rif_pwroff++;
-		if ((X6837_rif_pwroff & 0x3f) == 1)
-			pr_notice("X6837-RIF: pwroff calls=%lu pwroff=%lu id=%u\n",
-				  X6837_rif_calls, X6837_rif_pwroff, X6837_id);
-		if (!X6837_rif_release_when_off)
+		s666ln_rif_pwroff++;
+		if ((s666ln_rif_pwroff & 0x3f) == 1)
+			pr_notice("s666ln-RIF: pwroff calls=%lu pwroff=%lu id=%u\n",
+				  s666ln_rif_calls, s666ln_rif_pwroff, s666ln_id);
+		if (!s666ln_rif_release_when_off)
 			return;
-		X6837_rif_forced++;
+		s666ln_rif_forced++;
 	}
 
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
@@ -4601,13 +4601,13 @@ static void mtk_crtc_release_input_layer_fence(
 		if (drm_crtc_index(crtc) == 2)
 			DDPINFO("%d, fence_idx:%d, subtractor:%d\n",
 					i, fence_idx, subtractor);
-		if (i == 0 && X6837_id == 0) {
-			X6837_rif_last_fence = fence_idx;
-			X6837_rif_last_sub = subtractor;
-			X6837_rif_last_rel = fence_idx - subtractor;
-			if ((X6837_rif_calls & 0x3f) == 1)
-				pr_debug("X6837-RIF: calls=%lu pwroff=%lu id=%u layer_nr=%d fence0=%u sub0=%u rel0=%u\n",
-					  X6837_rif_calls, X6837_rif_pwroff, X6837_id,
+		if (i == 0 && s666ln_id == 0) {
+			s666ln_rif_last_fence = fence_idx;
+			s666ln_rif_last_sub = subtractor;
+			s666ln_rif_last_rel = fence_idx - subtractor;
+			if ((s666ln_rif_calls & 0x3f) == 1)
+				pr_debug("s666ln-RIF: calls=%lu pwroff=%lu id=%u layer_nr=%d fence0=%u sub0=%u rel0=%u\n",
+					  s666ln_rif_calls, s666ln_rif_pwroff, s666ln_id,
 					  mtk_crtc->layer_nr, fence_idx, subtractor,
 					  fence_idx - subtractor);
 		}
@@ -4882,16 +4882,16 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 			atomic_read(&priv->crtc_present[id]), 0);
 		mtk_release_sf_present_fence(session_id,
 			atomic_read(&priv->crtc_sf_present[id]));
-		X6837_emptycb_pf++;
-		X6837_fence_wd_kick_all(session_id);
-		X6837_pf_wd_kick(mtk_crtc->base.dev, id, false);
-		X6837_pf_wd_kick(mtk_crtc->base.dev, id, true);
+		s666ln_emptycb_pf++;
+		s666ln_fence_wd_kick_all(session_id);
+		s666ln_pf_wd_kick(mtk_crtc->base.dev, id, false);
+		s666ln_pf_wd_kick(mtk_crtc->base.dev, id, true);
 		{
 			int li;
 
 			for (li = 0; li < mtk_crtc->layer_nr; li++)
 				mtk_release_layer_fence(session_id, li);
-			X6837_emptycb_layers++;
+			s666ln_emptycb_layers++;
 		}
 	}
 
@@ -5108,8 +5108,8 @@ static void ddp_cmdq_cb_blocking(struct mtk_cmdq_cb_data *cb_data)
 #endif
 #endif
 
-static int X6837_skip_ovl_busy_read;
-module_param(X6837_skip_ovl_busy_read, int, 0444);
+static int s666ln_skip_ovl_busy_read;
+module_param(s666ln_skip_ovl_busy_read, int, 0444);
 
 static void mtk_crtc_ddp_config(struct drm_crtc *crtc)
 {
@@ -5137,14 +5137,14 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc)
 		DDPPR_ERR("%s invalid comp\n", __func__);
 		return;
 	}
-	X6837_PR("X6837-DISP: pre-ovl-busy-read comp=%px regs=%px\n", comp, comp->regs);
-	if (X6837_skip_ovl_busy_read) {
+	S666LN_PR("s666ln-DISP: pre-ovl-busy-read comp=%px regs=%px\n", comp, comp->regs);
+	if (s666ln_skip_ovl_busy_read) {
 		ovl_is_busy = 0;
-		X6837_PR("X6837-DISP: ovl-busy-read SKIPPED (skip=1)\n");
+		S666LN_PR("s666ln-DISP: ovl-busy-read SKIPPED (skip=1)\n");
 	} else {
 		ovl_is_busy = readl(comp->regs) & 0x1UL;
 	}
-	X6837_PR("X6837-DISP: post-ovl-busy-read val=%u\n", ovl_is_busy);
+	S666LN_PR("s666ln-DISP: post-ovl-busy-read val=%u\n", ovl_is_busy);
 	if (ovl_is_busy == 0x1UL)
 		return;
 
@@ -5311,7 +5311,7 @@ void mtk_crtc_start_sodi_loop(struct drm_crtc *crtc)
 
 	if (mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_SODI] < 0 ||
 	    mtk_crtc->gce_obj.event[EVENT_CMD_EOF] < 0) {
-		DDPMSG("X6837-DRM: sodi loop skipped, unresolved GCE events SODI=%d CMD_EOF=%d\n",
+		DDPMSG("s666ln-DRM: sodi loop skipped, unresolved GCE events SODI=%d CMD_EOF=%d\n",
 			mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_SODI],
 			mtk_crtc->gce_obj.event[EVENT_CMD_EOF]);
 		return;
@@ -5360,7 +5360,7 @@ void mtk_crtc_start_event_loop(struct drm_crtc *crtc)
 	if (mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_TE] < 0 ||
 	    mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_PRETE] < 0 ||
 	    mtk_crtc->gce_obj.event[EVENT_TE] < 0) {
-		DDPMSG("X6837-DRM: event loop skipped, unresolved GCE events TE=%d PRETE=%d EVENT_TE=%d\n",
+		DDPMSG("s666ln-DRM: event loop skipped, unresolved GCE events TE=%d PRETE=%d EVENT_TE=%d\n",
 			mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_TE],
 			mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_PRETE],
 			mtk_crtc->gce_obj.event[EVENT_TE]);
@@ -5468,7 +5468,7 @@ static void cmdq_pkt_wait_te(struct cmdq_pkt *cmdq_handle,
 
 void mtk_crtc_start_trig_loop(struct drm_crtc *crtc)
 {
-	X6837_PR("X6837-DISP: trig-loop-setup begin crtc=%px\n", crtc);
+	S666LN_PR("s666ln-DISP: trig-loop-setup begin crtc=%px\n", crtc);
 #ifdef DRM_CMDQ_DISABLE
 	DDPINFO("%s+\n", __func__);
 	return;
@@ -5478,7 +5478,7 @@ void mtk_crtc_start_trig_loop(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	unsigned long crtc_id = (unsigned long)drm_crtc_index(crtc);
 
-	DDPDBG("X6837-DRMFIX: trig_loop crtc=%ld TE=%d PRETE=%d SODI=%d VFP=%d\n",
+	DDPDBG("s666ln-DRMFIX: trig_loop crtc=%ld TE=%d PRETE=%d SODI=%d VFP=%d\n",
 		crtc_id,
 		mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_TE],
 		mtk_crtc->gce_obj.event[EVENT_SYNC_TOKEN_PRETE],
@@ -5749,7 +5749,7 @@ void mtk_crtc_start_trig_loop(struct drm_crtc *crtc)
 	}
 	cmdq_pkt_finalize_loop(cmdq_handle);
 	ret = cmdq_pkt_flush_async(cmdq_handle, trig_done_cb, (void *)crtc_id);
-	X6837_PR("X6837-DISP: trig-loop-setup end ret=%d\n", ret);
+	S666LN_PR("s666ln-DISP: trig-loop-setup end ret=%d\n", ret);
 
 	mtk_crtc_clear_wait_event(crtc);
 #endif
@@ -6941,14 +6941,14 @@ void mtk_drm_crtc_enable(struct drm_crtc *crtc, bool skip_esd)
 	struct mtk_ddp_comp *output_comp = NULL;
 	int en = 1;
 
-	X6837_PR("X6837-RT: crtc-enable begin crtc=%d enabled=%d ddp_mode=%d\n",
+	S666LN_PR("s666ln-RT: crtc-enable begin crtc=%d enabled=%d ddp_mode=%d\n",
 		crtc_id, mtk_crtc->enabled, mtk_crtc->ddp_mode);
 
 	CRTC_MMP_EVENT_START(crtc_id, enable,
 			mtk_crtc->enabled, 0);
 
 	if (mtk_crtc->enabled) {
-		X6837_PR("X6837-RT: crtc-enable SKIP crtc=%d (already enabled)\n", crtc_id);
+		S666LN_PR("s666ln-RT: crtc-enable SKIP crtc=%d (already enabled)\n", crtc_id);
 		CRTC_MMP_MARK(crtc_id, enable, 0, 0);
 		DDPINFO("crtc%d skip %s\n", crtc_id, __func__);
 #ifdef SHARE_WROT_SRAM
@@ -6979,14 +6979,14 @@ void mtk_drm_crtc_enable(struct drm_crtc *crtc, bool skip_esd)
 
 	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL) {
 		/* 1. power on mtcmos */
-		X6837_PR("X6837-RT: crtc-enable pre-top-clk crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-RT: crtc-enable pre-top-clk crtc=%d\n", crtc_id);
 		mtk_drm_top_clk_prepare_enable(crtc->dev);
-		X6837_PR("X6837-RT: crtc-enable post-top-clk crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-RT: crtc-enable post-top-clk crtc=%d\n", crtc_id);
 
 		/* 2. prepare modules would be used in this CRTC */
-		X6837_PR("X6837-RT: crtc-enable pre-ddp-prepare crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-RT: crtc-enable pre-ddp-prepare crtc=%d\n", crtc_id);
 		mtk_crtc_ddp_prepare(mtk_crtc);
-		X6837_PR("X6837-RT: crtc-enable post-ddp-prepare crtc=%d\n", crtc_id);
+		S666LN_PR("s666ln-RT: crtc-enable post-ddp-prepare crtc=%d\n", crtc_id);
 	}
 
 	mtk_gce_backup_slot_restore(mtk_crtc, __func__);
@@ -7271,9 +7271,9 @@ void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	struct mtk_drm_crtc *mtk_crtc0 = to_mtk_crtc(priv->crtc[0]);
 
-	X6837_PR("X6837-RT: atomic-resume begin crtc=%d enabled=%d\n",
+	S666LN_PR("s666ln-RT: atomic-resume begin crtc=%d enabled=%d\n",
 		index, mtk_crtc->enabled);
-	X6837_PR("X6837-AC: crtc-atomic-resume begin crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: crtc-atomic-resume begin crtc=%d\n", index);
 
 	/* When open VDS path switch feature, After VDS created,
 	 * VDS will call setcrtc, So atomic commit will be called,
@@ -7285,7 +7285,7 @@ void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
 		if (atomic_read(&mtk_crtc0->already_config) &&
 			(!priv->vds_path_switch_done)) {
 			DDPMSG("Switch vds: VDS need skip first crtc enable\n");
-			X6837_PR("X6837-AC: crtc-atomic-resume end crtc=%d (vds-skip)\n", index);
+			S666LN_PR("s666ln-AC: crtc-atomic-resume end crtc=%d (vds-skip)\n", index);
 			return;
 		} else if (!atomic_read(&mtk_crtc0->already_config)) {
 			DDPMSG("Switch vds: VDS no need skip as crtc0 disable\n");
@@ -7303,10 +7303,10 @@ void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
 	/*update interface when connector is changed*/
 	if (of_property_read_bool(priv->mmsys_dev->of_node, "enable_output_int_switch"))
 		mtk_drm_crtc_update_interface(crtc, old_crtc_state->state);
-	X6837_PR("X6837-AC: crtc-atomic-resume step pre-crtc-enable\n");
+	S666LN_PR("s666ln-AC: crtc-atomic-resume step pre-crtc-enable\n");
 	mtk_drm_crtc_enable(crtc, false);
-	X6837_PR("X6837-AC: crtc-atomic-resume end crtc=%d\n", index);
-	X6837_PR("X6837-RT: atomic-resume end crtc=%d enabled=%d\n",
+	S666LN_PR("s666ln-AC: crtc-atomic-resume end crtc=%d\n", index);
+	S666LN_PR("s666ln-RT: atomic-resume end crtc=%d enabled=%d\n",
 		index, mtk_crtc->enabled);
 
 	CRTC_MMP_EVENT_END(index, resume,
@@ -7645,13 +7645,13 @@ void mtk_crtc_first_enable_ddp_config(struct mtk_drm_crtc *mtk_crtc)
 		mtk_crtc_set_dirty(mtk_crtc);
 }
 
-static int X6837_skip_first_enable;
-module_param(X6837_skip_first_enable, int, 0444);
+static int s666ln_skip_first_enable;
+module_param(s666ln_skip_first_enable, int, 0444);
 
 void mtk_drm_crtc_first_enable(struct drm_crtc *crtc)
 {
-	if (X6837_skip_first_enable) {
-		X6837_PR("X6837-DRM: controller first-enable SKIPPED\n");
+	if (s666ln_skip_first_enable) {
+		S666LN_PR("s666ln-DRM: controller first-enable SKIPPED\n");
 		return;
 	}
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -7870,7 +7870,7 @@ void mtk_drm_crtc_suspend(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	int index = drm_crtc_index(crtc);
 
-	X6837_PR("X6837-AC: crtc-suspend begin crtc=%d enabled=%d\n", index, mtk_crtc->enabled);
+	S666LN_PR("s666ln-AC: crtc-suspend begin crtc=%d enabled=%d\n", index, mtk_crtc->enabled);
 	CRTC_MMP_EVENT_START(index, suspend,
 			mtk_crtc->enabled, 0);
 
@@ -7896,7 +7896,7 @@ void mtk_drm_crtc_suspend(struct drm_crtc *crtc)
 	/* release wakelock */
 	mtk_drm_crtc_wk_lock(crtc, 0, __func__, __LINE__);
 
-	X6837_PR("X6837-AC: crtc-suspend end crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: crtc-suspend end crtc=%d\n", index);
 	CRTC_MMP_EVENT_END(index, suspend,
 			mtk_crtc->enabled, 0);
 }
@@ -8881,7 +8881,7 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 	unsigned int msync_fps_record[60];
 	static unsigned int position;
 
-	X6837_PR("X6837-AC: crtc-atomic-begin begin crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: crtc-atomic-begin begin crtc=%d\n", index);
 	/* When open VDS path switch feature, we will resume VDS crtc
 	 * in it's second atomic commit, and the crtc will be resumed
 	 * one time.
@@ -8924,9 +8924,9 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 				state->prop_val[CRTC_PROP_MSYNC2_0_ENABLE],
 				mtk_crtc->msync2.msync_disabled);
 
-	X6837_PR("X6837-AC: crtc-atomic-begin step gce-commit-begin\n");
+	S666LN_PR("s666ln-AC: crtc-atomic-begin step gce-commit-begin\n");
 	state->cmdq_handle = mtk_crtc_gce_commit_begin(crtc, old_crtc_state, state, true);
-	X6837_PR("X6837-AC: crtc-atomic-begin step post-gce-commit-begin\n");
+	S666LN_PR("s666ln-AC: crtc-atomic-begin step post-gce-commit-begin\n");
 	CRTC_MMP_MARK(index, atomic_begin, (unsigned long)state->cmdq_handle, 0);
 
 	/*Msync 2.0: add cmds to cfg thread*/
@@ -8996,7 +8996,7 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 	}
 
 end:
-	X6837_PR("X6837-AC: crtc-atomic-begin end crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: crtc-atomic-begin end crtc=%d\n", index);
 	CRTC_MMP_EVENT_END(index, atomic_begin,
 			(unsigned long)mtk_crtc->event,
 			(unsigned long)state->base.event);
@@ -9234,11 +9234,11 @@ void mtk_drm_crtc_plane_disable(struct drm_crtc *crtc, struct drm_plane *plane,
 		DISP_SLOT_CUR_CONFIG_FENCE(mtk_get_plane_slot_idx(mtk_crtc, plane_index)));
 	if (cur_fence != -1) {
 		if (cur_fence <= last_fence) {
-			X6837_fencefix_resync++;
-			if ((X6837_fencefix_resync & 0x1f) == 1)
-				pr_notice("X6837-FENCEFIX: resync plane=%u cur=%d last=%u n=%lu\n",
+			s666ln_fencefix_resync++;
+			if ((s666ln_fencefix_resync & 0x1f) == 1)
+				pr_notice("s666ln-FENCEFIX: resync plane=%u cur=%d last=%u n=%lu\n",
 					  plane_index, cur_fence, last_fence,
-					  X6837_fencefix_resync);
+					  s666ln_fencefix_resync);
 		}
 		cmdq_pkt_write(cmdq_handle, mtk_crtc->gce_obj.base, addr,
 			       cur_fence, ~0);
@@ -9278,18 +9278,18 @@ void mtk_drm_crtc_plane_update(struct drm_crtc *crtc, struct drm_plane *plane,
 		DDPINFO("%s+ plane_id:%d, comp_id:%d, comp_id:%d\n", __func__,
 			plane->index, comp->id, plane_state->comp_state.comp_id);
 
-	X6837_cpu_calls++;
+	s666ln_cpu_calls++;
 	if (need_skip)
-		X6837_cpu_skipcfg++;
+		s666ln_cpu_skipcfg++;
 	if (!plane_state->pending.enable)
-		X6837_cpu_noenable++;
-	if ((X6837_cpu_calls & 0x3f) == 1)
-		pr_debug("X6837-CPU: calls=%lu skipcfg=%lu noenable=%lu passed=%lu (need_skip=%d enable=%d)\n",
-			  X6837_cpu_calls, X6837_cpu_skipcfg, X6837_cpu_noenable,
-			  X6837_cpu_passed, need_skip, plane_state->pending.enable);
+		s666ln_cpu_noenable++;
+	if ((s666ln_cpu_calls & 0x3f) == 1)
+		pr_debug("s666ln-CPU: calls=%lu skipcfg=%lu noenable=%lu passed=%lu (need_skip=%d enable=%d)\n",
+			  s666ln_cpu_calls, s666ln_cpu_skipcfg, s666ln_cpu_noenable,
+			  s666ln_cpu_passed, need_skip, plane_state->pending.enable);
 
 	if (plane_state->pending.enable && !need_skip) {
-		X6837_cpu_passed++;
+		s666ln_cpu_passed++;
 		mtk_dprec_mmp_dump_ovl_layer(plane_state);
 		if (mtk_crtc->is_dual_pipe) {
 			comp = mtk_crtc_get_plane_comp(crtc, plane_state);
@@ -10138,7 +10138,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	struct cmdq_pkt *cmdq_handle = state->cmdq_handle;
 
 	if (unlikely((long)cmdq_handle >= 0)) {
-		pr_err_once("X6837-DRMFIX: bogus cmdq_handle=%px, frame skipped\n",
+		pr_err_once("s666ln-DRMFIX: bogus cmdq_handle=%px, frame skipped\n",
 			cmdq_handle);
 		return;
 	}
@@ -10154,7 +10154,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	int flush_count = 0;
 	unsigned int retry_count = 0;
 
-	X6837_PR("X6837-AC: crtc-atomic-flush begin crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: crtc-atomic-flush begin crtc=%d\n", index);
 	CRTC_MMP_EVENT_START(index, atomic_flush, (unsigned long)crtc_state,
 			(unsigned long)old_crtc_state);
 	if (mtk_crtc->ddp_mode == DDP_NO_USE) {
@@ -10465,7 +10465,7 @@ end:
 #ifdef DRM_CMDQ_DISABLE
 	trigger_without_cmdq(crtc);
 #endif
-	X6837_PR("X6837-AC: crtc-atomic-flush end crtc=%d\n", index);
+	S666LN_PR("s666ln-AC: crtc-atomic-flush end crtc=%d\n", index);
 	CRTC_MMP_EVENT_END(index, atomic_flush, (unsigned long)crtc_state,
 			(unsigned long)old_crtc_state);
 	mtk_drm_trace_end();
@@ -12013,34 +12013,34 @@ int mtk_drm_get_msync_params_ioctl(struct drm_device *dev, void *data,
 	return 0;
 }
 
-unsigned long X6837_pf_timeout_fired;
-module_param(X6837_pf_timeout_fired, ulong, 0444);
-MODULE_PARM_DESC(X6837_pf_timeout_fired, "present fences force-released by kernel timeout");
-unsigned int X6837_pf_timeout_ms = 500;
-module_param(X6837_pf_timeout_ms, uint, 0644);
-MODULE_PARM_DESC(X6837_pf_timeout_ms, "present fence timeout in ms, 0 = disabled");
+unsigned long s666ln_pf_timeout_fired;
+module_param(s666ln_pf_timeout_fired, ulong, 0444);
+MODULE_PARM_DESC(s666ln_pf_timeout_fired, "present fences force-released by kernel timeout");
+unsigned int s666ln_pf_timeout_ms = 500;
+module_param(s666ln_pf_timeout_ms, uint, 0644);
+MODULE_PARM_DESC(s666ln_pf_timeout_ms, "present fence timeout in ms, 0 = disabled");
 
-struct X6837_pf_wd {
+struct s666ln_pf_wd {
 	struct delayed_work work;
 	struct drm_device *dev;
 	unsigned int idx;
 	bool sf;
 	bool inited;
 };
-static struct X6837_pf_wd X6837_pf_wd_tbl[MAX_CRTC][2];
-extern unsigned long X6837_empty_commit_jiffies;
-extern unsigned int X6837_wd_window_ms;
-extern unsigned long X6837_wd_gated;
-static inline bool X6837_pf_wd_armed(void)
+static struct s666ln_pf_wd s666ln_pf_wd_tbl[MAX_CRTC][2];
+extern unsigned long s666ln_empty_commit_jiffies;
+extern unsigned int s666ln_wd_window_ms;
+extern unsigned long s666ln_wd_gated;
+static inline bool s666ln_pf_wd_armed(void)
 {
-	return X6837_empty_commit_jiffies &&
-	       time_before(jiffies, X6837_empty_commit_jiffies +
-				    msecs_to_jiffies(X6837_wd_window_ms));
+	return s666ln_empty_commit_jiffies &&
+	       time_before(jiffies, s666ln_empty_commit_jiffies +
+				    msecs_to_jiffies(s666ln_wd_window_ms));
 }
 
-static void X6837_pf_wd_fn(struct work_struct *w)
+static void s666ln_pf_wd_fn(struct work_struct *w)
 {
-	struct X6837_pf_wd *wd = container_of(to_delayed_work(w), struct X6837_pf_wd, work);
+	struct s666ln_pf_wd *wd = container_of(to_delayed_work(w), struct s666ln_pf_wd, work);
 	struct mtk_drm_private *priv;
 	unsigned int session_id, cur, target, tl;
 	struct mtk_fence_info *li;
@@ -12055,17 +12055,17 @@ static void X6837_pf_wd_fn(struct work_struct *w)
 	li = mtk_fence_get_layer_info(session_id, tl);
 	if (!li || !li->timeline)
 		return;
-	if (!X6837_pf_wd_armed()) {
-		X6837_wd_gated++;
+	if (!s666ln_pf_wd_armed()) {
+		s666ln_wd_gated++;
 		return;
 	}
 	cur = li->timeline->value;
 	if (cur < target) {
-		X6837_empty_commit_jiffies = jiffies;
-		X6837_pf_timeout_fired++;
-		if ((X6837_pf_timeout_fired & 0xf) == 1)
-			pr_notice("X6837-PFWD: %s timeline %u < issued %u — force release (n=%lu)\n",
-				  wd->sf ? "sf-present" : "present", cur, target, X6837_pf_timeout_fired);
+		s666ln_empty_commit_jiffies = jiffies;
+		s666ln_pf_timeout_fired++;
+		if ((s666ln_pf_timeout_fired & 0xf) == 1)
+			pr_notice("s666ln-PFWD: %s timeline %u < issued %u — force release (n=%lu)\n",
+				  wd->sf ? "sf-present" : "present", cur, target, s666ln_pf_timeout_fired);
 		if (wd->sf)
 			mtk_release_sf_present_fence(session_id, target);
 		else
@@ -12073,19 +12073,19 @@ static void X6837_pf_wd_fn(struct work_struct *w)
 	}
 }
 
-static void X6837_pf_wd_kick(struct drm_device *dev, unsigned int idx, bool sf)
+static void s666ln_pf_wd_kick(struct drm_device *dev, unsigned int idx, bool sf)
 {
-	struct X6837_pf_wd *wd;
+	struct s666ln_pf_wd *wd;
 
-	if (!X6837_pf_timeout_ms || idx >= MAX_CRTC)
+	if (!s666ln_pf_timeout_ms || idx >= MAX_CRTC)
 		return;
-	wd = &X6837_pf_wd_tbl[idx][sf ? 1 : 0];
+	wd = &s666ln_pf_wd_tbl[idx][sf ? 1 : 0];
 	if (!wd->inited) {
-		INIT_DELAYED_WORK(&wd->work, X6837_pf_wd_fn);
+		INIT_DELAYED_WORK(&wd->work, s666ln_pf_wd_fn);
 		wd->inited = true;
 	}
 	wd->dev = dev; wd->idx = idx; wd->sf = sf;
-	mod_delayed_work(system_wq, &wd->work, msecs_to_jiffies(X6837_pf_timeout_ms));
+	mod_delayed_work(system_wq, &wd->work, msecs_to_jiffies(s666ln_pf_timeout_ms));
 }
 
 int mtk_drm_crtc_getfence_ioctl(struct drm_device *dev, void *data,
@@ -12137,7 +12137,7 @@ int mtk_drm_crtc_getfence_ioctl(struct drm_device *dev, void *data,
 	fence.value = ++fence_idx;
 	atomic_inc(&private->crtc_present[idx]);
 	ret = mtk_sync_fence_create(l_info->timeline, &fence);
-	X6837_pf_wd_kick(dev, idx, false);
+	s666ln_pf_wd_kick(dev, idx, false);
 	if (ret) {
 		DDPPR_ERR("%d,L%d create Fence Object failed!\n",
 			  MTK_SESSION_DEV(mtk_get_session_id(crtc)), tl);
@@ -12201,7 +12201,7 @@ int mtk_drm_crtc_get_sf_fence_ioctl(struct drm_device *dev, void *data,
 		fence.value = ++fence_idx;
 		atomic_inc(&private->crtc_sf_present[idx]);
 		ret = mtk_sync_fence_create(l_info->timeline, &fence);
-		X6837_pf_wd_kick(dev, idx, true);
+		s666ln_pf_wd_kick(dev, idx, true);
 		if (ret) {
 			DDPPR_ERR("%d,L%d create Fence Object failed!\n",
 				  MTK_SESSION_DEV(mtk_get_session_id(crtc)), tl);

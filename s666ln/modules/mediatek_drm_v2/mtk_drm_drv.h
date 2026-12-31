@@ -348,10 +348,10 @@ size_t mtk_gce_get_dummy_table(unsigned int mmsys_id, struct dummy_mapping **tab
 
 int _parse_tag_videolfb(unsigned int *vramsize, phys_addr_t *fb_base,
 	unsigned int *fps);
-extern int X6837_lk_takeover;
-unsigned int X6837_lk_islcmfound(void);
-bool X6837_lk_display_alive(void);
-void X6837_lk_set_alive(int alive);
+extern int s666ln_lk_takeover;
+unsigned int s666ln_lk_islcmfound(void);
+bool s666ln_lk_display_alive(void);
+void s666ln_lk_set_alive(int alive);
 struct mml_drm_ctx *mtk_drm_get_mml_drm_ctx(struct drm_device *dev,
 	struct drm_crtc *crtc);
 void mtk_drm_wait_mml_submit_done(struct mtk_mml_cb_para *cb_para);

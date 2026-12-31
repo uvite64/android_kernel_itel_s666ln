@@ -7,14 +7,14 @@
 #include <drivers/misc/mediatek/smi/mtk-smi-dbg.h>
 
 #include <linux/moduleparam.h>
-unsigned long X6837_olc_calls;
-module_param(X6837_olc_calls, ulong, 0444);
-MODULE_PARM_DESC(X6837_olc_calls, "entries into mtk_ovl_layer_config");
-unsigned long X6837_olc_off;
-module_param(X6837_olc_off, ulong, 0444);
-MODULE_PARM_DESC(X6837_olc_off, "of those, that ended in mtk_ovl_layer_off");
+unsigned long s666ln_olc_calls;
+module_param(s666ln_olc_calls, ulong, 0444);
+MODULE_PARM_DESC(s666ln_olc_calls, "entries into mtk_ovl_layer_config");
+unsigned long s666ln_olc_off;
+module_param(s666ln_olc_off, ulong, 0444);
+MODULE_PARM_DESC(s666ln_olc_off, "of those, that ended in mtk_ovl_layer_off");
 
-#include "X6837_log.h"
+#include "s666ln_log.h"
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -755,7 +755,7 @@ next:
 #endif
 }
 
-extern int X6837_vb_watch;
+extern int s666ln_vb_watch;
 
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
@@ -774,20 +774,20 @@ static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 	if (IS_ERR_OR_NULL(ovl))
 		return IRQ_NONE;
 
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: ovl-irq enter\n");
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: ovl-irq enter\n");
 	if (mtk_drm_top_clk_isr_get("ovl_irq") == false) {
-		if (X6837_vb_watch)
-			X6837_PR("X6837-VB: ovl-irq clk-gate-fail\n");
+		if (s666ln_vb_watch)
+			S666LN_PR("s666ln-VB: ovl-irq clk-gate-fail\n");
 		DDPIRQ("%s, top clk off\n", __func__);
 		return IRQ_NONE;
 	}
 
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: ovl-irq pre-readl\n");
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: ovl-irq pre-readl\n");
 	val = readl(ovl->regs + DISP_REG_OVL_INTSTA);
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: ovl-irq post-readl val=0x%x\n", val);
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: ovl-irq post-readl val=0x%x\n", val);
 	if (!val) {
 		ret = IRQ_NONE;
 		goto out;
@@ -858,8 +858,8 @@ static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 	ret = IRQ_HANDLED;
 
 out:
-	if (X6837_vb_watch)
-		X6837_PR("X6837-VB: ovl-irq exit ret=%d\n", ret);
+	if (s666ln_vb_watch)
+		S666LN_PR("s666ln-VB: ovl-irq exit ret=%d\n", ret);
 	mtk_drm_top_clk_isr_put("ovl_irq");
 
 	return ret;
@@ -1892,10 +1892,10 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	} else
 		lye_idx = idx;
 
-	X6837_olc_calls++;
-	if ((X6837_olc_calls & 0x3f) == 1)
-		pr_debug("X6837-OLC: calls=%lu off=%lu fmt=0x%08x enable=%d idx=%u\n",
-			  X6837_olc_calls, X6837_olc_off, fmt, pending->enable, idx);
+	s666ln_olc_calls++;
+	if ((s666ln_olc_calls & 0x3f) == 1)
+		pr_debug("s666ln-OLC: calls=%lu off=%lu fmt=0x%08x enable=%d idx=%u\n",
+			  s666ln_olc_calls, s666ln_olc_off, fmt, pending->enable, idx);
 
 	if (fmt == DRM_FORMAT_RGB332) {
 		pending->enable = false;
@@ -1903,7 +1903,7 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	}
 
 	if (!pending->enable) {
-		X6837_olc_off++;
+		s666ln_olc_off++;
 		mtk_ovl_layer_off(comp, lye_idx, ext_lye_idx, handle);
 	}
 
@@ -3356,8 +3356,8 @@ static dma_addr_t read_ext_layer_hdr_addr(struct mtk_ddp_comp *comp, int id)
 	return layer_addr;
 }
 
-static int X6837_skip_ovl_layer_readback;
-module_param(X6837_skip_ovl_layer_readback, int, 0444);
+static int s666ln_skip_ovl_layer_readback;
+module_param(s666ln_skip_ovl_layer_readback, int, 0444);
 
 static int mtk_ovl_replace_bootup_mva(struct mtk_ddp_comp *comp,
 				      struct cmdq_pkt *handle, void *params,
@@ -3365,14 +3365,14 @@ static int mtk_ovl_replace_bootup_mva(struct mtk_ddp_comp *comp,
 {
 	unsigned int src_on;
 
-	X6837_PR("X6837-DISP: pre-bootup-mva-read comp=%px\n", comp);
-	if (X6837_skip_ovl_layer_readback) {
+	S666LN_PR("s666ln-DISP: pre-bootup-mva-read comp=%px\n", comp);
+	if (s666ln_skip_ovl_layer_readback) {
 		src_on = 0;
-		X6837_PR("X6837-DISP: bootup-mva-read SKIPPED (skip=1)\n");
+		S666LN_PR("s666ln-DISP: bootup-mva-read SKIPPED (skip=1)\n");
 	} else {
 		src_on = readl(comp->regs + DISP_REG_OVL_SRC_CON);
 	}
-	X6837_PR("X6837-DISP: post-bootup-mva-read src_on=0x%x\n", src_on);
+	S666LN_PR("s666ln-DISP: post-bootup-mva-read src_on=0x%x\n", src_on);
 	dma_addr_t layer_addr, layer_mva;
 
 	if (src_on & 0x1) {
@@ -4383,7 +4383,7 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	irq = platform_get_irq(pdev, 0);
-	pr_debug("X6837-OVL: %s platform_get_irq=%d\n", dev_name(dev), irq);
+	pr_debug("s666ln-OVL: %s platform_get_irq=%d\n", dev_name(dev), irq);
 	if (irq < 0)
 		return irq;
 

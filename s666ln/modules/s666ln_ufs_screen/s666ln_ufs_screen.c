@@ -28,14 +28,14 @@ static void set_floor(bool on)
 	if (on && !req_active) {
 		if (dev_pm_qos_add_request(ufs_dev, &min_req, DEV_PM_QOS_MIN_FREQUENCY, screen_on_khz) >= 0) {
 			req_active = true;
-			pr_info("X6837_ufs_screen: display on -> UFS floor %d kHz\n", screen_on_khz);
+			pr_info("s666ln_ufs_screen: display on -> UFS floor %d kHz\n", screen_on_khz);
 		} else {
-			pr_warn("X6837_ufs_screen: PM QoS request failed\n");
+			pr_warn("s666ln_ufs_screen: PM QoS request failed\n");
 		}
 	} else if (!on && req_active) {
 		dev_pm_qos_remove_request(&min_req);
 		req_active = false;
-		pr_info("X6837_ufs_screen: display off -> UFS scaling free\n");
+		pr_info("s666ln_ufs_screen: display off -> UFS scaling free\n");
 	}
 out:
 	mutex_unlock(&lock);
@@ -54,23 +54,23 @@ static int disp_cb(struct notifier_block *nb, unsigned long event, void *v)
 	return NOTIFY_OK;
 }
 
-static int __init X6837_ufs_screen_init(void)
+static int __init s666ln_ufs_screen_init(void)
 {
 	ufs_dev = bus_find_device_by_name(&platform_bus_type, NULL, ufs_dev_name);
 	if (!ufs_dev) {
-		pr_warn("X6837_ufs_screen: %s not found, idle\n", ufs_dev_name);
+		pr_warn("s666ln_ufs_screen: %s not found, idle\n", ufs_dev_name);
 		return 0;
 	}
 	set_floor(true);
 	disp_nb.notifier_call = disp_cb;
-	if (mtk_disp_notifier_register("X6837_ufs_screen", &disp_nb))
-		pr_warn("X6837_ufs_screen: display notifier not available, floor stays pinned\n");
+	if (mtk_disp_notifier_register("s666ln_ufs_screen", &disp_nb))
+		pr_warn("s666ln_ufs_screen: display notifier not available, floor stays pinned\n");
 	else
 		disp_registered = true;
 	return 0;
 }
 
-static void __exit X6837_ufs_screen_exit(void)
+static void __exit s666ln_ufs_screen_exit(void)
 {
 	if (disp_registered)
 		mtk_disp_notifier_unregister(&disp_nb);
@@ -79,7 +79,7 @@ static void __exit X6837_ufs_screen_exit(void)
 		put_device(ufs_dev);
 }
 
-module_init(X6837_ufs_screen_init);
-module_exit(X6837_ufs_screen_exit);
+module_init(s666ln_ufs_screen_init);
+module_exit(s666ln_ufs_screen_exit);
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Infinix X6837: pin UFS clock while the display is on, scale only while off");
+MODULE_DESCRIPTION("itel RS4: pin UFS clock while the display is on, scale only while off");

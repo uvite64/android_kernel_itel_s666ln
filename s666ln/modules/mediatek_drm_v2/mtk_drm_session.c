@@ -263,7 +263,7 @@ int mtk_drm_session_create_ioctl(struct drm_device *dev, void *data,
 	int ret = 0;
 	struct drm_mtk_session *config = data;
 
-	pr_info("X6837-RT: session-create-ioctl type=%u device_id=%u\n",
+	pr_info("s666ln-RT: session-create-ioctl type=%u device_id=%u\n",
 		config->type, config->device_id);
 
 	if (mtk_drm_session_create(dev, config) != 0)
