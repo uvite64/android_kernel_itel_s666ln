@@ -208,6 +208,21 @@ ddk_module(
 )
 
 ddk_module(
+    name = "board_temp",
+    srcs = [
+        "board_temp/board_temp.c",
+    ],
+    out = "board_temp.ko",
+    hdrs = glob(["board_temp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "board_temp",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "bootprof",
     srcs = [
         "bootprof/bootprof.c",
@@ -658,6 +673,20 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "charger_cooling",
+    srcs = [
+        "charger_cooling/charger_cooling.c",
+    ],
+    out = "charger_cooling.ko",
+    hdrs = glob(["charger_cooling/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "charger_cooling",
     ],
     deps = [":s666ln_headers"],
 )
@@ -2056,6 +2085,29 @@ ddk_module(
         ":s666ln_headers",
         ":mtk_mbox",
         ":mtk_tinysys_ipi",
+    ],
+)
+
+ddk_module(
+    name = "md_cooling_all",
+    srcs = [
+        "md_cooling_all/src/md_cooling.c",
+        "md_cooling_all/md_cooling_debugfs.c",
+    ],
+    out = "md_cooling_all.ko",
+    hdrs = glob(["md_cooling_all/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "md_cooling_all",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    local_defines = [
+        "CONFIG_MTK_MD_THERMAL=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_md_all",
+        ":thermal_trace",
     ],
 )
 
@@ -4048,6 +4100,112 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_swpm",
+    srcs = [
+        "mtk_swpm/swpm_module.c",
+        "mtk_swpm/swpm_module_ext.c",
+        "mtk_swpm/mtk_swpm_common_sysfs.c",
+        "mtk_swpm/mtk_swpm_sysfs_procfs.c",
+    ],
+    out = "mtk_swpm.ko",
+    hdrs = glob(["mtk_swpm/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_swpm",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_swpm_dbg_common_v1",
+    srcs = [
+        "mtk_swpm_dbg_common_v1/swpm_dbg_fs_common.c",
+    ],
+    out = "mtk_swpm_dbg_common_v1.ko",
+    hdrs = glob(["mtk_swpm_dbg_common_v1/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_swpm_dbg_common_v1",
+        "mtk_swpm",
+        "mtk_qos",
+        "sspm_v3",
+        "thermal_interface",
+        "include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    local_defines = [
+        "MTK_SWPM_KERNEL_MODULE=1",
+        "CONFIG_MTK_TINYSYS_SSPM_SUPPORT=1",
+        "CONFIG_MTK_QOS_FRAMEWORK=1",
+        "CONFIG_MTK_TINYSYS_SSPM_V3=1",
+        "CONFIG_MTK_THERMAL=1",
+        "CONFIG_MTK_SWPM_PERF_ARMV8_PMU=1",
+    ],
+    deps = [
+        ":ged",
+        ":mtk_gpu_hal",
+        ":mtk_swpm",
+        ":mtk_swpm_perf_arm_pmu",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "mtk_swpm_dbg_v6789",
+    srcs = [
+        "mtk_swpm_dbg_v6789/swpm_v6789.c",
+        "mtk_swpm_dbg_v6789/swpm_v6789_ext.c",
+        "mtk_swpm_dbg_v6789/swpm_v6789_dbg_init.c",
+    ],
+    out = "mtk_swpm_dbg_v6789.ko",
+    hdrs = glob(["mtk_swpm_dbg_v6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_swpm_dbg_v6789",
+        "mtk_swpm_dbg_common_v1",
+        "mtk_swpm",
+        "mtk_qos",
+        "sspm_v3",
+        "thermal_interface",
+        "include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    local_defines = [
+        "MTK_SWPM_KERNEL_MODULE=1",
+        "CONFIG_MTK_TINYSYS_SSPM_SUPPORT=1",
+        "CONFIG_MTK_QOS_FRAMEWORK=1",
+        "CONFIG_MTK_TINYSYS_SSPM_V3=1",
+        "CONFIG_MTK_THERMAL=1",
+        "CONFIG_MTK_SWPM_PERF_ARMV8_PMU=1",
+    ],
+    deps = [
+        ":mtk_swpm",
+        ":mtk_swpm_dbg_common_v1",
+        ":mtk_swpm_perf_arm_pmu",
+        ":mtk_qos",
+        ":sspm_v3",
+        ":thermal_interface",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "mtk_swpm_perf_arm_pmu",
+    srcs = [
+        "mtk_swpm_perf_arm_pmu/swpm_perf_arm_pmu.c",
+    ],
+    out = "mtk_swpm_perf_arm_pmu.ko",
+    hdrs = glob(["mtk_swpm_perf_arm_pmu/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_swpm_perf_arm_pmu",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_sync",
     srcs = [
         "mtk_sync/mtk_sync.c",
@@ -4400,6 +4558,21 @@ ddk_module(
 )
 
 ddk_module(
+    name = "pmic_temp",
+    srcs = [
+        "pmic_temp/pmic_temp.c",
+    ],
+    out = "pmic_temp.ko",
+    hdrs = glob(["pmic_temp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pmic_temp",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "pmsr",
     srcs = [
         "pmsr/pmsr.c",
@@ -4639,6 +4812,21 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "sec_rng",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "soc_temp_lvts",
+    srcs = [
+        "soc_temp_lvts/src/soc_temp_lvts.c",
+    ],
+    out = "soc_temp_lvts.ko",
+    hdrs = glob(["soc_temp_lvts/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "soc_temp_lvts",
+        "include",
     ],
     deps = [":s666ln_headers"],
 )
@@ -4899,6 +5087,21 @@ ddk_module(
 )
 
 ddk_module(
+    name = "thermal_generic_adc",
+    srcs = [
+        "thermal_generic_adc/thermal_generic_adc.c",
+    ],
+    out = "thermal_generic_adc.ko",
+    hdrs = glob(["thermal_generic_adc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "thermal_generic_adc",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "thermal_interface",
     srcs = [
         "thermal_interface/thermal_interface.c",
@@ -4923,6 +5126,23 @@ ddk_module(
         ":s666ln_headers",
         ":mtk_gpufreq_wrapper",
     ],
+)
+
+ddk_module(
+    name = "thermal_trace",
+    srcs = [
+        "thermal_trace/thermal_trace.c",
+    ],
+    out = "thermal_trace.ko",
+    hdrs = glob(["thermal_trace/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "thermal_trace",
+    ],
+    local_defines = [
+        "CONFIG_MTK_MD_THERMAL=1",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -5837,6 +6057,7 @@ kernel_module_group(
         ":ax88179_178a",
         ":backlight_cooling",
         ":blocktag",
+        ":board_temp",
         ":bootprof",
         ":c2k_usb",
         ":c2k_usb_f_via_atc",
@@ -5854,6 +6075,7 @@ kernel_module_group(
         ":ccci_util_lib",
         ":ccmni",
         ":charger_class",
+        ":charger_cooling",
         ":clk-mt6789-disp_dsc",
         ":clk_bringup",
         ":clk_chk_mt6789",
@@ -5915,6 +6137,7 @@ kernel_module_group(
         ":mali_kbase_mt6789",
         ":mcDrvModule",
         ":mcupm",
+        ":md_cooling_all",
         ":mddp",
         ":mediatek_drm",
         ":meta",
@@ -5999,6 +6222,10 @@ kernel_module_group(
         ":mtk_socinfo",
         ":mtk_spmi_pmic",
         ":mtk_ssc",
+        ":mtk_swpm",
+        ":mtk_swpm_dbg_common_v1",
+        ":mtk_swpm_dbg_v6789",
+        ":mtk_swpm_perf_arm_pmu",
         ":mtk_sync",
         ":mtk_tinysys_ipi",
         ":mtk_u_ether",
@@ -6017,6 +6244,7 @@ kernel_module_group(
         ":pidmap",
         ":pmic_lbat_service",
         ":pmic_lvsys_notify",
+        ":pmic_temp",
         ":pmsr",
         ":pwm_mtk_disp",
         ":reboot_mode",
@@ -6029,6 +6257,7 @@ kernel_module_group(
         ":rtc_mt6397",
         ":scp",
         ":sec_rng",
+        ":soc_temp_lvts",
         ":spi_mt65xx",
         ":spmi_mtk_pmif",
         ":spmtwam",
@@ -6039,7 +6268,9 @@ kernel_module_group(
         ":tcpc_rt1711h",
         ":tcpci_late_sync",
         ":teeperf",
+        ":thermal_generic_adc",
         ":thermal_interface",
+        ":thermal_trace",
         ":tinysys_scmi",
         ":tkcore",
         ":tkcore_drv",
