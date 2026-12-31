@@ -128,6 +128,289 @@ ddk_module(
 )
 
 ddk_module(
+    name = "clk-mt6789-disp_dsc",
+    srcs = [
+        "clk_mt6789_disp_dsc/clk-mt6789-disp_dsc.c",
+    ],
+    out = "clk-mt6789-disp_dsc.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_disp_dsc",
+        "include/drivers/clk/mediatek",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_bringup",
+    srcs = [
+        "clk_bringup/clk_bringup.c",
+    ],
+    out = "clk_bringup.ko",
+    hdrs = glob(["clk_bringup/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_bringup",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_chk_mt6789",
+    srcs = [
+        "clk_chk_mt6789/clkchk-mt6789.c",
+        "clk_chk_mt6789/clkchk.c",
+        "clk_chk_mt6789/mtk-pd-chk.c",
+    ],
+    out = "clk_chk_mt6789.ko",
+    hdrs = glob(["clk_chk_mt6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_chk_mt6789",
+        "include",
+        "include/drivers/clk/mediatek",
+        "aee_aed",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    deps = [
+        ":aee_aed",
+        ":s666ln_headers",
+        ":monitor_hang",
+    ],
+)
+
+ddk_module(
+    name = "clk_common",
+    srcs = [
+        "clk_common/clkdbg.c",
+    ],
+    out = "clk_common.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_common",
+        "include",
+        "include/drivers/clk/mediatek",
+    ],
+    deps = [
+        ":clk_chk_mt6789",
+        ":clk_fmeter_mt6789",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "clk_dbg_mt6789",
+    srcs = [
+        "clk_dbg_mt6789/clkdbg-mt6789.c",
+    ],
+    out = "clk_dbg_mt6789.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_dbg_mt6789",
+        "include",
+        "include/drivers/clk/mediatek",
+    ],
+    deps = [
+        ":clk_common",
+        ":clk_fmeter_mt6789",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "clk_disable_unused",
+    srcs = [
+        "clk_disable_unused/clk_disable_unused.c",
+    ],
+    out = "clk_disable_unused.ko",
+    hdrs = glob(["clk_disable_unused/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_disable_unused",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_fmeter_mt6789",
+    srcs = [
+        "clk_fmeter_mt6789/clk_fmeter_mt6789_core.c",
+        "clk_fmeter_mt6789/clk-fmeter.c",
+    ],
+    out = "clk_fmeter_mt6789.ko",
+    hdrs = glob(["clk_fmeter_mt6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_fmeter_mt6789",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_audiosys",
+    srcs = [
+        "clk_mt6789_audiosys/clk_mt6789_audiosys.c",
+    ],
+    out = "clk_mt6789_audiosys.ko",
+    hdrs = glob(["clk_mt6789_audiosys/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_audiosys",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_bus",
+    srcs = [
+        "clk_mt6789_bus/clk_mt6789_bus.c",
+    ],
+    out = "clk_mt6789_bus.ko",
+    hdrs = glob(["clk_mt6789_bus/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_bus",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_cam",
+    srcs = [
+        "clk_mt6789_cam/clk_mt6789_cam.c",
+    ],
+    out = "clk_mt6789_cam.ko",
+    hdrs = glob(["clk_mt6789_cam/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_cam",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_i2c",
+    srcs = [
+        "clk_mt6789_i2c/clk_mt6789_i2c.c",
+    ],
+    out = "clk_mt6789_i2c.ko",
+    hdrs = glob(["clk_mt6789_i2c/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_i2c",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_img",
+    srcs = [
+        "clk_mt6789_img/clk_mt6789_img.c",
+    ],
+    out = "clk_mt6789_img.ko",
+    hdrs = glob(["clk_mt6789_img/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_img",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_impen",
+    srcs = [
+        "clk_mt6789_impen/clk_mt6789_impen.c",
+    ],
+    out = "clk_mt6789_impen.ko",
+    hdrs = glob(["clk_mt6789_impen/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_impen",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_mfgcfg",
+    srcs = [
+        "clk_mt6789_mfgcfg/clk_mt6789_mfgcfg.c",
+    ],
+    out = "clk_mt6789_mfgcfg.ko",
+    hdrs = glob(["clk_mt6789_mfgcfg/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_mfgcfg",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_mmsys",
+    srcs = [
+        "clk_mt6789_mmsys/clk_mt6789_mmsys.c",
+    ],
+    out = "clk_mt6789_mmsys.ko",
+    hdrs = glob(["clk_mt6789_mmsys/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_mmsys",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clk_mt6789_vcodec",
+    srcs = [
+        "clk_mt6789_vcodec/clk_mt6789_vcodec.c",
+    ],
+    out = "clk_mt6789_vcodec.ko",
+    hdrs = glob(["clk_mt6789_vcodec/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clk_mt6789_vcodec",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "clkbuf",
+    srcs = [
+        "clkbuf/mtk_clkbuf_common.c",
+        "clkbuf/mtk_clkbuf_ctl.c",
+        "clkbuf/mtk-clkbuf-pmif.c",
+        "clkbuf/mtk-clkbuf-dcxo.c",
+        "clkbuf/mtk-clkbuf-dcxo-6359p.c",
+        "clkbuf/mtk-clkbuf-dcxo-6685.c",
+        "clkbuf/mtk-clkbuf-dcxo-6366.c",
+        "clkbuf/mtk-clkbuf-dcxo-6358.c",
+        "clkbuf/mtk-clkbuf-dcxo-6357.c",
+        "clkbuf/mtk-srclken-rc-hw.c",
+        "clkbuf/mtk-srclken-rc-hw-v1.c",
+    ],
+    out = "clkbuf.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "clkbuf",
+        "include/drivers/misc/mediatek/clkbuf/v1/inc",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "tran_common_class",
     srcs = [
         "tran_common_class/tran_common_class.c",
@@ -291,6 +574,25 @@ ddk_module(
 )
 
 ddk_module(
+    name = "pd_chk_mt6789",
+    srcs = [
+        "pd_chk_mt6789/mtk-pd-chk-mt6789.c",
+    ],
+    out = "pd_chk_mt6789.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pd_chk_mt6789",
+        "clk_chk_mt6789",
+        "include",
+        "include/drivers/clk/mediatek",
+    ],
+    deps = [
+        ":clk_chk_mt6789",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
     name = "pidmap",
     srcs = [
         "pidmap/pidmap.c",
@@ -391,6 +693,23 @@ kernel_module_group(
         ":aee_rs",
         ":bootprof",
         ":charger_class",
+        ":clk-mt6789-disp_dsc",
+        ":clk_bringup",
+        ":clk_chk_mt6789",
+        ":clk_common",
+        ":clk_dbg_mt6789",
+        ":clk_disable_unused",
+        ":clk_fmeter_mt6789",
+        ":clk_mt6789_audiosys",
+        ":clk_mt6789_bus",
+        ":clk_mt6789_cam",
+        ":clk_mt6789_i2c",
+        ":clk_mt6789_img",
+        ":clk_mt6789_impen",
+        ":clk_mt6789_mfgcfg",
+        ":clk_mt6789_mmsys",
+        ":clk_mt6789_vcodec",
+        ":clkbuf",
         ":tran_common_class",
         ":transsion_tranlog",
         ":extdev_io_class",
@@ -400,6 +719,7 @@ kernel_module_group(
         ":mtk_printk_ctrl",
         ":mtk_socinfo",
         ":nvmem_mtk_devinfo",
+        ":pd_chk_mt6789",
         ":pidmap",
     ],
 )
