@@ -2792,7 +2792,7 @@ EXPORT_SYMBOL(autok_init_hs400);
  *0x300000000000100
  *[0 1 2 ...... 60 61 62 63]
  */
-int execute_online_tuning_hs400(struct msdc_host *host, u8 *res)
+static int execute_online_tuning_hs400(struct msdc_host *host, u8 *res)
 {
 	unsigned int ret = 0;
 	int err = 0;
@@ -3070,7 +3070,7 @@ fail:
 	return -1;
 }
 
-int execute_cmd_online_tuning(struct msdc_host *host, u8 *res)
+static int execute_cmd_online_tuning(struct msdc_host *host, u8 *res)
 {
 	unsigned int ret = 0;
 	int err = 0;
@@ -3194,7 +3194,7 @@ fail:
 }
 
 /* online tuning for eMMC4.5(hs200) */
-int execute_online_tuning_hs200(struct msdc_host *host, u8 *res)
+static int execute_online_tuning_hs200(struct msdc_host *host, u8 *res)
 {
 	unsigned int ret = 0;
 	int err = 0;
@@ -3366,7 +3366,7 @@ fail:
 }
 
 /* online tuning for SD */
-int execute_online_tuning(struct msdc_host *host, u8 *res)
+static int execute_online_tuning(struct msdc_host *host, u8 *res)
 {
 	unsigned int ret = 0;
 	int err = 0;

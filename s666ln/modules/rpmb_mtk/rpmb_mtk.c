@@ -324,7 +324,7 @@ static struct class *mtk_rpmb_class;
 static int rpmb_mtk_snd_msg(void *pbuf, u16 len);
 #endif
 
-void rpmb_req_copy_data_for_hmac(u8 *buf, struct rpmb_frame *f)
+static void rpmb_req_copy_data_for_hmac(u8 *buf, struct rpmb_frame *f)
 {
 	u32 size;
 

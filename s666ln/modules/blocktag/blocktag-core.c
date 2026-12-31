@@ -594,7 +594,7 @@ void mtk_btag_vmstat_eval(struct mtk_btag_vmstat *vm)
 }
 EXPORT_SYMBOL_GPL(mtk_btag_vmstat_eval);
 
-void mtk_btag_mictx_dump(void)
+static void mtk_btag_mictx_dump(void)
 {
 	struct mtk_btag_mictx_iostat_struct iostat;
 	int ret;

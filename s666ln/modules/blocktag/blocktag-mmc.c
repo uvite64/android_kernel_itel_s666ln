@@ -393,7 +393,7 @@ static void cpu_cluster_freq_tbl_init(void)
 	s_cluster_freq_rdy = 1;
 }
 
-void mtk_mmc_qos_cpu_cluster_freq_update(int freq[], unsigned int num)
+static void mtk_mmc_qos_cpu_cluster_freq_update(int freq[], unsigned int num)
 {
 	unsigned int min_num = s_cluster_num > num ? num : s_cluster_num;
 	unsigned int i;

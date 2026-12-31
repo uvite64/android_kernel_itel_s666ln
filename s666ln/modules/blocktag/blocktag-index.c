@@ -245,7 +245,7 @@ EXIT:
 	return ret;
 }
 
-int rsi_get_data(struct rs_sys_data *sysdata)
+static int rsi_get_data(struct rs_sys_data *sysdata)
 {
 	int ret = RS_RET_SUCCESS;
 	int ret_io;
@@ -333,7 +333,7 @@ static void rsi_switch_collect(int cmd)
 	mutex_unlock(&rs_index_mutex);
 }
 
-void rsi_trans_index(__s32 *data, __s32 input_size)
+static void rsi_trans_index(__s32 *data, __s32 input_size)
 {
 	struct rs_sys_data sysdata = {0};
 	int limit_size;

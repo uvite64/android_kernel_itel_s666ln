@@ -200,7 +200,7 @@ static void ufs_mtk_bio_mictx_cnt_signle_wqd(
 	mictx->weighted_qd += t;
 }
 
-void ufs_mtk_bio_mictx_eval_wqd(struct mtk_btag_mictx_struct *mictx,
+static void ufs_mtk_bio_mictx_eval_wqd(struct mtk_btag_mictx_struct *mictx,
 				u64 t_cur)
 {
 	struct ufs_mtk_bio_context_task *tsk;
