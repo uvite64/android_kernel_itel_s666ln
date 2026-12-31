@@ -162,7 +162,7 @@ err_free_pagelist:
 	return NULL;
 }
 
-void tee_shm_free_ns(struct tee_shm *shm)
+static void tee_shm_free_ns(struct tee_shm *shm)
 {
 	size_t i;
 
