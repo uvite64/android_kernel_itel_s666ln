@@ -39,6 +39,37 @@ ddk_module(
 )
 
 ddk_module(
+    name = "adsp",
+    srcs = [
+        "adsp/adsp_core.c",
+        "adsp/adsp_fs.c",
+        "adsp/adsp_semaphore.c",
+        "adsp/adsp_logger.c",
+        "adsp/adsp_feature_table.c",
+        "adsp/adsp_timesync.c",
+        "adsp/adsp_awake.c",
+        "adsp/adsp_reserved_mem.c",
+        "adsp/adsp_platform.c",
+        "adsp/adsp_mbox.c",
+        "adsp/adsp_platform_driver.c",
+        "adsp/adsp_excep.c",
+    ],
+    out = "adsp.ko",
+    hdrs = glob(["adsp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "adsp",
+        "include/drivers/misc/mediatek/slbc",
+        "include",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_mbox",
+    ],
+)
+
+ddk_module(
     name = "aee_aed",
     srcs = [
         "aee_aed/aed-main.c",
@@ -147,6 +178,48 @@ ddk_module(
         "atf_logger",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "audio_ipi",
+    srcs = [
+        "audio_ipi/common/audio_ipi.c",
+        "audio_ipi/audio_task_manager.c",
+        "audio_ipi/audio_messenger_ipi.c",
+        "audio_ipi/audio_ipi_queue.c",
+        "audio_ipi/adsp_ipi_queue.c",
+        "audio_ipi/audio_ipi_dma.c",
+        "audio_ipi/audio_ringbuf.c",
+        "audio_ipi/audio_ipi_platform_common.c",
+        "audio_ipi/audio_ipi_platform.c",
+    ],
+    out = "audio_ipi.ko",
+    hdrs = glob(["audio_ipi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "audio_ipi",
+        "include/drivers/misc/mediatek/adsp/include",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/scp/rv",
+        "include/sound/soc/mediatek/audio_scp",
+        "include",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_ADSP_VOIP_LEGACY=1",
+        "CONFIG_MTK_AUDIODSP_SUPPORT=1",
+        "CONFIG_MTK_SCP_AUDIO=1",
+    ],
+    copts = [
+        "-include",
+        "mtk_sip_svc_ext.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":adsp",
+        ":mtk_scp_audiocommon",
+        ":scp",
+    ],
 )
 
 ddk_module(
@@ -2524,6 +2597,32 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mt6358_accdet",
+    srcs = [
+        "mt6358_accdet/mt6358_accdet.c",
+    ],
+    out = "mt6358_accdet.ko",
+    hdrs = glob(["mt6358_accdet/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    includes = [
+        "mt6358_accdet",
+        "include/sound/soc/mediatek/common",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "include/drivers/misc/mediatek",
+        "include/drivers/misc/mediatek/typec",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tcpc_class",
+    ],
+)
+
+ddk_module(
     name = "mt6358_battery",
     srcs = [
         "mt6358_battery/mtk_battery_coulomb_service.c",
@@ -2643,6 +2742,45 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":mtk_dcm",
+    ],
+)
+
+ddk_module(
+    name = "snd_soc_fs1599",
+    srcs = ["fs1599/rs4_fs1599.c"],
+    out = "snd_soc_fs1599.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = ["include"],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mt6789_mt6366",
+    srcs = [
+        "mt6789_mt6366/mt6789_mt6366.c",
+    ],
+    out = "mt6789_mt6366.ko",
+    hdrs = glob(["mt6789_mt6366/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6789_mt6366",
+        "include/sound/soc/mediatek/mt6789",
+        "include/drivers/misc/mediatek/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+        "CONFIG_SND_SOC_MTK_BTCVSD=1",
+        "CONFIG_SND_SOC_MT6366_ACCDET=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mt6358_accdet",
+        ":mtk_sp_spk_amp",
+        ":snd_soc_aw87xxx",
+        ":snd_soc_fs1599",
+        ":snd_soc_mt6366",
+        ":snd_soc_mt6789_afe",
     ],
 )
 
@@ -2855,6 +2993,21 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "mtk_bp_thl",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_btcvsd",
+    srcs = [
+        "mtk_btcvsd/mtk_btcvsd.c",
+    ],
+    out = "mtk_btcvsd.ko",
+    hdrs = glob(["mtk_btcvsd/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_btcvsd",
+        "include",
     ],
     deps = [":s666ln_headers"],
 )
@@ -4167,6 +4320,106 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_scp_audio",
+    srcs = [
+        "mtk_scp_audio/scp_audio_buf.c",
+        "mtk_scp_audio/mtk-scp-audio-driver.c",
+        "mtk_scp_audio/mtk-scp-audio-pcm.c",
+        "mtk_scp_audio/mtk-scp-audio-mem-control.c",
+    ],
+    out = "mtk_scp_audio.ko",
+    hdrs = glob(["mtk_scp_audio/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_scp_audio",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/scp/rv",
+        "include/sound/soc/mediatek/common",
+        "include",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":audio_ipi",
+        ":mtk_scp_audiocommon",
+        ":mtk_tinysys_ipi",
+        ":scp",
+    ],
+)
+
+ddk_module(
+    name = "mtk_scp_audiocommon",
+    srcs = [
+        "mtk_scp_audiocommon/scp_audio_ipi.c",
+        "mtk_scp_audiocommon/audio_mbox.c",
+    ],
+    out = "mtk_scp_audiocommon.ko",
+    hdrs = glob(["mtk_scp_audiocommon/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_scp_audiocommon",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/scp/rv",
+        "include",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_mbox",
+        ":scp",
+    ],
+)
+
+ddk_module(
+    name = "mtk_scp_ultra",
+    srcs = [
+        "mtk_scp_ultra/mtk_scp_ultra.c",
+    ],
+    out = "mtk_scp_ultra.ko",
+    hdrs = glob(["mtk_scp_ultra/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_scp_ultra",
+        "include/sound/soc/mediatek/common",
+        "include/sound/soc/mediatek/ultrasound/ultra_common",
+        "include/drivers/misc/mediatek/scp/include",
+        "include",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_ULTRASND_PROXIMITY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_afe_external",
+    ],
+)
+
+ddk_module(
+    name = "mtk_scp_vow",
+    srcs = [
+        "mtk_scp_vow/mtk_scp_vow.c",
+    ],
+    out = "mtk_scp_vow.ko",
+    hdrs = glob(["mtk_scp_vow/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_scp_vow",
+        "include/sound/soc/mediatek/common",
+        "include/sound/soc/mediatek/vow",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/vow/ver02",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_afe_external",
+        ":mtk_vow",
+    ],
+)
+
+ddk_module(
     name = "mtk_scpsys",
     srcs = [
         "mtk_scpsys/mtk-scpsys-common.c",
@@ -4317,6 +4570,21 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "mtk_socinfo",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_sp_spk_amp",
+    srcs = [
+        "mtk_sp_spk_amp/mtk_sp_spk_amp.c",
+    ],
+    out = "mtk_sp_spk_amp.ko",
+    hdrs = glob(["mtk_sp_spk_amp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_sp_spk_amp",
+        "include",
     ],
     deps = [":s666ln_headers"],
 )
@@ -4548,6 +4816,40 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":mtk_u_ether",
+    ],
+)
+
+ddk_module(
+    name = "mtk_vow",
+    srcs = [
+        "mtk_vow/vow.c",
+        "mtk_vow/vow_scp.c",
+    ],
+    out = "mtk_vow.ko",
+    hdrs = glob(["mtk_vow/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_vow",
+        "include/drivers/misc/mediatek/scp",
+        "include/drivers/misc/mediatek/vow",
+        "include/include",
+    ],
+    local_defines = [
+        "S666LN_NO_COMPAT_IOCTL=1",
+        "CONFIG_COMPAT=1",
+        "CONFIG_MTK_TINYSYS_SCP_SUPPORT=1",
+        "CONFIG_MTK_VOW_AMAZON_SUPPORT=1",
+        "CONFIG_MTK_VOW_DUAL_MIC_SUPPORT=1",
+        "CONFIG_MTK_VOW_GVA_SUPPORT=1",
+        "CONFIG_OF=1",
+        "CONFIG_PM=1",
+        "CONFIG_MTK_TINYSYS_SCP_LOGGER_SUPPORT=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":audio_ipi",
+        ":mtk_tinysys_ipi",
+        ":scp",
     ],
 )
 
@@ -5072,6 +5374,251 @@ ddk_module(
         "sec_rng",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "snd_soc_audiodsp_common",
+    srcs = [
+        "snd_soc_audiodsp_common/audio_buf.c",
+        "snd_soc_audiodsp_common/mtk-dsp-dai.c",
+        "snd_soc_audiodsp_common/mtk-dsp-pcm.c",
+        "snd_soc_audiodsp_common/mtk-dsp-common.c",
+        "snd_soc_audiodsp_common/mtk-dsp-platform-driver.c",
+        "snd_soc_audiodsp_common/mtk-dsp-mem-control.c",
+    ],
+    out = "snd_soc_audiodsp_common.ko",
+    hdrs = glob(["snd_soc_audiodsp_common/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_audiodsp_common",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/adsp/include",
+        "include/sound/soc/mediatek/common",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":adsp",
+        ":audio_ipi",
+    ],
+)
+
+ddk_module(
+    name = "richtek_spm_cls",
+    srcs = [
+        "richtek_spm_cls/richtek_spm_cls.c",
+    ],
+    out = "richtek_spm_cls.ko",
+    hdrs = glob(["richtek_spm_cls/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "richtek_spm_cls",
+        "include",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/include",
+        "mtk_sp_spk_amp",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_sp_spk_amp",
+    ],
+)
+
+ddk_module(
+    name = "snd_soc_rt5512",
+    srcs = [
+        "snd_soc_rt5512/rt5512.c",
+    ],
+    out = "snd_soc_rt5512.ko",
+    hdrs = glob(["snd_soc_rt5512/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_rt5512",
+        "richtek_spm_cls",
+        "include",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/include",
+        "mtk_sp_spk_amp",
+        "snd_soc_audiodsp_common",
+    ],
+    deps = [
+        ":richtek_spm_cls",
+        ":mtk_sp_spk_amp",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "snd_soc_tfa98xx",
+    srcs = [
+        "snd_soc_tfa98xx/tfa98xx.c",
+        "snd_soc_tfa98xx/tfa_container.c",
+        "snd_soc_tfa98xx/tfa_dsp.c",
+        "snd_soc_tfa98xx/tfa_init.c",
+    ],
+    out = "snd_soc_tfa98xx.ko",
+    hdrs = glob(["snd_soc_tfa98xx/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_tfa98xx",
+        "include",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/include",
+        "mtk_sp_spk_amp",
+        "snd_soc_audiodsp_common",
+    ],
+    local_defines = [
+        "TFA_NON_DSP_SOLUTION=1",
+    ],
+    deps = [
+        ":mtk_sp_spk_amp",
+        ":snd_soc_audiodsp_common",
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "snd_soc_aw87xxx",
+    srcs = [
+        "snd_soc_aw87xxx/aw87xxx.c",
+        "snd_soc_aw87xxx/aw87xxx_device.c",
+        "snd_soc_aw87xxx/aw87xxx_monitor.c",
+        "snd_soc_aw87xxx/aw87xxx_bin_parse.c",
+        "snd_soc_aw87xxx/aw87xxx_dsp.c",
+        "snd_soc_aw87xxx/aw87xxx_acf_bin.c",
+    ],
+    out = "snd_soc_aw87xxx.ko",
+    hdrs = glob(["snd_soc_aw87xxx/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_aw87xxx",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "snd_soc_mt6366",
+    srcs = [
+        "snd_soc_mt6366/mt6358.c",
+    ],
+    out = "snd_soc_mt6366.ko",
+    hdrs = glob(["snd_soc_mt6366/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_mt6366",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "snd_soc_mt6789_afe",
+    srcs = [
+        "snd_soc_mt6789_afe/mt6789-afe-pcm.c",
+        "snd_soc_mt6789_afe/mt6789-afe-clk.c",
+        "snd_soc_mt6789_afe/mt6789-afe-gpio.c",
+        "snd_soc_mt6789_afe/mt6789-dai-adda.c",
+        "snd_soc_mt6789_afe/mt6789-afe-control.c",
+        "snd_soc_mt6789_afe/mt6789-dai-i2s.c",
+        "snd_soc_mt6789_afe/mt6789-dai-hw-gain.c",
+        "snd_soc_mt6789_afe/mt6789-dai-src.c",
+        "snd_soc_mt6789_afe/mt6789-dai-pcm.c",
+        "snd_soc_mt6789_afe/mt6789-dai-hostless.c",
+        "snd_soc_mt6789_afe/mt6789-misc-control.c",
+    ],
+    out = "snd_soc_mt6789_afe.ko",
+    hdrs = glob(["snd_soc_mt6789_afe/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/sound/soc/mediatek/mt6789",
+        "snd_soc_mt6789_afe",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":snd_soc_audiodsp_common",
+        ":snd_soc_mtk_common",
+    ],
+)
+
+ddk_module(
+    name = "snd_soc_mtk_common",
+    srcs = [
+        "snd_soc_mtk_common/mtk-afe-platform-driver.c",
+        "snd_soc_mtk_common/mtk-afe-fe-dai.c",
+        "snd_soc_mtk_common/mtk-mmap-ion.c",
+        "snd_soc_mtk_common/mtk-usip.c",
+        "snd_soc_mtk_common/mtk-sram-manager.c",
+        "snd_soc_mtk_common/mtk-sp-pcm-ops.c",
+        "snd_soc_mtk_common/mtk-afe-debug.c",
+    ],
+    out = "snd_soc_mtk_common.ko",
+    hdrs = glob(["snd_soc_mtk_common/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_mtk_common",
+        "include/drivers/misc/mediatek/audio_ipi/include",
+        "include/drivers/misc/mediatek/adsp/include",
+        "include/sound/soc/mediatek/common",
+        "include/drivers/misc/mediatek/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_COMPAT=1",
+        "CONFIG_MTK_AEE_FEATURE=1",
+        "CONFIG_MTK_AUDIODSP_SUPPORT=1",
+        "CONFIG_MTK_AURISYS_PHONE_CALL_SUPPORT=1",
+        "CONFIG_MTK_ECCCI_C2K_USB=1",
+        "CONFIG_MTK_ULTRASND_PROXIMITY=1",
+        "CONFIG_MTK_VOW_SUPPORT=1",
+        "CONFIG_SND_SOC_MTK_AUDIO_DSP=1",
+        "CONFIG_SND_SOC_MTK_SRAM=1",
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":adsp",
+        ":audio_ipi",
+        ":mtk_afe_external",
+        ":snd_soc_audiodsp_common",
+    ],
+)
+
+ddk_module(
+    name = "snd_soc_mtk_scp_ultra",
+    srcs = [
+        "snd_soc_mtk_scp_ultra/mtk-scp-ultra-pcm.c",
+        "snd_soc_mtk_scp_ultra/mtk-scp-ultra-mem-control.c",
+        "snd_soc_mtk_scp_ultra/mtk-scp-ultra-platform-driver.c",
+        "snd_soc_mtk_scp_ultra/mtk-scp-ultra-common.c",
+        "snd_soc_mtk_scp_ultra/ultra_ipi.c",
+    ],
+    out = "snd_soc_mtk_scp_ultra.ko",
+    hdrs = glob(["snd_soc_mtk_scp_ultra/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "snd_soc_mtk_scp_ultra",
+        "include/sound/soc/mediatek/common",
+        "include/sound/soc/mediatek/ultrasound/ultra_common",
+        "include/drivers/misc/mediatek/scp/include",
+        "include",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_afe_external",
+        ":mtk_scp_ultra",
+        ":mtk_tinysys_ipi",
+        ":scp",
+    ],
 )
 
 ddk_module(
@@ -6570,12 +7117,14 @@ kernel_module_group(
         ":td4160",
         ":focaltech_noflash_common",
         ":adapter_class",
+        ":adsp",
         ":aee_aed",
         ":aee_hangdet",
         ":aee_rs",
         ":archcounter_timesync",
         ":arm_dsu_pmu",
         ":atf_logger",
+        ":audio_ipi",
         ":ax88179_178a",
         ":backlight_cooling",
         ":blocktag",
@@ -6673,6 +7222,7 @@ kernel_module_group(
         ":mmqos_common",
         ":mmqos_mt6789",
         ":mrdump",
+        ":mt6358_accdet",
         ":mt6358_battery",
         ":mt6358_regulator",
         ":mt635x_auxadc",
@@ -6682,6 +7232,7 @@ kernel_module_group(
         ":mt63xx_oc_debug",
         ":mt6577_auxadc",
         ":mt6789_dcm",
+        ":mt6789_mt6366",
         ":mtk-lpm-dbg-common-v1",
         ":mtk-lpm-dbg-mt6789",
         ":mtk-ssc-dbg-v2",
@@ -6689,6 +7240,7 @@ kernel_module_group(
         ":mtk_battery_oc_throttling",
         ":mtk_boot_common",
         ":mtk_bp_thl",
+        ":mtk_btcvsd",
         ":mtk_charger_algorithm_class",
         ":mtk_charger_framework",
         ":mtk_chg_det",
@@ -6747,6 +7299,10 @@ kernel_module_group(
         ":mtk_pwm",
         ":mtk_qos",
         ":mtk_rpmsg_mbox",
+        ":mtk_scp_audio",
+        ":mtk_scp_audiocommon",
+        ":mtk_scp_ultra",
+        ":mtk_scp_vow",
         ":mtk_scpsys",
         ":mtk_scpsys_bringup",
         ":mtk_sec_heap",
@@ -6754,6 +7310,7 @@ kernel_module_group(
         ":mtk_smi",
         ":mtk_smi_dbg",
         ":mtk_socinfo",
+        ":mtk_sp_spk_amp",
         ":mtk_spmi_pmic",
         ":mtk_ssc",
         ":mtk_swpm",
@@ -6765,6 +7322,7 @@ kernel_module_group(
         ":mtk_u_ether",
         ":mtk_uart_apdma",
         ":mtk_usb_f_rndis",
+        ":mtk_vow",
         ":mtk_wdt",
         ":musb_boost",
         ":musb_hdrc",
@@ -6791,6 +7349,16 @@ kernel_module_group(
         ":rtc_mt6397",
         ":scp",
         ":sec_rng",
+        ":snd_soc_audiodsp_common",
+        ":richtek_spm_cls",
+        ":snd_soc_rt5512",
+        ":snd_soc_tfa98xx",
+        ":snd_soc_aw87xxx",
+        ":snd_soc_fs1599",
+        ":snd_soc_mt6366",
+        ":snd_soc_mt6789_afe",
+        ":snd_soc_mtk_common",
+        ":snd_soc_mtk_scp_ultra",
         ":soc_temp_lvts",
         ":spi_mt65xx",
         ":spmi_mtk_pmif",
