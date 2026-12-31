@@ -4383,14 +4383,6 @@ int ovt_tcm_module_init(void)
 }
 
 //static void __exit ovt_tcm_module_exit(void)
-void ovt_tcm_module_exit(void)
-{
-    platform_driver_unregister(&ovt_tcm_driver);
-
-    ovt_tcm_bus_exit();
-
-    return;
-}
 
 //late_initcall(ovt_tcm_module_init);
 //module_exit(ovt_tcm_module_exit);

@@ -421,13 +421,6 @@ static struct gesture_map gesture_maps[17] = {
 	{ "v0", 0, 0, 0x76, 2 },
 };
 
-void gesture_clear_data(void)
-{
-	mutex_lock(&gesture_data_mutex);
-	gesture_data_char = 0;
-	mutex_unlock(&gesture_data_mutex);
-}
-
 static int SetDozeStatus(void)
 {
 	gesture_status = gesturedouble_enabled || gesturechar_enabled ||
@@ -686,22 +679,6 @@ static void gesture_init(struct tran_ts *ts)
 	TPD_INFO("sysfs_create_group() gesture succeeded!!\n");
 out:
 	TPD_FUNC_EXIT();
-}
-
-void gesture_deinit_node(void)
-{
-	remove_proc_entry("gesture_state", NULL);
-	remove_proc_entry("gesture_function", NULL);
-}
-
-bool is_all_dead(const unsigned char *data, int len)
-{
-	unsigned char acc = 0;
-	int i;
-
-	for (i = 0; i < len; i++)
-		acc |= data[i];
-	return acc == 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1378,11 +1355,6 @@ static struct tran_platform mtk_plat = {
 	.selftest_node = "nvt_selftest",
 	.ops = &mtk_plat_ops,
 };
-
-void init_tran_platform_info(void)
-{
-	g_tran_ts.plat = &mtk_plat;
-}
 
 /* ------------------------------------------------------------------ */
 /* Controller matching                                                */
