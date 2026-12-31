@@ -182,7 +182,7 @@ struct mtk_iommu_data {
 	struct list_head		*hw_list;
 	struct list_head		hw_list_head;
 	struct list_head		list;
-	bool				X6837_sys_saved;
+	bool				s666ln_sys_saved;
 	struct mtk_smi_larb_iommu	larb_imu[MTK_LARB_NR_MAX];
 };
 

@@ -179,9 +179,9 @@ EXPORT_SYMBOL_GPL(mrdump_regist_hang_bt);
 
 static int num_die;
 atomic_t first_cpu = ATOMIC_INIT(-1);
-static int X6837_no_dump = 1; /* the dump path hangs on 6.18 */
-module_param(X6837_no_dump, int, 0644);
-MODULE_PARM_DESC(X6837_no_dump, "X6837: 1 = bypass mrdump die/panic handling (plain panic, keep DRAM)");
+static int s666ln_no_dump = 1; /* the dump path hangs on 6.18 */
+module_param(s666ln_no_dump, int, 0644);
+MODULE_PARM_DESC(s666ln_no_dump, "s666ln: 1 = bypass mrdump die/panic handling (plain panic, keep DRAM)");
 
 int mrdump_common_die(int reboot_reason, const char *msg,
 		      struct pt_regs *regs)
@@ -190,9 +190,9 @@ int mrdump_common_die(int reboot_reason, const char *msg,
 	int next_step;
 	int cpu_tmp;
 
-	if (X6837_no_dump) {
+	if (s666ln_no_dump) {
 		mrdump_rec_exp_type(reboot_reason);
-		pr_notice("mrdump: X6837 bypass (X6837_no_dump=1): %s, plain panic path\n", msg ? msg : "");
+		pr_notice("mrdump: s666ln bypass (s666ln_no_dump=1): %s, plain panic path\n", msg ? msg : "");
 		return NOTIFY_DONE;
 	}
 
