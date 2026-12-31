@@ -13,6 +13,12 @@ ddk_headers(
     includes = ["include"],
 )
 
+ddk_headers(
+    name = "s666ln_dt_bindings",
+    hdrs = glob(["mmqos_mt6789/dt-bindings/**/*.h"]),
+    includes = ["mmqos_mt6789"],
+)
+
 ddk_module(
     name = "adapter_class",
     srcs = [
@@ -411,6 +417,25 @@ ddk_module(
 )
 
 ddk_module(
+    name = "emi",
+    srcs = [
+        "emi/emi-cen.c",
+        "emi/emi-isu.c",
+        "emi/emi-dbg.c",
+        "emi/emi-mpu.c",
+    ],
+    out = "emi.ko",
+    hdrs = glob(["emi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "emi",
+        "include/drivers/misc/mediatek/include",
+        "include/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_cqdma",
     srcs = [
         "mtk_cqdma/mtk-cqdma.c",
@@ -519,6 +544,67 @@ ddk_module(
     deps = [":s666ln_headers"],
 )
 
+
+ddk_module(
+    name = "mmqos_common",
+    srcs = [
+        "mmqos_common/mmqos-mtk.c",
+        "mmqos_common/mmqos-hrt.c",
+    ],
+    out = "mmqos_common.ko",
+    hdrs = glob(["mmqos_common/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mmqos_common",
+        "include/drivers/iommu",
+        "include/drivers/misc/mediatek/mtk-interconnect",
+        "include/drivers/misc/mediatek/qos",
+        "include/drivers/misc/mediatek/mmdvfs",
+        "include",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_MMDVFS_MODULE=1",
+        "CONFIG_INTERCONNECT_MTK_EXTENSION=1",
+        "MTK_M4U_DOM_NR_MAX=16",
+        "MTK_M4U_TAB_NR_MAX=3",
+        "CONFIG_INTERCONNECT_MTK_MMQOS_COMMON=1",
+        "CONFIG_MTK_DRAMC=1",
+        "CONFIG_MTK_SMI=1",
+        "CONFIG_MTK_MMDVFS=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dramc",
+        ":mtk_icc_core",
+        ":mtk_mmdvfs",
+        ":mtk_mmdvfs_debug",
+        ":mtk_smi",
+    ],
+)
+
+ddk_module(
+    name = "mmqos_mt6789",
+    srcs = [
+        "mmqos_mt6789/mmqos_mt6789.c",
+    ],
+    out = "mmqos_mt6789.ko",
+    hdrs = glob(["mmqos_mt6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mmqos_mt6789",
+        "include/drivers/misc/mediatek/mtk-interconnect",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_INTERCONNECT_MTK_EXTENSION=1",
+        "CONFIG_INTERCONNECT_MTK_MMQOS_COMMON=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mmqos_common",
+    ],
+)
 
 ddk_module(
     name = "mrdump",
@@ -692,6 +778,181 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_dramc",
+    srcs = [
+        "mtk_dramc/dramc.c",
+        "mtk_dramc/dramc_bin.c",
+    ],
+    out = "mtk_dramc.ko",
+    hdrs = glob(["mtk_dramc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dramc",
+        "include/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_dvfsrc",
+    srcs = [
+        "mtk_dvfsrc/mtk_dvfsrc.c",
+    ],
+    out = "mtk_dvfsrc.ko",
+    hdrs = glob(["mtk_dvfsrc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dvfsrc",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_scpsys",
+    ],
+)
+
+ddk_module(
+    name = "mtk_dvfsrc_devfreq",
+    srcs = [
+        "mtk_dvfsrc_devfreq/mtk_dvfsrc_devfreq.c",
+    ],
+    out = "mtk_dvfsrc_devfreq.ko",
+    hdrs = glob(["mtk_dvfsrc_devfreq/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dvfsrc_devfreq",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DVFSRC_MODULE=1",
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
+    name = "mtk_dvfsrc_helper",
+    srcs = [
+        "mtk_dvfsrc_helper/dvfsrc-helper.c",
+        "mtk_dvfsrc_helper/dvfsrc-debug-v3.c",
+        "mtk_dvfsrc_helper/dvfsrc-sysfs.c",
+        "mtk_dvfsrc_helper/dvfsrc-debug-v2.c",
+        "mtk_dvfsrc_helper/dvfsrc-met.c",
+        "mtk_dvfsrc_helper/dvfsrc-met-v6873.c",
+        "mtk_dvfsrc_helper/dvfsrc-met-v6765.c",
+        "mtk_dvfsrc_helper/dvfsrc-met-v6768.c",
+        "mtk_dvfsrc_helper/dvfsrc-met-v6983.c",
+        "mtk_dvfsrc_helper/mt6761_qos_config_stub.c",
+    ],
+    out = "mtk_dvfsrc_helper.ko",
+    hdrs = glob(["mtk_dvfsrc_helper/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/include",
+        "mtk_dvfsrc_helper",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    local_defines = [
+        "CONFIG_MTK_AEE_FEATURE=1",
+        "CONFIG_MTK_DRAMC=1",
+        "CONFIG_MTK_DVFSRC=1",
+        "CONFIG_MTK_DVFSRC_HELPER=1",
+        "CONFIG_MTK_DVFSRC_MET=1",
+        "CONFIG_MTK_DVFSRC_MET_MT6761=1",
+        "CONFIG_MTK_DVFSRC_MET_MT6765=1",
+        "CONFIG_MTK_DVFSRC_MET_MT6768=1",
+        "CONFIG_MTK_DVFSRC_MET_MT6873=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dramc",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
+    name = "mtk_dvfsrc_regulator",
+    srcs = [
+        "mtk_dvfsrc_regulator/mtk_dvfsrc_regulator.c",
+    ],
+    out = "mtk_dvfsrc_regulator.ko",
+    hdrs = glob(["mtk_dvfsrc_regulator/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dvfsrc_regulator",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DVFSRC_MODULE=1",
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
+    name = "mtk_dvfsrc_start",
+    srcs = [
+        "mtk_dvfsrc_start/mtk_dvfsrc_start.c",
+    ],
+    out = "mtk_dvfsrc_start.ko",
+    hdrs = glob(["mtk_dvfsrc_start/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dvfsrc_start",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_emi",
+    srcs = [
+        "mtk_emi/mtk_emi.c",
+    ],
+    out = "mtk_emi.ko",
+    hdrs = glob(["mtk_emi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/include",
+        "mtk_emi",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
+    name = "mtk_icc_core",
+    srcs = [
+        "mtk_icc_core/core.c",
+    ],
+    out = "mtk_icc_core.ko",
+    hdrs = glob(["mtk_icc_core/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_icc_core",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_INTERCONNECT_MTK_EXTENSION=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_mbox",
     srcs = [
         "mtk_mbox/mtk_mbox.c",
@@ -716,6 +977,57 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "mtk_mbox_mailbox",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_mmdvfs",
+    srcs = [
+        "mtk_mmdvfs/mtk_mmdvfs.c",
+    ],
+    out = "mtk_mmdvfs.ko",
+    hdrs = glob(["mtk_mmdvfs/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mmdvfs",
+        "include/drivers/misc/mediatek",
+        "include/drivers/tty/serial",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_SMI=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_smi_dbg",
+    ],
+)
+
+ddk_module(
+    name = "mtk_mmdvfs_debug",
+    srcs = [
+        "mtk_mmdvfs_debug/mtk_mmdvfs_debug.c",
+    ],
+    out = "mtk_mmdvfs_debug.ko",
+    hdrs = glob(["mtk_mmdvfs_debug/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mmdvfs_debug",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_pm_domain_disable_unused",
+    srcs = [
+        "mtk_pm_domain_disable_unused/mtk_pm_domain_disable_unused.c",
+    ],
+    out = "mtk_pm_domain_disable_unused.ko",
+    hdrs = glob(["mtk_pm_domain_disable_unused/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pm_domain_disable_unused",
     ],
     deps = [":s666ln_headers"],
 )
@@ -782,6 +1094,110 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":mtk_mbox",
+    ],
+)
+
+ddk_module(
+    name = "mtk_scpsys",
+    srcs = [
+        "mtk_scpsys/mtk-scpsys-common.c",
+        "mtk_scpsys/mtk-scpsys-mt6789.c",
+    ],
+    out = "mtk_scpsys.ko",
+    hdrs = glob(["mtk_scpsys/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_scpsys",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_PM=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_scpsys_bringup",
+    srcs = [
+        "mtk_scpsys_bringup/mtk_scpsys_bringup.c",
+    ],
+    out = "mtk_scpsys_bringup.ko",
+    hdrs = glob(["mtk_scpsys_bringup/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_scpsys_bringup",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_slbc",
+    srcs = [
+        "mtk_slbc/slbc.c",
+    ],
+    out = "mtk_slbc.ko",
+    hdrs = glob(["mtk_slbc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_slbc",
+    ],
+    local_defines = [
+        "CONFIG_MTK_SLBC=1",
+        "CONFIG_MTK_SLBC_IPI=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_smi",
+    srcs = [
+        "mtk_smi/mtk_smi.c",
+    ],
+    out = "mtk_smi.ko",
+    hdrs = glob(["mtk_smi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_smi",
+        "include/drivers/leds",
+        "include/drivers/iommu",
+    ],
+    local_defines = [
+        "CONFIG_MTK_SMI=1",
+        "MTK_M4U_DOM_NR_MAX=16",
+        "MTK_M4U_TAB_NR_MAX=3",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":s666ln_dt_bindings",
+    ],
+)
+
+ddk_module(
+    name = "mtk_smi_dbg",
+    srcs = [
+        "mtk_smi_dbg/mtk_smi_dbg.c",
+    ],
+    out = "mtk_smi_dbg.ko",
+    hdrs = glob(["mtk_smi_dbg/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/include",
+        "mtk_smi_dbg",
+        "include/drivers/iommu",
+        "include/drivers/clk/mediatek",
+        "include",
+    ],
+    local_defines = [
+        "MTK_M4U_DOM_NR_MAX=16",
+        "MTK_M4U_TAB_NR_MAX=3",
+        "CONFIG_MTK_EMI=1",
+        "CONFIG_MTK_SMI=1",
+        "CONFIG_MTK_SMI_BWC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":emi",
+        ":mtk_smi",
     ],
 )
 
@@ -1150,6 +1566,7 @@ kernel_module_group(
         ":clk_mt6789_mmsys",
         ":clk_mt6789_vcodec",
         ":clkbuf",
+        ":emi",
         ":mtk_cqdma",
         ":pinctrl_mtk_common_v2_debug",
         ":tran_common_class",
@@ -1157,6 +1574,8 @@ kernel_module_group(
         ":extdev_io_class",
         ":i2c_mt65xx",
         ":irq_dbg",
+        ":mmqos_common",
+        ":mmqos_mt6789",
         ":mrdump",
         ":mt6358_regulator",
         ":mt635x_auxadc",
@@ -1166,12 +1585,28 @@ kernel_module_group(
         ":mt63xx_oc_debug",
         ":mt6577_auxadc",
         ":mtk_boot_common",
+        ":mtk_dramc",
+        ":mtk_dvfsrc",
+        ":mtk_dvfsrc_devfreq",
+        ":mtk_dvfsrc_helper",
+        ":mtk_dvfsrc_regulator",
+        ":mtk_dvfsrc_start",
+        ":mtk_emi",
+        ":mtk_icc_core",
         ":mtk_mbox",
         ":mtk_mbox_mailbox",
+        ":mtk_mmdvfs",
+        ":mtk_mmdvfs_debug",
+        ":mtk_pm_domain_disable_unused",
         ":mtk_pmic_keys",
         ":mtk_pmic_wrap",
         ":mtk_printk_ctrl",
         ":mtk_rpmsg_mbox",
+        ":mtk_scpsys",
+        ":mtk_scpsys_bringup",
+        ":mtk_slbc",
+        ":mtk_smi",
+        ":mtk_smi_dbg",
         ":mtk_socinfo",
         ":mtk_spmi_pmic",
         ":mtk_tinysys_ipi",
