@@ -1919,10 +1919,10 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	return group;
 }
 
-#define X6837_OF_ARGS_CONST const
+#define S666LN_OF_ARGS_CONST const
 
 static int mtk_iommu_of_xlate(struct device *dev,
-			      X6837_OF_ARGS_CONST struct of_phandle_args *args)
+			      S666LN_OF_ARGS_CONST struct of_phandle_args *args)
 {
 	struct platform_device *m4updev;
 
@@ -3111,7 +3111,7 @@ static int __maybe_unused mtk_iommu_suspend(struct device *dev)
 
 	if (data->plat_data->iommu_type == MM_IOMMU &&
 	    !pm_runtime_status_suspended(dev)) {
-		data->X6837_sys_saved = true;
+		data->s666ln_sys_saved = true;
 		return mtk_iommu_hw_suspend(dev);
 	}
 
@@ -3125,8 +3125,8 @@ static int __maybe_unused mtk_iommu_resume(struct device *dev)
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_EMI_PM))
 		return mtk_iommu_hw_resume(dev);
 
-	if (data->X6837_sys_saved) {
-		data->X6837_sys_saved = false;
+	if (data->s666ln_sys_saved) {
+		data->s666ln_sys_saved = false;
 		return mtk_iommu_hw_resume(dev);
 	}
 
