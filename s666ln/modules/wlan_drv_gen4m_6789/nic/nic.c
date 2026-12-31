@@ -3307,21 +3307,6 @@ uint32_t nicSetAutoTxPower(IN struct ADAPTER *prAdapter,
  * @retval WLAN_STATUS_PENDING
  *         WLAN_STATUS_FAILURE
  */
-/*----------------------------------------------------------------------------*/
-uint32_t nicSetAutoTxPowerControl(IN struct ADAPTER
-	*prAdapter, IN struct CMD_TX_PWR *prTxPwrParam)
-{
-	DEBUGFUNC("nicUpdateTxPower");
-
-	ASSERT(prAdapter);
-
-	return wlanSendSetQueryCmd(prAdapter,
-				   CMD_ID_SET_TX_PWR,
-				   TRUE,
-				   FALSE, FALSE, NULL, NULL,
-				   sizeof(struct CMD_TX_PWR),
-				   (uint8_t *) prTxPwrParam, NULL, 0);
-}
 
 /*----------------------------------------------------------------------------*/
 /*!

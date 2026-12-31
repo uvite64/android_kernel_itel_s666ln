@@ -202,21 +202,6 @@ phys_addr_t gConEmiPhyBaseFinal;
 unsigned long long gConEmiSizeFinal;
 #endif
 
-int CFG80211_Suspend(struct wiphy *wiphy,
-		     struct cfg80211_wowlan *wow)
-{
-	DBGLOG(INIT, INFO, "CFG80211 suspend CB\n");
-
-	return 0;
-}
-
-int CFG80211_Resume(struct wiphy *wiphy)
-{
-	DBGLOG(INIT, INFO, "CFG80211 resume CB\n");
-
-	return 0;
-}
-
 /*******************************************************************************
  *                           P R I V A T E   D A T A
  *******************************************************************************
@@ -3772,36 +3757,6 @@ int set_p2p_mode_handler(struct net_device *netdev,
  *
  * \retval VOID
  */
-/*----------------------------------------------------------------------------*/
-void wlanGetParseConfig(struct ADAPTER *prAdapter)
-{
-	uint8_t *pucConfigBuf;
-	uint32_t u4ConfigReadLen;
-
-	wlanCfgInit(prAdapter, NULL, 0, 0);
-	pucConfigBuf = (uint8_t *) kalMemAlloc(
-			       WLAN_CFG_FILE_BUF_SIZE, VIR_MEM_TYPE);
-	kalMemZero(pucConfigBuf, WLAN_CFG_FILE_BUF_SIZE);
-	u4ConfigReadLen = 0;
-	if (pucConfigBuf) {
-		if (kalRequestFirmware("wifi_sigma.cfg", pucConfigBuf,
-			   WLAN_CFG_FILE_BUF_SIZE, &u4ConfigReadLen,
-			   prAdapter->prGlueInfo->prDev) == 0) {
-			/* ToDo:: Nothing */
-		} else if (kalRequestFirmware("wifi.cfg", pucConfigBuf,
-			   WLAN_CFG_FILE_BUF_SIZE, &u4ConfigReadLen,
-			   prAdapter->prGlueInfo->prDev) == 0) {
-			/* ToDo:: Nothing */
-		}
-
-		if (pucConfigBuf[0] != '\0' && u4ConfigReadLen > 0)
-			wlanCfgParse(prAdapter, pucConfigBuf, u4ConfigReadLen,
-				     TRUE);
-
-		kalMemFree(pucConfigBuf, VIR_MEM_TYPE,
-			   WLAN_CFG_FILE_BUF_SIZE);
-	}			/* pucConfigBuf */
-}
 
 
 #endif

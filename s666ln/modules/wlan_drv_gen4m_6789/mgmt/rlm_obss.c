@@ -140,12 +140,6 @@ void rlmObssInit(struct ADAPTER *prAdapter)
  *
  * \return none
  */
-/*----------------------------------------------------------------------------*/
-u_int8_t rlmObssUpdateChnlLists(struct ADAPTER *prAdapter,
-				struct SW_RFB *prSwRfb)
-{
-	return TRUE;
-}
 
 /*----------------------------------------------------------------------------*/
 /*!

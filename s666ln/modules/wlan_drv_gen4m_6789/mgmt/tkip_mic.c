@@ -332,34 +332,6 @@ tkipMicGen(IN uint8_t *pucMickey,
  *
  * \retval NONE
  */
-/*----------------------------------------------------------------------------*/
-void
-tkipMicEncapsulate(IN uint8_t *pucDa,
-		   IN uint8_t *pucSa,
-		   IN uint8_t ucPriority,
-		   IN uint16_t u2PayloadLen, IN uint8_t *pucPayload,
-		   IN uint8_t *pucMic, IN uint8_t *pucMicKey)
-{
-	uint8_t aucMic[8];	/* MIC' */
-
-	DEBUGFUNC("tkipSwMsduEncapsulate");
-	DBGLOG(RSN, LOUD,
-	       "MIC key %02x-%02x-%02x-%02x %02x-%02x-%02x-%02x\n",
-	       pucMicKey[0], pucMicKey[1], pucMicKey[2], pucMicKey[3],
-	       pucMicKey[4], pucMicKey[5], pucMicKey[6], pucMicKey[7]);
-
-	tkipMicGen(pucMicKey, (uint8_t *) pucPayload, u2PayloadLen,
-		   pucSa, pucDa, ucPriority, aucMic);
-
-	kalMemCopy((uint8_t *) pucMic, &aucMic[0],
-		   WLAN_MAC_MIC_LEN);
-
-	DBGLOG(RSN, LOUD,
-	       "Mic %02x-%02x-%02x-%02x-%02x-%02x-%02x-%02x\n",
-	       pucMic[0], pucMic[1], pucMic[2], pucMic[3], pucMic[4],
-	       pucMic[5], pucMic[6], pucMic[7]);
-
-}				/* tkipSwMsduEncapsulate */
 
 /*----------------------------------------------------------------------------*/
 u_int8_t tkipMicDecapsulate(IN struct SW_RFB *prSwRfb,

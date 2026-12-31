@@ -1162,18 +1162,6 @@ uint32_t kal_is_skb_gro(struct ADAPTER *prAdapter, uint8_t ucBssIdx)
 	return 0;
 }
 
-uint32_t kal_is_udp_enable_gro(struct ADAPTER *prAdapter, uint8_t ucBssIdx)
-{
-	struct PERF_MONITOR *prPerMonitor;
-	struct WIFI_VAR *prWifiVar = &prAdapter->rWifiVar;
-
-	prPerMonitor = &prAdapter->rPerMonitor;
-	if (prPerMonitor->ulRxTp[ucBssIdx] > prWifiVar->u4UdpEnableGroTputTh)
-		return 1;
-
-	return 0;
-}
-
 #include <net/gro.h>
 static inline void napi_gro_flush_list(struct napi_struct *napi)
 {
@@ -2715,21 +2703,6 @@ void kalSendCompleteAndAwakeQueue(IN struct GLUE_INFO
  *
  * \note
  */
-/*----------------------------------------------------------------------------*/
-void kalQueryRegistryMacAddr(IN struct GLUE_INFO
-			     *prGlueInfo, OUT uint8_t *paucMacAddr)
-{
-	uint8_t aucZeroMac[MAC_ADDR_LEN] = { 0, 0, 0, 0, 0, 0 }
-
-	DEBUGFUNC("kalQueryRegistryMacAddr");
-
-	ASSERT(prGlueInfo);
-	ASSERT(paucMacAddr);
-
-	kalMemCopy((void *) paucMacAddr, (void *) aucZeroMac,
-		   MAC_ADDR_LEN);
-
-}				/* end of kalQueryRegistryMacAddr() */
 
 #if CFG_SUPPORT_EXT_CONFIG
 /*----------------------------------------------------------------------------*/
@@ -3260,16 +3233,6 @@ kalOidComplete(IN struct GLUE_INFO *prGlueInfo,
 void kalOidClearance(IN struct GLUE_INFO *prGlueInfo)
 {
 
-}
-
-void kalGetLocalTime(unsigned long long *sec, unsigned long *nsec)
-{
-	if (sec != NULL && nsec != NULL) {
-		*sec = local_clock();
-		*nsec = do_div(*sec, 1000000000)/1000;
-	} else
-		DBGLOG(INIT, ERROR,
-			"The input parameters error when get local time\n");
 }
 
 /*
@@ -8930,13 +8893,6 @@ void kalInitDevWakeup(struct ADAPTER *prAdapter, struct device *prDev)
 	 */
 	if (prAdapter->rWifiVar.ucWow)
 		device_init_wakeup(prDev, TRUE);
-}
-
-u_int8_t kalIsOuiMask(const uint8_t pucMacAddrMask[MAC_ADDR_LEN])
-{
-	return (pucMacAddrMask[0] == 0xFF &&
-		pucMacAddrMask[1] == 0xFF &&
-		pucMacAddrMask[2] == 0xFF);
 }
 
 u_int8_t kalIsValidMacAddr(const uint8_t *addr)
