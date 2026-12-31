@@ -659,6 +659,34 @@ ddk_module(
 )
 
 ddk_module(
+    name = "fhctl",
+    srcs = [
+        "fhctl/clk-fhctl.c",
+        "fhctl/clk-fhctl-ap.c",
+        "fhctl/clk-fhctl-pll.c",
+        "fhctl/clk-fhctl-debug.c",
+        "fhctl/clk-fhctl-mcupm.c",
+    ],
+    out = "fhctl.ko",
+    hdrs = glob(["fhctl/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/drivers/misc/mediatek/mcupm",
+        "fhctl",
+        "include",
+        "include/include",
+    ],
+    local_defines = [
+        "USE_FHCTL_MCUPM",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mcupm",
+        ":mtk_tinysys_ipi",
+    ],
+)
+
+ddk_module(
     name = "i2c_mt65xx",
     srcs = [
         "i2c_mt65xx/i2c_mt65xx.c",
@@ -686,6 +714,26 @@ ddk_module(
     deps = [":s666ln_headers"],
 )
 
+
+ddk_module(
+    name = "mcupm",
+    srcs = [
+        "mcupm/mcupm_driver.c",
+    ],
+    out = "mcupm.ko",
+    hdrs = glob(["mcupm/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mcupm",
+        "include/include/linux/soc/mediatek",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_mbox",
+        ":mtk_tinysys_ipi",
+    ],
+)
 
 ddk_module(
     name = "mmqos_common",
@@ -926,6 +974,139 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk-lpm-dbg-common-v1",
+    srcs = [
+        "mtk_lpm_dbg_common_v1/lpm_dbg_cpuidle_status.c",
+        "mtk_lpm_dbg_common_v1/mtk_cpupm_dbg.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_cpuidle_control.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_cpuidle_fs.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_cpuidle_profile.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_cpuidle_state.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_fs_common.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_trace.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_logger.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_rc_fs.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_timer.c",
+        "mtk_lpm_dbg_common_v1/lpm_dbg_pm.c",
+        "mtk_lpm_dbg_common_v1/mtk_dbg_cpuidle_cpc.c",
+        "mtk_lpm_dbg_common_v1/mtk_cpuidle_cpc.c",
+        "mtk_lpm_dbg_common_v1/lpm_pwr_gs.c",
+        "mtk_lpm_dbg_common_v1/gs/v1/lpm_pwr_gs_common.c",
+        "mtk_lpm_dbg_common_v1/gs/v1/lpm_pwr_gs_dump_clk.c",
+        "mtk_lpm_dbg_common_v1/gs/v1/lpm_pwr_gs_dump_pmic.c",
+    ],
+    out = "mtk-lpm-dbg-common-v1.ko",
+    hdrs = glob(["mtk_lpm_dbg_common_v1/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_lpm_dbg_common_v1",
+        "include/include",
+        "include/drivers/misc/mediatek/lpm",
+        "include/drivers/misc/mediatek/lpm/inc",
+        "include/drivers/misc/mediatek/lpm/mtk_lpm_fs",
+        "include/drivers/misc/mediatek/lpm/modules",
+        "include/drivers/misc/mediatek/lpm/modules/include",
+        "include/drivers/misc/mediatek/lpm/modules/include/gs",
+        "include/drivers/misc/mediatek/lpm/modules/include/gs/v1",
+    ],
+    local_defines = [
+        "MTK_LPM_MODE_MODULE",
+    ],
+    copts = [
+        "-include",
+        "include/linux/soc/mediatek/mtk_sip_svc.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_lpm",
+    ],
+)
+
+ddk_module(
+    name = "mtk-lpm-dbg-mt6789",
+    srcs = [
+        "mtk_lpm_dbg_mt6789/dbg_init.c",
+        "mtk_lpm_dbg_mt6789/dbg_fs.c",
+        "mtk_lpm_dbg_mt6789/dbg_spm_fs.c",
+        "mtk_lpm_dbg_mt6789/lpm_logger.c",
+        "mtk_lpm_dbg_mt6789/lpm_trace_event.c",
+    ],
+    out = "mtk-lpm-dbg-mt6789.ko",
+    hdrs = glob(["mtk_lpm_dbg_mt6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_lpm_dbg_mt6789",
+        "include/include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/lpm",
+        "include/drivers/misc/mediatek/lpm/inc",
+        "include/drivers/misc/mediatek/lpm/inc/lpm_trace_event",
+        "include/drivers/misc/mediatek/lpm/mtk_lpm_fs",
+        "include/drivers/misc/mediatek/lpm/modules",
+        "include/drivers/misc/mediatek/lpm/modules/include",
+        "include/drivers/misc/mediatek/lpm/modules/include/gs",
+        "include/drivers/misc/mediatek/lpm/modules/include/gs/v1",
+        "include/drivers/misc/mediatek/lpm/modules/include/mt6789",
+        "include/drivers/misc/mediatek/lpm/modules/debug",
+        "include/drivers/misc/mediatek/lpm/modules/debug/v1",
+        "include/drivers/misc/mediatek/lpm/modules/debug/mt6789",
+    ],
+    local_defines = [
+        "MTK_LPM_MODE_MODULE",
+    ],
+    copts = [
+        "-include",
+        "include/linux/soc/mediatek/mtk_sip_svc.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk-lpm-dbg-common-v1",
+        ":mtk_lpm",
+    ],
+)
+
+ddk_module(
+    name = "mtk-ssc-dbg-v2",
+    srcs = [
+        "mtk_ssc_dbg_v2/ssc_dbg_v2.c",
+    ],
+    out = "mtk-ssc-dbg-v2.ko",
+    hdrs = glob(["mtk_ssc_dbg_v2/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_ssc_dbg_v2",
+        "include/include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/tinysys_scmi",
+        "include/drivers/misc/mediatek/ssc/inc",
+    ],
+    copts = [
+        "-include",
+        "include/linux/soc/mediatek/mtk_sip_svc.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_ssc",
+    ],
+)
+
+ddk_module(
+    name = "mtk_afe_external",
+    srcs = [
+        "mtk_afe_external/mtk_afe_external.c",
+    ],
+    out = "mtk_afe_external.ko",
+    hdrs = glob(["mtk_afe_external/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_afe_external",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_boot_common",
     srcs = [
         "mtk_boot_common/mtk_boot_common.c",
@@ -1125,6 +1306,68 @@ ddk_module(
         "CONFIG_INTERCONNECT_MTK_EXTENSION=1",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_lpm",
+    srcs = [
+        "mtk_lpm/lpm_module.c",
+        "mtk_lpm/lpm_call.c",
+        "mtk_lpm/lpm_registry.c",
+        "mtk_lpm/mtk_cpuidle_sysfs.c",
+        "mtk_lpm/mtk_lp_sysfs.c",
+        "mtk_lpm/mtk_suspend_sysfs.c",
+        "mtk_lpm/mtk_spm_sysfs.c",
+        "mtk_lpm/mtk_lpm_sysfs.c",
+        "mtk_lpm/mtk_lp_sysfs_procfs.c",
+        "mtk_lpm/lpm_platform.c",
+        "mtk_lpm/lpm_irqremain.c",
+        "mtk_lpm/lpm_resource_ctrl.c",
+        "mtk_lpm/lpm_rc.c",
+        "mtk_lpm/lpm_trace.c",
+        "mtk_lpm/lpm_trace_event.c",
+    ],
+    out = "mtk_lpm.ko",
+    hdrs = glob(["mtk_lpm/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_lpm",
+        "include/include",
+        "include/drivers/misc/mediatek/lpm/modules/include",
+        "include/drivers/misc/mediatek/lpm/inc",
+        "include/drivers/misc/mediatek/lpm",
+    ],
+    local_defines = [
+        "MTK_LPM_MODE_MODULE",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_lpm_plat_v1",
+    srcs = [
+        "mtk_lpm_plat_v1/lpm_plat.c",
+        "mtk_lpm_plat_v1/lpm_plat_apmcu.c",
+        "mtk_lpm_plat_v1/lpm_plat_suspend.c",
+    ],
+    out = "mtk_lpm_plat_v1.ko",
+    hdrs = glob(["mtk_lpm_plat_v1/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_lpm_plat_v1",
+        "include/include",
+        "include/drivers/misc/mediatek/lpm/modules/include",
+        "include/drivers/misc/mediatek/lpm/inc",
+        "include/drivers/misc/mediatek/lpm",
+    ],
+    local_defines = [
+        "MTK_LPM_MODE_MODULE",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk-lpm-dbg-common-v1",
+        ":mtk_lpm",
+    ],
 )
 
 ddk_module(
@@ -1329,6 +1572,38 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_qos",
+    srcs = [
+        "mtk_qos/mtk_qos_common.c",
+        "mtk_qos/mtk_qos_bound.c",
+        "mtk_qos/mtk_qos_sysfs.c",
+        "mtk_qos/mtk_qos_share.c",
+        "mtk_qos/qos-v6893.c",
+        "mtk_qos/mtk_qos_scmi.c",
+    ],
+    out = "mtk_qos.ko",
+    hdrs = glob(["mtk_qos/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_qos",
+        "include/drivers/misc/mediatek/sspm/v3",
+        "include/drivers/misc/mediatek/tinysys_scmi",
+        "include/include",
+    ],
+    local_defines = [
+        "MTK_SCMI",
+        "CONFIG_MTK_TINYSYS_SSPM_V3=1",
+        "CONFIG_INTERCONNECT_MTK_MMQOS_COMMON=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":sspm_v3",
+        ":mmqos_common",
+        ":tinysys_scmi",
+    ],
+)
+
+ddk_module(
     name = "mtk_rpmsg_mbox",
     srcs = [
         "mtk_rpmsg_mbox/mtk_rpmsg_mbox.c",
@@ -1482,6 +1757,25 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_ssc",
+    srcs = [
+        "mtk_ssc/ssc_module.c",
+    ],
+    out = "mtk_ssc.ko",
+    hdrs = glob(["mtk_ssc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_ssc",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/tinysys_scmi",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tinysys_scmi",
+    ],
+)
+
+ddk_module(
     name = "mtk_tinysys_ipi",
     srcs = [
         "mtk_tinysys_ipi/mtk_tinysys_ipi.c",
@@ -1621,6 +1915,30 @@ ddk_module(
 )
 
 ddk_module(
+    name = "pmsr",
+    srcs = [
+        "pmsr/pmsr.c",
+    ],
+    out = "pmsr.ko",
+    hdrs = glob(["pmsr/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pmsr",
+        "include/drivers/misc/mediatek/sspm/v2",
+        "include/drivers/misc/mediatek/tinysys_scmi",
+    ],
+    local_defines = [
+        "CONFIG_MTK_PLAT_POWER_6893=1",
+        "CONFIG_MTK_TINYSYS_SCMI=1",
+        "CONFIG_MTK_TINYSYS_SSPM_V2=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tinysys_scmi",
+    ],
+)
+
+ddk_module(
     name = "reboot_mode",
     srcs = [
         "reboot_mode/reboot_mode.c",
@@ -1705,6 +2023,57 @@ ddk_module(
 )
 
 ddk_module(
+    name = "scp",
+    srcs = [
+        "scp/scp_feature_table.c",
+        "scp/scp_awake.c",
+        "scp/scp_dvfs.c",
+        "scp/scp_helper.c",
+        "scp/scp_excep.c",
+        "scp/scp_wrapper_ipi.c",
+        "scp/scp_irq.c",
+        "scp/scp_logger.c",
+        "scp/scp_l1c.c",
+        "scp/scp_scpctl.c",
+        "scp/scp_hwvoter_dbg.c",
+    ],
+    out = "scp.ko",
+    hdrs = glob(["scp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/include",
+        "include/sound/soc/mediatek/common",
+        "scp",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/devfreq",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/include/spm",
+        "include/include/linux/mfd/mt6358",
+        "include/drivers/clk/mediatek",
+    ],
+    local_defines = [
+        "CONFIG_DEBUG_FS=1",
+        "CONFIG_FPGA_EARLY_PORTING=1",
+        "CONFIG_MTK_AEE_FEATURE=1",
+        "CONFIG_MTK_EMI=1",
+        "CONFIG_MTK_TINYSYS_SCP_LOGGER_SUPPORT=1",
+        "CONFIG_MTK_HANG_DETECT=1",
+        "CONFIG_OF=1",
+        "CONFIG_OF_RESERVED_MEM=1",
+        "CONFIG_PROC_FS=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":clk_fmeter_mt6789",
+        ":emi",
+        ":mtk_afe_external",
+        ":mtk_mbox",
+        ":mtk_tinysys_ipi",
+    ],
+)
+
+ddk_module(
     name = "spmi_mtk_pmif",
     srcs = [
         "spmi_mtk_pmif/spmi-mtk-pmif-core.c",
@@ -1721,6 +2090,50 @@ ddk_module(
         "CONFIG_MTK_HANG_DETECT=1",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "spmtwam",
+    srcs = [
+        "spmtwam/spmtwam.c",
+    ],
+    out = "spmtwam.ko",
+    hdrs = glob(["spmtwam/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "spmtwam",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "sspm_v3",
+    srcs = [
+        "sspm_v3/sspm_sysfs.c",
+        "sspm_v3/sspm_helper.c",
+        "sspm_v3/sspm_plt.c",
+        "sspm_v3/sspm_logger_impl.c",
+        "sspm_v3/sspm_timesync.c",
+        "sspm_v3/sspm_reservedmem.c",
+        "sspm_v3/sspm_emi_mpu.c",
+        "sspm_v3/sspm_ipi_mbox.c",
+        "sspm_v3/sspm_mbox.c",
+    ],
+    out = "sspm_v3.ko",
+    hdrs = glob(["sspm_v3/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "sspm_v3",
+        "include/drivers/misc/mediatek/sspm",
+        "include/drivers/misc/mediatek/tinysys_scmi",
+        "include/drivers/misc/mediatek/include",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":emi",
+        ":tinysys_scmi",
+    ],
 )
 
 ddk_module(
@@ -1766,6 +2179,64 @@ ddk_module(
     includes = [
         "ufs_mtk_rpmb",
         "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "vcp",
+    srcs = [
+        "vcp/vcp_helper.c",
+        "vcp/vcp_excep.c",
+        "vcp/vcp_irq.c",
+        "vcp/vcp_logger.c",
+        "vcp/vcp_l1c.c",
+        "vcp/vcp_vcpctl.c",
+        "vcp/vcp_feature_table.c",
+        "vcp/vcp_awake.c",
+    ],
+    out = "vcp.ko",
+    hdrs = glob(["vcp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "vcp",
+        "include/drivers/misc/mediatek/vcp/include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/vcp/rv",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/clk/mediatek",
+        "include",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":clk_fmeter_mt6789",
+        ":mtk_mbox",
+        ":mtk_smi_dbg",
+        ":mtk_tinysys_ipi",
+        ":vcp_status",
+    ],
+)
+
+ddk_module(
+    name = "vcp_status",
+    srcs = [
+        "vcp_status/vcp_status.c",
+    ],
+    out = "vcp_status.ko",
+    hdrs = glob(["vcp_status/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "vcp_status",
+        "include/drivers/misc/mediatek/vcp/include",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/vcp/rv",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/clk/mediatek",
+        "include/include",
     ],
     deps = [":s666ln_headers"],
 )
@@ -1943,8 +2414,10 @@ kernel_module_group(
         ":tran_common_class",
         ":transsion_tranlog",
         ":extdev_io_class",
+        ":fhctl",
         ":i2c_mt65xx",
         ":irq_dbg",
+        ":mcupm",
         ":mmqos_common",
         ":mmqos_mt6789",
         ":mrdump",
@@ -1956,6 +2429,10 @@ kernel_module_group(
         ":mt63xx_oc_debug",
         ":mt6577_auxadc",
         ":mt6789_dcm",
+        ":mtk-lpm-dbg-common-v1",
+        ":mtk-lpm-dbg-mt6789",
+        ":mtk-ssc-dbg-v2",
+        ":mtk_afe_external",
         ":mtk_boot_common",
         ":mtk_dcm",
         ":mtk_dramc",
@@ -1966,6 +2443,8 @@ kernel_module_group(
         ":mtk_dvfsrc_start",
         ":mtk_emi",
         ":mtk_icc_core",
+        ":mtk_lpm",
+        ":mtk_lpm_plat_v1",
         ":mtk_mbox",
         ":mtk_mbox_mailbox",
         ":mtk_mmc",
@@ -1977,6 +2456,7 @@ kernel_module_group(
         ":mtk_pmic_keys",
         ":mtk_pmic_wrap",
         ":mtk_printk_ctrl",
+        ":mtk_qos",
         ":mtk_rpmsg_mbox",
         ":mtk_scpsys",
         ":mtk_scpsys_bringup",
@@ -1985,6 +2465,7 @@ kernel_module_group(
         ":mtk_smi_dbg",
         ":mtk_socinfo",
         ":mtk_spmi_pmic",
+        ":mtk_ssc",
         ":mtk_tinysys_ipi",
         ":mtk_uart_apdma",
         ":mtk_wdt",
@@ -1994,14 +2475,20 @@ kernel_module_group(
         ":pidmap",
         ":pmic_lbat_service",
         ":pmic_lvsys_notify",
+        ":pmsr",
         ":reboot_mode",
         ":rpmb",
         ":rpmb_mtk",
         ":rt5133_regulator",
         ":rtc_mt6397",
+        ":scp",
         ":spmi_mtk_pmif",
+        ":spmtwam",
+        ":sspm_v3",
         ":syscon_reboot_mode",
         ":tinysys_scmi",
         ":ufs_mtk_rpmb",
+        ":vcp",
+        ":vcp_status",
     ],
 )
