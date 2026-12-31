@@ -110,7 +110,7 @@ static int gf_init(struct tran_fp_data *d, void __user *arg)
 		ret = mtk_disp_notifier_register("FINGERPRINT", &d->nb);
 		if (ret)
 			fp_info("mtk_disp_notifier_register failed:%d\n\n", ret);
-		d->nb_registered = true;
+		d->nb_registered = !ret;
 	}
 	d->gf_irq_cnt = 0;
 	d->gf_inited = true;
@@ -130,6 +130,7 @@ static int gf_exit(struct tran_fp_data *d)
 	}
 	if (d->nb_registered) {
 		fp_info(" unregister lcm callback\n");
+		mtk_disp_notifier_unregister(&d->nb);
 		d->nb_registered = false;
 	}
 	d->gf_inited = false;
@@ -236,8 +237,10 @@ static int ff_free_driver(struct tran_fp_data *d)
 	fp_info(" ======FF_IOC_FREE_DRIVER======\n");
 	if (!d->driver_inited)
 		return 0;
-	if (d->nb_registered)
+	if (d->nb_registered) {
+		mtk_disp_notifier_unregister(&d->nb);
 		d->nb_registered = false;
+	}
 	d->ops.close_clock(d);
 	if (d->input) {
 		input_unregister_device(d->input);

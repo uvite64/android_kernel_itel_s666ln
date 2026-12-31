@@ -1089,10 +1089,9 @@ static int tran_fp_probe(struct spi_device *spi)
 		goto err_input;
 	}
 
-	if (d->nb.notifier_call) {
-		mtk_disp_notifier_register("FINGERPRINT", &d->nb);
-		d->nb_registered = true;
-	}
+	if (d->nb.notifier_call)
+		d->nb_registered =
+			!mtk_disp_notifier_register("FINGERPRINT", &d->nb);
 	d->screen_on = 1;
 	d->fpc_wakeup_enable = 0;
 	d->fw_info = 0;
@@ -1149,6 +1148,10 @@ static void tran_fp_remove(struct spi_device *spi)
 	int ret;
 
 	fp_info(" entered!\n\n");
+	if (d->nb_registered) {
+		mtk_disp_notifier_unregister(&d->nb);
+		d->nb_registered = false;
+	}
 	d->ops.disable_irq(d);
 	tran_netlink_destroy(d);
 	if (d->irq && g_tran_fp_req_irq_times == 1) {

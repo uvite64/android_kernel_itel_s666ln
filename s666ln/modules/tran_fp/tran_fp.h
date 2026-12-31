@@ -191,6 +191,7 @@ extern struct mtk_chip_config tran_chip_config;
 extern int tran_fp_pid;			/* HAL netlink pid */
 extern u8 tran_fp_android_version;
 int mtk_disp_notifier_register(const char *source, struct notifier_block *nb);
+int mtk_disp_notifier_unregister(struct notifier_block *nb);
 void mt_spi_enable_master_clk(struct spi_device *spidev);
 void mt_spi_disable_master_clk(struct spi_device *spidev);
 void set_tee_worker_threads_on_big_core(bool big_core, unsigned int mask);
