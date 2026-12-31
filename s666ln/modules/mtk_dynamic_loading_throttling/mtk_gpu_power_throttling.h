@@ -1,0 +1,1 @@
+../pmic_lbat_service/mtk_gpu_power_throttling.h

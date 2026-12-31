@@ -1,0 +1,1 @@
+../pmic_lbat_service/mtk_battery_oc_throttling.h
