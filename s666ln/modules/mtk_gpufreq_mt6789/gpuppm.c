@@ -466,24 +466,6 @@ struct gpufreq_debug_limit_info gpuppm_get_debug_limit_info(enum gpufreq_target 
 	return limit_info;
 }
 
-struct gpufreq_debug_limit_info gpuppm_get_debug_limit_info_stack(void)
-{
-	struct gpufreq_debug_limit_info limit_info = {};
-
-	mutex_lock(&gpuppm_lock);
-
-	limit_info.ceiling = g_stack.ceiling;
-	limit_info.c_limiter = g_stack.c_limiter;
-	limit_info.c_priority = g_stack.c_priority;
-	limit_info.floor = g_stack.floor;
-	limit_info.f_limiter = g_stack.f_limiter;
-	limit_info.f_priority = g_stack.f_priority;
-
-	mutex_unlock(&gpuppm_lock);
-
-	return limit_info;
-}
-
 int gpuppm_set_limit(enum gpufreq_target target, enum gpuppm_limiter limiter,
 	int ceiling_info, int floor_info)
 {

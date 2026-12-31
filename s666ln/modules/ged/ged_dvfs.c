@@ -476,11 +476,6 @@ void ged_dvfs_set_tuning_mode(GED_DVFS_TUNING_MODE eMode)
 	g_eTuningMode = eMode;
 }
 
-void ged_dvfs_set_tuning_mode_wrap(int eMode)
-{
-	ged_dvfs_set_tuning_mode((GED_DVFS_TUNING_MODE)eMode);
-}
-
 GED_DVFS_TUNING_MODE ged_dvfs_get_tuning_mode(void)
 {
 	return g_eTuningMode;
@@ -1996,46 +1991,9 @@ void ged_dvfs_sw_vsync_query_data(struct GED_DVFS_UM_QUERY_PACK *psQueryData)
 	psQueryData->ui32BoostValue = g_ui32BoostValue;
 }
 
-void ged_dvfs_track_latest_record(enum MTK_GPU_DVFS_TYPE *peType,
-	unsigned long *pulFreq)
-{
-	*peType = g_CommitType;
-	*pulFreq = g_ulCommitFreq;
-}
-
-unsigned long ged_dvfs_get_gpu_commit_freq(void)
-{
-	return ged_commit_freq;
-}
-
-unsigned long ged_dvfs_get_gpu_commit_opp_freq(void)
-{
-	return ged_commit_opp_freq;
-}
-
 unsigned int ged_dvfs_get_gpu_loading(void)
 {
 	return gpu_av_loading;
-}
-
-unsigned int ged_dvfs_get_gpu_loading2(int reset)
-{
-	int loading = 0;
-	unsigned long ui32IRQFlags;
-
-	spin_lock_irqsave(&load_info_lock, ui32IRQFlags);
-
-	if (g_loading2_count > 0)
-		loading = g_loading2_sum / g_loading2_count;
-
-	if (reset) {
-		g_loading2_sum = 0;
-		g_loading2_count = 0;
-	}
-
-	spin_unlock_irqrestore(&load_info_lock, ui32IRQFlags);
-
-	return loading;
 }
 
 unsigned int ged_dvfs_get_gpu_blocking(void)
@@ -2058,12 +2016,6 @@ void ged_dvfs_get_gpu_pre_freq(struct GED_DVFS_FREQ_DATA *psData)
 {
 	psData->ui32Idx = g_ui32PreFreqID;
 	psData->ulFreq = ged_get_freq_by_idx(g_ui32PreFreqID);
-}
-
-void ged_get_gpu_dvfs_cal_freq(unsigned long *p_policy_tar_freq, int *pmode)
-{
-	*p_policy_tar_freq = g_policy_tar_freq;
-	*pmode = g_mode;
 }
 
 GED_ERROR ged_dvfs_probe_signal(int signo)
@@ -2095,11 +2047,6 @@ GED_ERROR ged_dvfs_probe_signal(int signo)
 		g_probe_pid = GED_NO_UM_SERVICE;
 		return GED_ERROR_INVALID_PARAMS;
 	}
-}
-
-void set_target_fps(int i32FPS)
-{
-	g_ulvsync_period = get_ns_period_from_fps(i32FPS);
 }
 
 GED_ERROR ged_dvfs_probe(int pid)
