@@ -646,7 +646,7 @@ init_alert_err:
 	return -EINVAL;
 }
 
-int rt1711_alert_status_clear(struct tcpc_device *tcpc, uint32_t mask)
+static int rt1711_alert_status_clear(struct tcpc_device *tcpc, uint32_t mask)
 {
 	int ret;
 	uint16_t mask_t1;
@@ -828,7 +828,7 @@ static inline int rt1711_fault_status_vconn_ov(struct tcpc_device *tcpc)
 	return rt1711_i2c_write8(tcpc, RT1711H_REG_BMC_CTRL, ret);
 }
 
-int rt1711_fault_status_clear(struct tcpc_device *tcpc, uint8_t status)
+static int rt1711_fault_status_clear(struct tcpc_device *tcpc, uint8_t status)
 {
 	int ret;
 
@@ -839,7 +839,7 @@ int rt1711_fault_status_clear(struct tcpc_device *tcpc, uint8_t status)
 	return 0;
 }
 
-int rt1711_get_alert_mask(struct tcpc_device *tcpc, uint32_t *mask)
+static int rt1711_get_alert_mask(struct tcpc_device *tcpc, uint32_t *mask)
 {
 	int ret;
 #if CONFIG_TCPC_VSAFE0V_DETECT_IC
@@ -864,7 +864,7 @@ int rt1711_get_alert_mask(struct tcpc_device *tcpc, uint32_t *mask)
 	return 0;
 }
 
-int rt1711_get_alert_status(struct tcpc_device *tcpc, uint32_t *alert)
+static int rt1711_get_alert_status(struct tcpc_device *tcpc, uint32_t *alert)
 {
 	int ret;
 #if CONFIG_TCPC_VSAFE0V_DETECT_IC
@@ -914,7 +914,7 @@ static int rt1711_get_power_status(
 	return 0;
 }
 
-int rt1711_get_fault_status(struct tcpc_device *tcpc, uint8_t *status)
+static int rt1711_get_fault_status(struct tcpc_device *tcpc, uint8_t *status)
 {
 	int ret;
 

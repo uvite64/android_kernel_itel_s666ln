@@ -35,7 +35,7 @@ static void postpone_vdm_event(struct tcpc_device *tcpc)
 }
 #endif	/* CONFIG_USB_PD_POSTPONE_VDM */
 
-struct pd_msg *__pd_alloc_msg(struct tcpc_device *tcpc)
+static struct pd_msg *__pd_alloc_msg(struct tcpc_device *tcpc)
 {
 	int i;
 	uint8_t mask;
@@ -82,7 +82,7 @@ static void __pd_free_event(
 	}
 }
 
-bool __pd_is_msg_empty(struct tcpc_device *tcpc)
+static bool __pd_is_msg_empty(struct tcpc_device *tcpc)
 {
 	int i;
 	uint8_t mask;

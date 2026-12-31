@@ -145,7 +145,7 @@ EXPORT_SYMBOL(pd_dbg_info);
 
 static struct task_struct *print_out_tsk;
 
-int pd_dbg_info_init(void)
+static int pd_dbg_info_init(void)
 {
 	pr_info("%s\n", __func__);
 	mutex_init(&buff_lock);
@@ -157,7 +157,7 @@ int pd_dbg_info_init(void)
 	return 0;
 }
 
-void pd_dbg_info_exit(void)
+static void pd_dbg_info_exit(void)
 {
 	event_loop_thread_stop = true;
 	wake_up_interruptible(&event_loop_wait_que);

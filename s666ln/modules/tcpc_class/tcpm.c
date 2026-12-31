@@ -779,7 +779,7 @@ static int tcpm_put_tcp_dpm_event_bk(
 	uint32_t tout_ms, uint8_t *data, uint8_t size);
 #endif	/* CONFIG_USB_PD_BLOCK_TCPM */
 
-int tcpm_put_tcp_dpm_event_cb(struct tcpc_device *tcpc,
+static int tcpm_put_tcp_dpm_event_cb(struct tcpc_device *tcpc,
 	struct tcp_dpm_event *event,
 	const struct tcp_dpm_event_cb_data *cb_data)
 {

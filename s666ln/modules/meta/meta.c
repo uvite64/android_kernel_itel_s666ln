@@ -80,7 +80,7 @@ static void remove_config(struct usb_composite_dev *cdev,
 	}
 }
 
-void usb_remove_config(struct usb_composite_dev *cdev,
+static void usb_remove_config(struct usb_composite_dev *cdev,
 		      struct usb_configuration *config)
 {
 	unsigned long flags;
@@ -1227,7 +1227,7 @@ static void do_android_usb_state_monitor_work(struct work_struct *work)
 	schedule_delayed_work(&android_usb_state_monitor_work,
 			msecs_to_jiffies(USB_STATE_MONITOR_DELAY));
 }
-void trigger_android_usb_state_monitor_work(void)
+static void trigger_android_usb_state_monitor_work(void)
 {
 	static int inited;
 
@@ -1272,7 +1272,7 @@ static int android_create_device(struct android_dev *dev)
 	return 0;
 }
 
-void enable_meta_vcom(int mode)
+static void enable_meta_vcom(int mode)
 {
 	struct android_dev *dev = _android_dev;
 	struct device *pdev = dev->dev;
@@ -1307,7 +1307,7 @@ void enable_meta_vcom(int mode)
 
 static const char TAG_NAME[] = "usbconfig=";
 
-int meta_dt_get_mboot_params(void)
+static int meta_dt_get_mboot_params(void)
 {
 	struct device_node *of_chosen;
 	char *bootargs;

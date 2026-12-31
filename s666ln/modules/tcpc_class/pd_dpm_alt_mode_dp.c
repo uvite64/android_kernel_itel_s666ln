@@ -86,7 +86,7 @@ static const char * const dp_dfp_u_state_name[] = {
 };
 #endif /* DP_DBG_ENABLE */
 
-void dp_dfp_u_set_state(struct pd_port *pd_port, uint8_t state)
+static void dp_dfp_u_set_state(struct pd_port *pd_port, uint8_t state)
 {
 	struct dp_data *dp_data = pd_get_dp_data(pd_port);
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
@@ -535,7 +535,7 @@ static inline bool dp_dfp_u_select_pin_mode(struct pd_port *pd_port)
 	return true;
 }
 
-void dp_dfp_u_request_dp_configuration(struct pd_port *pd_port)
+static void dp_dfp_u_request_dp_configuration(struct pd_port *pd_port)
 {
 	if (!dp_dfp_u_select_pin_mode(pd_port)) {
 		dp_dfp_u_set_state(pd_port,
@@ -590,7 +590,7 @@ static inline bool dp_dfp_u_update_dp_connected(struct pd_port *pd_port)
 	return valid_connected;
 }
 
-bool dp_dfp_u_notify_dp_status_update(struct pd_port *pd_port, bool ack)
+static bool dp_dfp_u_notify_dp_status_update(struct pd_port *pd_port, bool ack)
 {
 	bool oper_mode = false;
 	bool valid_connected;
@@ -654,7 +654,7 @@ static inline void dp_ufp_u_auto_update(struct pd_port *pd_port)
 #endif	/* CONFIG_USB_PD_DBG_DP_UFP_U_AUTO_UPDATE */
 }
 
-bool dp_dfp_u_notify_dp_configuration(struct pd_port *pd_port, bool ack)
+static bool dp_dfp_u_notify_dp_configuration(struct pd_port *pd_port, bool ack)
 {
 	struct dp_data *dp_data = pd_get_dp_data(pd_port);
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
@@ -819,7 +819,7 @@ static inline int dp_ufp_u_request_dp_status(struct pd_port *pd_port)
 	}
 }
 
-bool dp_ufp_u_is_valid_dp_config(struct pd_port *pd_port, uint32_t dp_config)
+static bool dp_ufp_u_is_valid_dp_config(struct pd_port *pd_port, uint32_t dp_config)
 {
 	/* TODO: Check it later .... */
 	uint32_t sel_config;

@@ -1379,7 +1379,7 @@ static void gadget_stop(struct musb *musb)
 	}
 }
 
-void musb_flush_dma_transcation(struct musb *musb)
+static void musb_flush_dma_transcation(struct musb *musb)
 {
 	int i = 0;
 
@@ -3673,7 +3673,7 @@ EXPORT_SYMBOL(usb_enable_clock);
 
 static struct delayed_work idle_work;
 
-void do_idle_work(struct work_struct *data)
+static void do_idle_work(struct work_struct *data)
 {
 	struct musb *musb = mtk_musb;
 	unsigned long flags;
@@ -3900,7 +3900,7 @@ EXPORT_SYMBOL(mt_usb_is_device);
 
 static struct delayed_work disconnect_check_work;
 static bool musb_hal_is_vbus_exist(void);
-void do_disconnect_check_work(struct work_struct *data)
+static void do_disconnect_check_work(struct work_struct *data)
 {
 	bool vbus_exist = false;
 	unsigned long flags = 0;
@@ -3932,7 +3932,7 @@ void do_disconnect_check_work(struct work_struct *data)
 	DBG(1, "speed <%d>\n", musb->g.speed);
 	spin_unlock_irqrestore(&mtk_musb->lock, flags);
 }
-void trigger_disconnect_check_work(void)
+static void trigger_disconnect_check_work(void)
 {
 	static int inited;
 
@@ -4150,7 +4150,7 @@ static void do_usb20_test_connect_work(struct work_struct *work)
 	test_connected = !test_connected;
 }
 
-void mt_usb_connect_test(int start)
+static void mt_usb_connect_test(int start)
 {
 	static struct wakeup_source *dev_test_wakelock;
 	static int wake_lock_inited;

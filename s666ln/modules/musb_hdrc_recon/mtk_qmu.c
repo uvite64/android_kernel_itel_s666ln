@@ -1582,7 +1582,7 @@ void h_qmu_done_tx(struct musb *musb, u8 ep_num)
 }
 
 #define MUSB_HOST_QMU_AEE_STR_SZ 64
-void mtk_qmu_host_rx_err(struct musb *musb, u8 epnum)
+static void mtk_qmu_host_rx_err(struct musb *musb, u8 epnum)
 {
 	struct urb *urb;
 	u16 rx_csr, val;
@@ -1863,7 +1863,7 @@ normal_handle:
 	else
 		mtk_qmu_host_tx_err(musb, ep_num);
 }
-void mtk_err_recover(struct musb *musb, u8 ep_num, u8 isRx, bool is_len_err)
+static void mtk_err_recover(struct musb *musb, u8 ep_num, u8 isRx, bool is_len_err)
 {
 	struct musb_ep *musb_ep;
 	struct musb_request *request;

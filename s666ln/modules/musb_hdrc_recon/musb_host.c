@@ -99,7 +99,7 @@ void dump_tx_ops(u8 ep_num)
 			last_c_size,
 			c_size);
 }
-void musb_host_tx_db_enable(struct musb *musb,
+static void musb_host_tx_db_enable(struct musb *musb,
 		u8 epnum, bool enable, int ops, int len)
 {
 	u8 c_size;
@@ -131,7 +131,7 @@ void musb_host_tx_db_enable(struct musb *musb,
 	last_c_size = c_size;
 }
 
-int musb_host_alloc_ep_fifo(struct musb *musb, struct musb_qh *qh, u8 is_in)
+static int musb_host_alloc_ep_fifo(struct musb *musb, struct musb_qh *qh, u8 is_in)
 {
 	void __iomem *mbase = musb->mregs;
 	int epnum = qh->hw_ep->epnum;
@@ -240,7 +240,7 @@ int musb_host_alloc_ep_fifo(struct musb *musb, struct musb_qh *qh, u8 is_in)
 	return 0;
 }
 
-void musb_host_free_ep_fifo(struct musb *musb, struct musb_qh *qh, u8 is_in)
+static void musb_host_free_ep_fifo(struct musb *musb, struct musb_qh *qh, u8 is_in)
 {
 	void __iomem *mbase = musb->mregs;
 	int epnum = qh->hw_ep->epnum;

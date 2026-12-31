@@ -20,7 +20,7 @@
 
 #define RTDC_TA_EMULATE	0
 
-void crcbits(uint32_t data, uint32_t *crc, uint32_t *ppolynomial)
+static void crcbits(uint32_t data, uint32_t *crc, uint32_t *ppolynomial)
 {
 	uint32_t i, newbit, newword, rl_crc;
 
@@ -35,7 +35,7 @@ void crcbits(uint32_t data, uint32_t *crc, uint32_t *ppolynomial)
 	}
 }
 
-uint32_t crcwrap(uint32_t V)
+static uint32_t crcwrap(uint32_t V)
 {
 	uint32_t   ret = 0, i, j, bit;
 
@@ -157,7 +157,7 @@ static const char * const dc_dfp_state_name[] = {
 };
 #endif /* DC_DBG_ENABLE */
 
-void dc_dfp_set_state(struct pd_port *pd_port, uint8_t state)
+static void dc_dfp_set_state(struct pd_port *pd_port, uint8_t state)
 {
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
 
@@ -169,7 +169,7 @@ void dc_dfp_set_state(struct pd_port *pd_port, uint8_t state)
 		DC_DBG("dc_dfp_stop (%d)\n", state);
 }
 
-bool dc_dfp_start_en_unlock1(struct pd_port *pd_port)
+static bool dc_dfp_start_en_unlock1(struct pd_port *pd_port)
 {
 	uint32_t rn_code[2];
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
@@ -193,7 +193,7 @@ bool dc_dfp_start_en_unlock1(struct pd_port *pd_port)
 #define SVDM_CMD_STATE(cmd, cmd_type)	\
 	((1 << 15) | (cmd & 0x1f) | ((cmd_type & 0x03) << 6))
 
-bool dc_dfp_verify_en_unlock1(struct pd_port *pd_port)
+static bool dc_dfp_verify_en_unlock1(struct pd_port *pd_port)
 {
 	uint32_t resp_cmd, expect_resp;
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
@@ -226,7 +226,7 @@ bool dc_dfp_verify_en_unlock1(struct pd_port *pd_port)
 }
 
 
-bool dc_dfp_start_en_unlock2(struct pd_port *pd_port)
+static bool dc_dfp_start_en_unlock2(struct pd_port *pd_port)
 {
 	uint32_t rn_code = dc_get_random_code();
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
@@ -244,7 +244,7 @@ bool dc_dfp_start_en_unlock2(struct pd_port *pd_port)
 	return true;
 }
 
-bool dc_dfp_verify_en_unlock2(struct pd_port *pd_port)
+static bool dc_dfp_verify_en_unlock2(struct pd_port *pd_port)
 {
 	uint32_t resp_cmd, expect_resp;
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
