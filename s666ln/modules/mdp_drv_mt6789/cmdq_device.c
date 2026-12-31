@@ -166,19 +166,6 @@ u32 cmdq_dev_enable_clock_##FN_NAME(bool enable)	\
 		gCmdqModuleClock.clk_##HW_NAME, #HW_NAME "-clk");	\
 }
 
-void cmdq_dev_get_module_clock_by_dev(struct device *dev,
-	const char *clkName, struct clk **clk_module)
-{
-	*clk_module = devm_clk_get(dev, clkName);
-	if (IS_ERR(*clk_module)) {
-		/* error status print */
-		CMDQ_ERR("DEV: cannot get module clock:%s\n", clkName);
-	} else {
-		/* message print */
-		CMDQ_MSG("DEV: get module clock:%s\n", clkName);
-	}
-}
-
 void cmdq_dev_get_module_clock_by_name(const char *ref_name,
 	const char *clkName, struct clk **clk_module)
 {

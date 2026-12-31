@@ -17,43 +17,6 @@
 
 static struct cmdqCoreFuncStruct gFunctionPointer;
 
-u64 cmdq_virtual_flag_from_scenario_default(enum CMDQ_SCENARIO_ENUM scn)
-{
-	u64 flag = 0;
-
-	switch (scn) {
-	case CMDQ_SCENARIO_TRIGGER_LOOP:
-		/* Trigger loop does not related to any HW by itself. */
-		flag = 0LL;
-		break;
-
-	case CMDQ_SCENARIO_USER_SPACE:
-		/* user space case, engine flag is passed seprately */
-		flag = 0LL;
-		break;
-
-	case CMDQ_SCENARIO_DEBUG:
-	case CMDQ_SCENARIO_DEBUG_PREFETCH:
-		flag = 0LL;
-		break;
-
-	case CMDQ_SCENARIO_USER_DISP_COLOR:
-		/* color path */
-		flag = 0LL;
-		break;
-
-	default:
-		if (scn >= CMDQ_MAX_SCENARIO_COUNT) {
-			/* Error status print */
-			CMDQ_ERR("Unknown scenario type %d\n", scn);
-		}
-		flag = 0LL;
-		break;
-	}
-
-	return flag;
-}
-
 const char *cmdq_virtual_parse_module_from_reg_addr_legacy(u32 reg_addr)
 {
 	const u32 addr_base_and_page = (reg_addr & 0xFFFFF000);

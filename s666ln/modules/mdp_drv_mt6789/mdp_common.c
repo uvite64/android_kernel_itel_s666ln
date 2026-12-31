@@ -2332,11 +2332,6 @@ void cmdq_mdp_init(struct platform_device *pdev)
 
 }
 
-void cmdq_mdp_deinit(void)
-{
-	cmdq_mdp_pool_clear();
-}
-
 /* Platform dependent function */
 
 struct RegDef {
