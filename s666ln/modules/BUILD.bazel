@@ -7,8 +7,399 @@ load(
 
 package(default_visibility = ["//visibility:public"])
 
+ddk_headers(
+    name = "s666ln_headers",
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
+)
+
+ddk_module(
+    name = "adapter_class",
+    srcs = [
+        "adapter_class/adapter_class.c",
+    ],
+    out = "adapter_class.ko",
+    hdrs = glob(["adapter_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "aee_aed",
+    srcs = [
+        "aee_aed/aed-main.c",
+        "aee_aed/aed-debug.c",
+        "aee_aed/aee-common.c",
+        "aee_aed/slog.c",
+        "aee_aed/reboot-reason.c",
+        "aee_aed/expdb_pstore_ack.c",
+    ],
+    out = "aee_aed.ko",
+    hdrs = glob(["aee_aed/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "aee_aed",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+        "CONFIG_MTK_AEE_AED=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mrdump",
+    ],
+)
+
+ddk_module(
+    name = "aee_hangdet",
+    srcs = [
+        "aee_hangdet/aee_hangdet.c",
+    ],
+    out = "aee_hangdet.ko",
+    hdrs = glob(["aee_hangdet/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "aee_hangdet",
+        "include/drivers/misc/mediatek/aee/mrdump",
+        "include/drivers/misc/mediatek/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_AEE_IPANIC_MODULE=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+    ],
+    copts = [
+        "-include",
+        "linux/sched/cputime.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mrdump",
+    ],
+)
+
+ddk_module(
+    name = "aee_rs",
+    srcs = [
+        "aee_rs/aee_rs.c",
+    ],
+    out = "aee_rs.ko",
+    hdrs = glob(["aee_rs/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "aee_rs",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":aee_aed",
+    ],
+)
+
+ddk_module(
+    name = "bootprof",
+    srcs = [
+        "bootprof/bootprof.c",
+    ],
+    out = "bootprof.ko",
+    hdrs = glob(["bootprof/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "bootprof",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "charger_class",
+    srcs = [
+        "charger_class/charger_class.c",
+    ],
+    out = "charger_class.ko",
+    hdrs = glob(["charger_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "tran_common_class",
+    srcs = [
+        "tran_common_class/tran_common_class.c",
+    ],
+    out = "tran_common_class.ko",
+    hdrs = glob(["tran_common_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_common_class",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "transsion_tranlog",
+    srcs = [
+        "transsion_tranlog/transsion_tranlog.c",
+    ],
+    out = "transsion_tranlog.ko",
+    hdrs = glob(["transsion_tranlog/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "transsion_tranlog",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "extdev_io_class",
+    srcs = [
+        "extdev_io_class/extdev_io_class.c",
+    ],
+    out = "extdev_io_class.ko",
+    hdrs = glob(["extdev_io_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "extdev_io_class",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "irq_dbg",
+    srcs = [
+        "irq_dbg/irq_dbg.c",
+    ],
+    out = "irq_dbg.ko",
+    hdrs = glob(["irq_dbg/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "irq_dbg",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+
+ddk_module(
+    name = "mrdump",
+    srcs = [
+        "mrdump/mboot_params.c",
+        "mrdump/mrdump_control.c",
+        "mrdump/mrdump_mini.c",
+        "mrdump/mrdump_panic.c",
+        "mrdump/mrdump_helper.c",
+        "mrdump/mrdump_arm64.c",
+    ],
+    out = "mrdump.ko",
+    hdrs = glob(["mrdump/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mrdump",
+        "include/drivers/misc/mediatek/include",
+    ],
+    local_defines = [
+        "CONFIG_64BIT=1",
+        "CONFIG_ARM64=1",
+        "CONFIG_CGROUP_SCHED=1",
+        "CONFIG_FAIR_GROUP_SCHED=1",
+        "CONFIG_KALLSYMS=1",
+        "CONFIG_MODULES=1",
+        "CONFIG_MTK_AEE_HANGDET=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+        "CONFIG_RANDOMIZE_BASE=1",
+        "CONFIG_SCHEDSTATS=1",
+        "CONFIG_SMP=1",
+        "CONFIG_SPARSEMEM_VMEMMAP=1",
+        "CONFIG_SYSFS=1",
+        "CONFIG_MTK_AEE_AED=1",
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    copts = [
+        "-include",
+        "linux/sched/cputime.h",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_boot_common",
+    srcs = [
+        "mtk_boot_common/mtk_boot_common.c",
+    ],
+    out = "mtk_boot_common.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_printk_ctrl",
+    srcs = [
+        "mtk_printk_ctrl/mtk_printk_ctrl.c",
+    ],
+    out = "mtk_printk_ctrl.ko",
+    hdrs = glob(["mtk_printk_ctrl/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_printk_ctrl",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/kernel",
+    ],
+    local_defines = [
+        "CONFIG_MTK_PRINTK=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_socinfo",
+    srcs = [
+        "mtk_socinfo/mtk_socinfo.c",
+    ],
+    out = "mtk_socinfo.ko",
+    hdrs = glob(["mtk_socinfo/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_socinfo",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "nvmem_mtk_devinfo",
+    srcs = [
+        "nvmem_mtk_devinfo/mtk-devinfo.c",
+    ],
+    out = "nvmem_mtk_devinfo.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "nvmem_mtk_devinfo",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "pidmap",
+    srcs = [
+        "pidmap/pidmap.c",
+    ],
+    out = "pidmap.ko",
+    hdrs = glob(["pidmap/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pidmap",
+        "include/drivers/misc/mediatek/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "prop_ta_class",
+    srcs = [
+        "prop_ta_class/prop_ta_class.c",
+    ],
+    out = "prop_ta_class.ko",
+    hdrs = glob(["prop_ta_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "prop_ta_class",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "monitor_hang",
+    srcs = [
+        "monitor_hang/hang_detect.c",
+        "monitor_hang/hang_unwind.c",
+    ],
+    out = "monitor_hang.ko",
+    hdrs = glob(["monitor_hang/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "monitor_hang",
+        "monitor_hang/local_include",
+        "include/drivers/misc/mediatek/include",
+        "mrdump",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT_DB=1",
+        "CONFIG_MTK_HANG_DETECT=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mrdump",
+    ],
+)
+
+ddk_module(
+    name = "kfifo_buf",
+    srcs = [
+        "kfifo_buf/kfifo_buf.c",
+    ],
+    out = "kfifo_buf.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "kfifo_buf",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "industrialio_triggered_buffer",
+    srcs = [
+        "industrialio_triggered_buffer/industrialio-triggered-buffer.c",
+    ],
+    out = "industrialio-triggered-buffer.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "industrialio_triggered_buffer",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":kfifo_buf",
+    ],
+)
+
 kernel_module_group(
     name = "s666ln_modules",
     srcs = [
+        ":industrialio_triggered_buffer",
+        ":kfifo_buf",
+        ":monitor_hang",
+        ":prop_ta_class",
+        ":adapter_class",
+        ":aee_aed",
+        ":aee_hangdet",
+        ":aee_rs",
+        ":bootprof",
+        ":charger_class",
+        ":tran_common_class",
+        ":transsion_tranlog",
+        ":extdev_io_class",
+        ":irq_dbg",
+        ":mrdump",
+        ":mtk_boot_common",
+        ":mtk_printk_ctrl",
+        ":mtk_socinfo",
+        ":nvmem_mtk_devinfo",
+        ":pidmap",
     ],
 )
