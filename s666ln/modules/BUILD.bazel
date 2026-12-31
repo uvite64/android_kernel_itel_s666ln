@@ -8330,6 +8330,7 @@ ddk_module(
         "include/drivers/misc/mediatek/sched",
 ],
     local_defines = [
+        "CONFIG_MTK_DVFSRC=1",
         "CONFIG_MTK_FPSGO_V3=1",
         "NR_FREQ_CPU=32",
     ],
