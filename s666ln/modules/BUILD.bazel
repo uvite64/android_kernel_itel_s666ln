@@ -687,6 +687,137 @@ ddk_module(
 )
 
 ddk_module(
+    name = "gz_ipc_mod",
+    srcs = [
+        "gz_ipc_mod/trusty-ipc.c",
+    ],
+    out = "gz_ipc_mod.ko",
+    hdrs = glob(["gz_ipc_mod/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "gz_ipc_mod",
+        "include/drivers/misc/mediatek/geniezone/public",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":gz_trusty_mod",
+    ],
+)
+
+ddk_module(
+    name = "gz_irq_mod",
+    srcs = [
+        "gz_irq_mod/trusty-irq.c",
+    ],
+    out = "gz_irq_mod.ko",
+    hdrs = glob(["gz_irq_mod/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "gz_irq_mod",
+        "include/drivers/misc/mediatek/geniezone/public",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":gz_trusty_mod",
+    ],
+)
+
+ddk_module(
+    name = "gz_log_mod",
+    srcs = [
+        "gz_log_mod/gz-log.c",
+    ],
+    out = "gz_log_mod.ko",
+    hdrs = glob(["gz_log_mod/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "gz_log_mod",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/geniezone/public",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":gz_trusty_mod",
+    ],
+)
+
+ddk_module(
+    name = "gz_trusty_mod",
+    srcs = [
+        "gz_trusty_mod/trusty.c",
+        "gz_trusty_mod/smcnr-table.c",
+        "gz_trusty_mod/trusty-debugfs.c",
+    ],
+    out = "gz_trusty_mod.ko",
+    hdrs = glob(["gz_trusty_mod/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "gz_trusty_mod",
+        "include/drivers/misc/mediatek/geniezone/public",
+    ],
+    local_defines = [
+        "MAX_USER_RT_PRIO=MAX_RT_PRIO",
+        "CONFIG_64BIT=1",
+        "CONFIG_ARM64=1",
+        "CONFIG_FTRACE=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+        "CONFIG_MT_GZ_TRUSTY_DEBUGFS=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "gz_tz_system",
+    srcs = [
+        "gz_tz_system/tz_system.c",
+        "gz_tz_system/tz_mmap.c",
+        "gz_tz_system/kree_mem.c",
+    ],
+    out = "gz_tz_system.ko",
+    hdrs = glob(["gz_tz_system/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "gz_tz_system",
+        "include/drivers/misc/mediatek/geniezone/public",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_ENABLE_GENIEZONE=1",
+        "CONFIG_COMPAT=1",
+        "CONFIG_MTK_ENG_BUILD=1",
+        "CONFIG_PM_SLEEP=1",
+        "CONFIG_TEE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":gz_ipc_mod",
+        ":gz_trusty_mod",
+        ":tkcore",
+    ],
+)
+
+ddk_module(
+    name = "gz_virtio_mod",
+    srcs = [
+        "gz_virtio_mod/trusty-virtio.c",
+        "gz_virtio_mod/trusty-mem.c",
+    ],
+    out = "gz_virtio_mod.ko",
+    hdrs = glob(["gz_virtio_mod/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "gz_virtio_mod",
+        "include/drivers/misc/mediatek/geniezone/public",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":gz_trusty_mod",
+    ],
+)
+
+ddk_module(
     name = "i2c_mt65xx",
     srcs = [
         "i2c_mt65xx/i2c_mt65xx.c",
@@ -714,6 +845,54 @@ ddk_module(
     deps = [":s666ln_headers"],
 )
 
+
+ddk_module(
+    name = "mcDrvModule",
+    srcs = [
+        "mcDrvModule/admin.c",
+        "mcDrvModule/client.c",
+        "mcDrvModule/clientlib.c",
+        "mcDrvModule/clock.c",
+        "mcDrvModule/fastcall.c",
+        "mcDrvModule/iwp.c",
+        "mcDrvModule/logging.c",
+        "mcDrvModule/main.c",
+        "mcDrvModule/mcp.c",
+        "mcDrvModule/mmu.c",
+        "mcDrvModule/nq.c",
+        "mcDrvModule/protocol.c",
+        "mcDrvModule/protocol_be.c",
+        "mcDrvModule/protocol_fe.c",
+        "mcDrvModule/session.c",
+        "mcDrvModule/teeclientapi.c",
+        "mcDrvModule/user.c",
+        "mcDrvModule/vlx_be.c",
+        "mcDrvModule/vlx_common.c",
+        "mcDrvModule/vlx_fe.c",
+        "mcDrvModule/xen_be.c",
+        "mcDrvModule/xen_common.c",
+        "mcDrvModule/xen_fe.c",
+    ],
+    out = "mcDrvModule.ko",
+    hdrs = glob(["mcDrvModule/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mcDrvModule",
+        "include",
+    ],
+    local_defines = [
+        "BIG_CORE_SWITCH_AFFINITY_MASK=0xc0",
+        "CONFIG_ARM64=1",
+        "CONFIG_OF=1",
+    ],
+    # Trustonic 510 sources are written for 5.10 (no UBSAN bounds); trap on
+    # array-bounds killed vendor.keymint-trustonic (brk 0x5512) on 6.12.
+    copts = [
+        "-fno-sanitize=array-bounds",
+        "-fno-sanitize=local-bounds",
+    ],
+    deps = [":s666ln_headers"],
+)
 
 ddk_module(
     name = "mcupm",
@@ -2074,6 +2253,20 @@ ddk_module(
 )
 
 ddk_module(
+    name = "sec_rng",
+    srcs = [
+        "sec_rng/sec_rng.c",
+    ],
+    out = "sec_rng.ko",
+    hdrs = glob(["sec_rng/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "sec_rng",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "spmi_mtk_pmif",
     srcs = [
         "spmi_mtk_pmif/spmi-mtk-pmif-core.c",
@@ -2153,6 +2346,22 @@ ddk_module(
 )
 
 ddk_module(
+    name = "teeperf",
+    srcs = [
+        "teeperf/main.c",
+        "teeperf/user.c",
+    ],
+    out = "teeperf.ko",
+    hdrs = glob(["teeperf/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "teeperf",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "tinysys_scmi",
     srcs = [
         "tinysys_scmi/tinysys-scmi-drv.c",
@@ -2166,6 +2375,58 @@ ddk_module(
         "include",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "tkcore",
+    srcs = [
+        "tkcore/tee_core.c",
+        "tkcore/tee_context.c",
+        "tkcore/tee_session.c",
+        "tkcore/tee_shm.c",
+        "tkcore/tee_supp_com.c",
+        "tkcore/tee_sysfs.c",
+        "tkcore/tee_kernel_api.c",
+        "tkcore/tee_wait_queue.c",
+        "tkcore/tee_procfs.c",
+        "tkcore/tee_ta_mgmt.c",
+        "tkcore/peridev.c",
+    ],
+    out = "tkcore.ko",
+    hdrs = glob(["tkcore/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tkcore",
+    ],
+    local_defines = [
+        "CONFIG_ARM64=1",
+        "CONFIG_TRUSTKERNEL_TEE_FP_SUPPORT=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "tkcore_drv",
+    srcs = [
+        "tkcore_drv/tee_tz_drv.c",
+        "tkcore_drv/tee_smc_xfer.c",
+        "tkcore_drv/tee_mem.c",
+        "tkcore_drv/handle.c",
+    ],
+    out = "tkcore_drv.ko",
+    hdrs = glob(["tkcore_drv/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tkcore_drv",
+    ],
+    local_defines = [
+        "CONFIG_TRUSTKERNEL_TEE_FP_SUPPORT=1",
+        "CONFIG_TRUSTKERNEL_TEE_RPMB_SUPPORT=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tkcore",
+    ],
 )
 
 ddk_module(
@@ -2291,6 +2552,23 @@ ddk_module(
 )
 
 ddk_module(
+    name = "tnek",
+    srcs = [
+        "tnek/tnek.c",
+    ],
+    out = "tnek.ko",
+    hdrs = glob(["tnek/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tnek",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
     name = "monitor_hang",
     srcs = [
         "monitor_hang/hang_detect.c",
@@ -2339,6 +2617,58 @@ ddk_module(
 )
 
 ddk_module(
+    name = "sec",
+    srcs = [
+        "sec/sec/sec_boot_core.c",
+        "sec/sec/sec_mod_core.c",
+        "sec/sec/sec_osal.c",
+        "sec/sec/sec_mod.c",
+        "sec/sec/sec_clk.c",
+        "sec/sec/sec_lib.c",
+        "sec/sec/sec_ao.c",
+        "sec/hacc/hacc_lib.c",
+        "sec/hacc/hacc_export.c",
+        "sec/hacc/hacc_hk.c",
+        "sec/hacc/hacc_sk.c",
+    ],
+    out = "sec.ko",
+    hdrs = glob(["sec/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "sec",
+        "sec/inc",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "tkv",
+    srcs = [
+        "tkv/tkv.c",
+    ],
+    out = "tkv.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tkv",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "tkv_recovery",
+    srcs = [
+        "tkv_recovery/tkv_recovery.c",
+    ],
+    out = "tkv_recovery.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tkv_recovery",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "kfifo_buf",
     srcs = [
         "kfifo_buf/kfifo_buf.c",
@@ -2370,10 +2700,14 @@ ddk_module(
 kernel_module_group(
     name = "s666ln_modules",
     srcs = [
+        ":sec",
+        ":tkv",
+        ":tkv_recovery",
         ":industrialio_triggered_buffer",
         ":kfifo_buf",
         ":tran_expand_key",
         ":monitor_hang",
+        ":tnek",
         ":sd_tray",
         ":regulator_vibrator",
         ":prop_ta_class",
@@ -2415,8 +2749,15 @@ kernel_module_group(
         ":transsion_tranlog",
         ":extdev_io_class",
         ":fhctl",
+        ":gz_ipc_mod",
+        ":gz_irq_mod",
+        ":gz_log_mod",
+        ":gz_trusty_mod",
+        ":gz_tz_system",
+        ":gz_virtio_mod",
         ":i2c_mt65xx",
         ":irq_dbg",
+        ":mcDrvModule",
         ":mcupm",
         ":mmqos_common",
         ":mmqos_mt6789",
@@ -2482,11 +2823,15 @@ kernel_module_group(
         ":rt5133_regulator",
         ":rtc_mt6397",
         ":scp",
+        ":sec_rng",
         ":spmi_mtk_pmif",
         ":spmtwam",
         ":sspm_v3",
         ":syscon_reboot_mode",
+        ":teeperf",
         ":tinysys_scmi",
+        ":tkcore",
+        ":tkcore_drv",
         ":ufs_mtk_rpmb",
         ":vcp",
         ":vcp_status",
