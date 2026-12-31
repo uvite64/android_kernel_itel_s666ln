@@ -54,20 +54,6 @@ kbase_fence_enable_signaling(struct dma_fence *fence)
 	return true;
 }
 
-static void
-#if (KERNEL_VERSION(4, 10, 0) > LINUX_VERSION_CODE)
-kbase_fence_fence_value_str(struct fence *fence, char *str, int size)
-#else
-kbase_fence_fence_value_str(struct dma_fence *fence, char *str, int size)
-#endif
-{
-#if (KERNEL_VERSION(5, 1, 0) > LINUX_VERSION_CODE)
-	snprintf(str, size, "%u", fence->seqno);
-#else
-	snprintf(str, size, "%llu", fence->seqno);
-#endif
-}
-
 #if MALI_USE_CSF
 static void
 #if (KERNEL_VERSION(4, 10, 0) > LINUX_VERSION_CODE)
@@ -94,10 +80,7 @@ const struct dma_fence_ops kbase_fence_ops = {
 	.get_timeline_name = kbase_fence_get_timeline_name,
 	.enable_signaling = kbase_fence_enable_signaling,
 #if MALI_USE_CSF
-	.fence_value_str = kbase_fence_fence_value_str,
 	.release = kbase_fence_release
-#else
-	.fence_value_str = kbase_fence_fence_value_str
 #endif
 };
 
