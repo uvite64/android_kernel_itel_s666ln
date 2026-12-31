@@ -1,0 +1,1 @@
+../ccci_md_clk/ccci_auxadc.h
