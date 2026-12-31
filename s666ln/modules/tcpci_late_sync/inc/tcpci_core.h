@@ -1,0 +1,1 @@
+../../tcpc_rt1711h/inc/tcpci_core.h
