@@ -444,7 +444,7 @@ static int get_vcore_opp(void)
 	return clkchk_ops->get_vcore_opp();
 }
 
-void warn_vcore(int opp, const char *clk_name, int rate, int freq)
+static void warn_vcore(int opp, const char *clk_name, int rate, int freq)
 {
 	if ((opp >= 0) && (freq > 0) && ((rate/1000) > freq)) {
 		pr_notice("%s Choose %d FAIL!!!![MAX(%d): %d]\r\n",

@@ -593,7 +593,7 @@ static int clkdbg_disable_unprepare(struct seq_file *s, void *v)
 					"clk_disable_unprepare", s, v);
 }
 
-void prepare_enable_provider(const char *pvd)
+static void prepare_enable_provider(const char *pvd)
 {
 	bool allpvd = (pvd == NULL || strcmp(pvd, "all") == 0);
 	struct provider_clk *pvdck = get_all_provider_clks();
@@ -609,7 +609,7 @@ void prepare_enable_provider(const char *pvd)
 	}
 }
 
-void disable_unprepare_provider(const char *pvd)
+static void disable_unprepare_provider(const char *pvd)
 {
 	bool allpvd = (pvd == NULL || strcmp(pvd, "all") == 0);
 	struct provider_clk *pvdck = get_all_provider_clks();
@@ -1744,7 +1744,7 @@ static int clkdbg_dump_power_domain_status(struct seq_file *s, void *v)
 
 #endif /* CLKDBG_PM_DOMAIN */
 
-void reg_pdrv(const char *pdname)
+static void reg_pdrv(const char *pdname)
 {
 #if CLKDBG_PM_DOMAIN
 	reg_pdev_drv(pdname, NULL);

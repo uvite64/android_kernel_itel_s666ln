@@ -197,7 +197,7 @@ static void __iomem *topck_base;
 static void __iomem *apmixed_base;
 static void __iomem *spm_base;
 
-const struct fmeter_clk *mt6789_get_fmeter_clks(void)
+static const struct fmeter_clk *mt6789_get_fmeter_clks(void)
 {
 	return fm_all_clks;
 }
