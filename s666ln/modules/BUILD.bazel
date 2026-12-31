@@ -1802,6 +1802,20 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_cpu_power_throttling",
+    srcs = [
+        "mtk_cpu_power_throttling/mtk_cpu_power_throttling.c",
+    ],
+    out = "mtk_cpu_power_throttling.ko",
+    hdrs = glob(["mtk_cpu_power_throttling/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_cpu_power_throttling",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_dcm",
     srcs = [
         "mtk_dcm/mtk_dcm.c",
@@ -1998,6 +2012,23 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "mtk_dvfsrc_start",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_dynamic_loading_throttling",
+    srcs = [
+        "mtk_dynamic_loading_throttling/mtk_dynamic_loading_throttling.c",
+    ],
+    out = "mtk_dynamic_loading_throttling.ko",
+    hdrs = glob(["mtk_dynamic_loading_throttling/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dynamic_loading_throttling",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DYNAMIC_LOADING_POWER_THROTTLING=1",
     ],
     deps = [":s666ln_headers"],
 )
@@ -2204,6 +2235,43 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "mtk_mbox_mailbox",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_md_power_throttling",
+    srcs = [
+        "mtk_md_power_throttling/mtk_md_power_throttling.c",
+    ],
+    out = "mtk_md_power_throttling.ko",
+    hdrs = glob(["mtk_md_power_throttling/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_md_power_throttling",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    local_defines = [
+        "CONFIG_PMIC_LBAT_SERVICE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":pmic_lbat_service",
+    ],
+)
+
+ddk_module(
+    name = "mtk_mdpm",
+    srcs = [
+        "mtk_mdpm/mtk_mdpm.c",
+    ],
+    out = "mtk_mdpm.ko",
+    hdrs = glob(["mtk_mdpm/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mdpm",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/pbm",
     ],
     deps = [":s666ln_headers"],
 )
@@ -2422,6 +2490,24 @@ ddk_module(
         ":s666ln_headers",
         ":s666ln_mml_headers",
     ],
+)
+
+ddk_module(
+    name = "mtk_pbm",
+    srcs = [
+        "mtk_pbm/mtk_pbm.c",
+    ],
+    out = "mtk_pbm.ko",
+    hdrs = glob(["mtk_pbm/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pbm",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/mdpm",
+        "include/drivers/misc/mediatek/power_throttling",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -3898,6 +3984,7 @@ kernel_module_group(
         ":mtk_afe_external",
         ":mtk_boot_common",
         ":mtk_cmdq_drv_ext",
+        ":mtk_cpu_power_throttling",
         ":mtk_dcm",
         ":mtk_disp_notify",
         ":mtk_disp_sec",
@@ -3907,6 +3994,7 @@ kernel_module_group(
         ":mtk_dvfsrc_helper",
         ":mtk_dvfsrc_regulator",
         ":mtk_dvfsrc_start",
+        ":mtk_dynamic_loading_throttling",
         ":mtk_emi",
         ":mtk_heap_debug",
         ":mtk_icc_core",
@@ -3916,6 +4004,8 @@ kernel_module_group(
         ":mtk_lpm_plat_v1",
         ":mtk_mbox",
         ":mtk_mbox_mailbox",
+        ":mtk_md_power_throttling",
+        ":mtk_mdpm",
         ":mtk_mm_heap",
         ":mtk_mmc",
         ":mtk_mmc_dbg",
@@ -3924,6 +4014,7 @@ kernel_module_group(
         ":mtk_mmdvfs_debug",
         ":mtk_mml",
         ":mtk_panel_ext",
+        ":mtk_pbm",
         ":mtk_pm_domain_disable_unused",
         ":mtk_pmic_keys",
         ":mtk_pmic_wrap",
