@@ -1062,7 +1062,7 @@ static unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
 static void *aie_get_va(struct dma_buf *my_dma_buf)
 {
 	struct iosys_map map;
-	int vmap_ret = dma_buf_vmap(my_dma_buf, &map);
+	int vmap_ret = dma_buf_vmap_unlocked(my_dma_buf, &map);
 
 	if (vmap_ret) {
 		log_err("map failed\n");
@@ -1109,7 +1109,9 @@ static void fdvt_free_iova(struct imem_buf_info *bufinfo)
 static void aie_free_va(struct imem_buf_info *bufinfo)
 {
 	if (bufinfo->va) {
-		dma_buf_vunmap(bufinfo->dmabuf, bufinfo->va);
+		struct iosys_map map = IOSYS_MAP_INIT_VADDR(bufinfo->va);
+
+		dma_buf_vunmap_unlocked(bufinfo->dmabuf, &map);
 		bufinfo->va = NULL;
 	}
 }
