@@ -255,29 +255,6 @@ int DW9763AF_Release(struct inode *a_pstInode, struct file *a_pstFile)
 	LOG_INF("End\n");
 	return 0;
 }
-int DW9763AF_PowerDown(struct i2c_client *pstAF_I2Cclient,
-			int *pAF_Opened)
-{
-	g_pstAF_I2Cclient = pstAF_I2Cclient;
-	g_pAF_Opened = pAF_Opened;
-	LOG_INF("+\n");
-	if (*g_pAF_Opened == 0) {
-		int i4RetValue = 0;
-		u8 data = 0x0;
-		char puSendCmd[2] = {0x00, 0x01};
-
-		g_pstAF_I2Cclient->addr = AF_I2C_SLAVE_ADDR;
-		g_pstAF_I2Cclient->addr = g_pstAF_I2Cclient->addr >> 1;
-		i4RetValue = i2c_master_send(g_pstAF_I2Cclient, puSendCmd, 2);
-		data = read_data(0x00);
-		LOG_INF("Addr:0x00 Data:0x%x\n", data);
-		LOG_INF("apply - %d\n", i4RetValue);
-		if (i4RetValue < 0)
-			return -1;
-	}
-	LOG_INF("-\n");
-	return 0;
-}
 int DW9763AF_SetI2Cclient(struct i2c_client *pstAF_I2Cclient,
 			   spinlock_t *pAF_SpinLock, int *pAF_Opened)
 {

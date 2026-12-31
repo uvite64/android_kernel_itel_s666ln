@@ -194,14 +194,6 @@ static void camaf_power_off(void)
 	}
 }
 
-void SUBAF_PowerDown(void)
-{
-	if (g_pstAF_I2Cclient != NULL) {
-		LOG_INF("+\n");
-		LOG_INF("-\n");
-	}
-}
-
 static long AF_SetMotorName(__user struct stAF_MotorName *pstMotorName)
 {
 	long i4RetValue = -1;

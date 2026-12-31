@@ -303,21 +303,6 @@ int PD9402A_SetI2Cclient(struct i2c_client *pstAF_I2Cclient,
 	return 1;
 }
 
-int PD9402A_PowerDown(struct i2c_client *pstAF_I2Cclient, int *pAF_Opened)
-{
-	LOG_INF("Start\n");
-
-	g_pstAF_I2Cclient = pstAF_I2Cclient;
-	g_pAF_Opened = pAF_Opened;
-
-	if (*g_pAF_Opened > 0)
-		*g_pAF_Opened = 0;
-
-	LOG_INF("End\n");
-
-	return 0;
-}
-
 int PD9402A_GetFileName(unsigned char *pFileName)
 {
 	#if SUPPORT_GETTING_LENS_FOLDER_NAME

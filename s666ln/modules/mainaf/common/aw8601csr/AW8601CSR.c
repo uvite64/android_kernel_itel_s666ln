@@ -333,30 +333,6 @@ int AW8601CSR_SetI2Cclient(struct i2c_client *pstAF_I2Cclient, spinlock_t *pAF_S
 	return 1;
 }
 
-int AW8601CSR_PowerDown(struct i2c_client *pstAF_I2Cclient, int *pAF_Opened)
-{
-	unsigned char data;
-
-	LOG_INF("Start\n");
-
-	g_pstAF_I2Cclient = pstAF_I2Cclient;
-	g_pAF_Opened = pAF_Opened;
-
-	if (*g_pAF_Opened > 0)
-		*g_pAF_Opened = 0;
-
-	AW8601CSR_WriteReg(0x08, 0x0a);
-
-	AW8601CSR_ReadReg(0x02, &data);
-	data |= 0x01;
-	AW8601CSR_WriteReg(0x02, data); /* enter PD mode, PD = 1; */
-	usleep_range(5000, 5500);
-
-	LOG_INF("End\n");
-
-	return 0;
-}
-
 int AW8601CSR_GetFileName(unsigned char *pFileName)
 {
 	#if SUPPORT_GETTING_LENS_FOLDER_NAME
