@@ -238,7 +238,7 @@ static void mt6635_RDS_Init_Data(struct rds_t *pstRDSData)
 	fm_memset(pstRDSData->PS_ON, 0x20, sizeof(pstRDSData->PS_ON));
 }
 
-bool mt6635_RDS_OnOff(struct rds_t *dst, bool bFlag)
+static bool mt6635_RDS_OnOff(struct rds_t *dst, bool bFlag)
 {
 	signed int ret = 0;
 

@@ -170,7 +170,7 @@ signed int trim_path(signed char **start)
 	return end - *start;
 }
 
-signed int check_path(signed char *str, signed int len)
+static signed int check_path(signed char *str, signed int len)
 {
 	signed int i = 0;
 

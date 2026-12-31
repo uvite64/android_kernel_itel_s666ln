@@ -24,7 +24,7 @@
 
 static struct fm_file_read_data g_file_read_data;
 
-int file_read_thread(void *arg)
+static int file_read_thread(void *arg)
 {
 	struct fm_file_read_data *data = (struct fm_file_read_data *)arg;
 	const struct firmware *fw = NULL;

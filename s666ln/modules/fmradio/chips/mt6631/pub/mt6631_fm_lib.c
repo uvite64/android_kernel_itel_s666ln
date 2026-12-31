@@ -336,7 +336,7 @@ static signed int mt6631_rampdown_reg_op(unsigned char *buf, signed int buf_size
 	return pkt_size - 4;
 }
 
-void mt8168_spi_hopping_clock_switch(bool clk_64M)
+static void mt8168_spi_hopping_clock_switch(bool clk_64M)
 {
 	signed int ret = 0;
 	unsigned int reg_val = 0;

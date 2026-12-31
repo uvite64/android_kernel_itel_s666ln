@@ -491,7 +491,7 @@ extern signed int fm_print_evt_fifo(void)
 	return 0;
 }
 
-signed int fm_trace_in(struct fm_trace_fifo_t *thiz, struct fm_trace_t *new_tra)
+static signed int fm_trace_in(struct fm_trace_fifo_t *thiz, struct fm_trace_t *new_tra)
 {
 	if (new_tra == NULL) {
 		WCN_DBG(FM_ERR | LINK, "%s,invalid pointer\n", __func__);
@@ -512,7 +512,7 @@ signed int fm_trace_in(struct fm_trace_fifo_t *thiz, struct fm_trace_t *new_tra)
 	return 0;
 }
 
-signed int fm_trace_out(struct fm_trace_fifo_t *thiz, struct fm_trace_t *dst_tra)
+static signed int fm_trace_out(struct fm_trace_fifo_t *thiz, struct fm_trace_t *dst_tra)
 {
 	if (thiz->len > 0) {
 		if (dst_tra) {
@@ -529,12 +529,12 @@ signed int fm_trace_out(struct fm_trace_fifo_t *thiz, struct fm_trace_t *dst_tra
 	return 0;
 }
 
-bool fm_trace_is_full(struct fm_trace_fifo_t *thiz)
+static bool fm_trace_is_full(struct fm_trace_fifo_t *thiz)
 {
 	return (thiz->len == thiz->size) ? true : false;
 }
 
-bool fm_trace_is_empty(struct fm_trace_fifo_t *thiz)
+static bool fm_trace_is_empty(struct fm_trace_fifo_t *thiz)
 {
 	return (thiz->len == 0) ? true : false;
 }

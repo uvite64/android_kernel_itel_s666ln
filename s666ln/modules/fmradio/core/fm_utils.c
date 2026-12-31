@@ -67,7 +67,7 @@ static signed int fm_event_wait(struct fm_flag_event *thiz, unsigned int mask)
  * The function returns 0 if the @timeout elapsed, and the remaining
  * jiffies if the condition evaluated to true before the timeout elapsed.
  */
-long fm_event_wait_timeout(struct fm_flag_event *thiz, unsigned int mask, long timeout)
+static long fm_event_wait_timeout(struct fm_flag_event *thiz, unsigned int mask, long timeout)
 {
 	return wait_event_timeout(*((wait_queue_head_t *) (thiz->priv)), ((thiz->flag & mask) == mask), timeout * HZ);
 }
@@ -748,7 +748,7 @@ void fm_wakelock_put(FM_WAKE_LOCK_T *lock)
 #endif
 }
 
-signed int fm_fifo_in(struct fm_fifo *thiz, void *item)
+static signed int fm_fifo_in(struct fm_fifo *thiz, void *item)
 {
 	if (item == NULL) {
 		WCN_DBG(FM_ERR | MAIN, "%s,invalid pointer\n", __func__);
@@ -768,7 +768,7 @@ signed int fm_fifo_in(struct fm_fifo *thiz, void *item)
 	return 0;
 }
 
-signed int fm_fifo_out(struct fm_fifo *thiz, void *item)
+static signed int fm_fifo_out(struct fm_fifo *thiz, void *item)
 {
 	if (thiz->len > 0) {
 		if (item) {
@@ -785,27 +785,27 @@ signed int fm_fifo_out(struct fm_fifo *thiz, void *item)
 	return 0;
 }
 
-bool fm_fifo_is_full(struct fm_fifo *thiz)
+static bool fm_fifo_is_full(struct fm_fifo *thiz)
 {
 	return (thiz->len == thiz->size) ? true : false;
 }
 
-bool fm_fifo_is_empty(struct fm_fifo *thiz)
+static bool fm_fifo_is_empty(struct fm_fifo *thiz)
 {
 	return (thiz->len == 0) ? true : false;
 }
 
-signed int fm_fifo_get_total_len(struct fm_fifo *thiz)
+static signed int fm_fifo_get_total_len(struct fm_fifo *thiz)
 {
 	return thiz->size;
 }
 
-signed int fm_fifo_get_valid_len(struct fm_fifo *thiz)
+static signed int fm_fifo_get_valid_len(struct fm_fifo *thiz)
 {
 	return thiz->len;
 }
 
-signed int fm_fifo_reset(struct fm_fifo *thiz)
+static signed int fm_fifo_reset(struct fm_fifo *thiz)
 {
 	fm_memset(thiz->obj.priv, 0, thiz->item_size * thiz->size);
 	thiz->in = 0;

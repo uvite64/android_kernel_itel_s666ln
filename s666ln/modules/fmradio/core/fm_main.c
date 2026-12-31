@@ -266,7 +266,7 @@ out:
 	return 0;
 }
 
-signed int fm_wholechip_rst_cb(signed int sta)
+static signed int fm_wholechip_rst_cb(signed int sta)
 {
 	struct fm *fm = g_fm_struct;
 
@@ -2197,7 +2197,7 @@ void fm_cqi_check_work_func(struct work_struct *work)
 }
 #endif
 
-void fm_subsys_reset_work_func(struct work_struct *work)
+static void fm_subsys_reset_work_func(struct work_struct *work)
 {
 	if (FM_LOCK(fm_ops_lock))
 		return;
@@ -2282,7 +2282,7 @@ out:
 	}
 }
 
-void fm_pwroff_work_func(struct work_struct *work)
+static void fm_pwroff_work_func(struct work_struct *work)
 {
 	fm_powerdown(g_fm_struct, 0);
 }
