@@ -155,10 +155,10 @@ static void setupfw_work_handler(struct work_struct *work)
 		qos_d.u.gpu_info.size, QOS_IPI_SCMI_SET);
 
 	if (ret) {
-		static int X6837_retries;
+		static int s666ln_retries;
 
-		pr_info("%s: sspm_ipi_to_scmi fail (%d), retry %d\n", __func__, ret, X6837_retries);
-		if (X6837_retries++ < 30) {
+		pr_info("%s: sspm_ipi_to_scmi fail (%d), retry %d\n", __func__, ret, s666ln_retries);
+		if (s666ln_retries++ < 30) {
 			schedule_delayed_work(&g_setupfw_work, HZ);
 			return;
 		}
