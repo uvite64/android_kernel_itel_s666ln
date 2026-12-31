@@ -210,11 +210,6 @@ static void print_fclk_freq(const struct fmeter_clk *fclk, u32 freq, void *data)
 	pr_info("%2d: %-29s: %u\n", fclk->id, fclk->name, freq);
 }
 
-void print_fmeter_all(void)
-{
-	proc_all_fclk_freq(print_fclk_freq, NULL);
-}
-
 static void seq_print_fclk_freq(const struct fmeter_clk *fclk,
 				u32 freq, void *data)
 {
@@ -250,11 +245,6 @@ static void print_reg(const struct regname *rn, void *data)
 
 	pr_info("%-21s: [0x%08x][0x%p] = 0x%08x\n",
 			rn->name, PHYSADDR(rn), ADDR(rn), clk_readl(ADDR(rn)));
-}
-
-void print_regs(void)
-{
-	proc_all_regname(print_reg, NULL);
 }
 
 static void print_reg2(const struct regname *rn, void *data)
@@ -455,11 +445,6 @@ static int clkdbg_pwr_status(struct seq_file *s, void *v)
 }
 
 static char last_cmd[128] = "null";
-
-const char *get_last_cmd(void)
-{
-	return last_cmd;
-}
 
 static int clkop_int_ckname(int (*clkop)(struct clk *clk),
 			const char *clkop_name, const char *clk_name,
@@ -1766,13 +1751,6 @@ void reg_pdrv(const char *pdname)
 #endif
 }
 
-void unreg_pdrv(const char *pdname)
-{
-#if CLKDBG_PM_DOMAIN
-	unreg_pdev_drv(pdname, NULL);
-#endif
-}
-
 /*
  * Suspend / resume handler
  */
@@ -2048,11 +2026,6 @@ static int seq_print_feature(struct seq_file *s, void *v)
 }
 
 static const struct cmd_fn *custom_cmds;
-
-void set_custom_cmds(const struct cmd_fn *cmds)
-{
-	custom_cmds = cmds;
-}
 
 static int clkdbg_cmds(struct seq_file *s, void *v);
 

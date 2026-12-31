@@ -499,33 +499,6 @@ static struct notifier_block mtk_clk_notifier = {
 	.notifier_call = mtk_clk_rate_change,
 };
 
-int mtk_clk_check_muxes(void)
-{
-	struct mtk_vf *vf_table;
-	struct clk *clk;
-
-	if (clkchk_ops == NULL || clkchk_ops->get_vf_table == NULL
-			|| clkchk_ops->get_vcore_opp == NULL)
-		return -EINVAL;
-
-	vf_table = clkchk_ops->get_vf_table();
-	if (vf_table == NULL)
-		return -EINVAL;
-
-	for (; vf_table->name != NULL; vf_table++) {
-		const char *name = vf_table->name;
-
-		if (!name)
-			continue;
-		pr_notice("name: %s\n", name);
-
-		clk = __clk_chk_lookup(name);
-		clk_notifier_register(clk, &mtk_clk_notifier);
-	}
-
-	return 0;
-}
-
 static int clk_chk_dev_pm_suspend(struct device *dev)
 {
 	struct provider_clk *pvdck = get_all_provider_clks();
