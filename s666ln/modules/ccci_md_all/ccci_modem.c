@@ -648,7 +648,7 @@ void ccci_md_smem_layout_config(struct ccci_modem *md)
 	/* md_smem_layout_parsing(md); */
 }
 
-void X6837_connmd_window(int md_id)
+void s666ln_connmd_window(int md_id)
 {
 	int size = 0;
 	phys_addr_t mdphy = get_smem_phy_start_addr(md_id, SMEM_USER_RAW_MD_CONSYS, &size);

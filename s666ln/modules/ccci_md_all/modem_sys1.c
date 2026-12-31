@@ -47,7 +47,7 @@
 #include "hif/ccci_hif_cldma.h"
 #include "hif/ccci_hif_ccif.h"
 #include "modem_sys.h"
-void X6837_connmd_window(int md_id);
+void s666ln_connmd_window(int md_id);
 
 #define TAG "mcd"
 
@@ -763,7 +763,7 @@ static void config_ap_runtime_data_v2(struct ccci_modem *md,
 	/* ver.0: set_md_mpu_total_size = ap md1 share */
 	ap_feature->feature_set[1].version = 1;
 	ap_feature->tail_pattern = AP_FEATURE_QUERY_PATTERN;
-	X6837_connmd_window(md->index);
+	s666ln_connmd_window(md->index);
 	pr_debug("ccci: md layout(%s): nc ap=0x%llx md=0x%llx size=0x%x | c ap=0x%llx md=0x%llx size=0x%x | runtime md=0x%llx\n",
 		"config_ap_runtime_data_v2",
 		(unsigned long long)md->mem_layout.md_bank4_noncacheable_total.base_ap_view_phy,
@@ -812,7 +812,7 @@ static void config_ap_runtime_data_v2_1(struct ccci_modem *md,
 	/* ver.0: set_md_mpu_total_size = ap md1 share */
 	ap_feature->feature_set[1].version = 1;
 	ap_feature->tail_pattern = AP_FEATURE_QUERY_PATTERN;
-	X6837_connmd_window(md->index);
+	s666ln_connmd_window(md->index);
 	pr_debug("ccci: md layout(%s): nc ap=0x%llx md=0x%llx size=0x%x | c ap=0x%llx md=0x%llx size=0x%x | runtime md=0x%llx\n",
 		"config_ap_runtime_data_v2_1",
 		(unsigned long long)md->mem_layout.md_bank4_noncacheable_total.base_ap_view_phy,
