@@ -1502,7 +1502,7 @@ static unsigned int hf_manager_poll(struct file *filp,
 }
 
 /*awinic bob add start*/
-void *aw_memdup_user(const void __user *src, size_t len)
+static void *aw_memdup_user(const void __user *src, size_t len)
 {
 	void *p = NULL;
 
@@ -1951,7 +1951,7 @@ static int psy_pd_get_property(struct power_supply *psy,
 	return 0;
 }
 
-int psy_pd_set_property(struct power_supply *psy,
+static int psy_pd_set_property(struct power_supply *psy,
 			enum power_supply_property psp,
 			const union power_supply_propval *val)
 {
