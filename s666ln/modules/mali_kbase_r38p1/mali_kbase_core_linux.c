@@ -210,6 +210,8 @@ static void get_rec_addr(void)
 	rec_phys_addr = sspm_reserve_mem_get_phys(GPU_MEM_ID);
 	rec_virt_addr = sspm_reserve_mem_get_virt(GPU_MEM_ID);
 	rec_size = sspm_reserve_mem_get_size(GPU_MEM_ID);
+	if (!rec_virt_addr || !rec_size)
+		return;
 
 	/* clear */
 	ptr = (unsigned char *)(uintptr_t)rec_virt_addr;
@@ -5848,6 +5850,7 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 		err = mtk_bandwith_resource_init(kbdev);
 		if (err)
 			pr_info("@%s: GPU BM init failed (JM)\n", __func__);
+		err = 0;
 #endif /* CONFIG_MALI_MTK_GPU_BM_JM */
 
 #if defined(CONFIG_MALI_MTK_GPU_BM_CSF)

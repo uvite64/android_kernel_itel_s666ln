@@ -1354,7 +1354,7 @@ void kbase_gpu_complete_hw(struct kbase_device *kbdev, int js,
 						next_katom->work_id);
 
 #if defined(CONFIG_MALI_MTK_GPU_BM_JM)
-			if(js == 0) {
+			if (kbdev->v1 && js == 0) {
 				kbdev->v1->ctx = (u32)next_katom->kctx->id;
 				kbdev->v1->job = next_katom->work_id;
 				kbdev->v1->frame = (u32)next_katom->frame_nr;
@@ -1378,7 +1378,7 @@ void kbase_gpu_complete_hw(struct kbase_device *kbdev, int js,
 
 		if (next_katom && next_katom->gpu_rb_state ==
 						KBASE_ATOM_GPU_RB_SUBMITTED) {
-			if (js == 0) {
+			if (kbdev->v1 && js == 0) {
 				kbdev->v1->ctx = (u32)next_katom->kctx->id;
 				kbdev->v1->job = next_katom->work_id;
 				kbdev->v1->frame = (u32)next_katom->frame_nr;
