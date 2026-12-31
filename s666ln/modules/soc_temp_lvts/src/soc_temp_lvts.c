@@ -492,7 +492,7 @@ static void read_device_reg_when_error(struct lvts_data *lvts_data)
 	}
 }
 
-void clear_lvts_register_value_array(struct lvts_data *lvts_data)
+static void clear_lvts_register_value_array(struct lvts_data *lvts_data)
 {
 	int i, j;
 
@@ -666,7 +666,7 @@ static int lvts_thermal_check_all_sensing_point_idle(struct lvts_data *lvts_data
 	return 0;
 }
 
-void lvts_wait_for_all_sensing_point_idle(struct lvts_data *lvts_data)
+static void lvts_wait_for_all_sensing_point_idle(struct lvts_data *lvts_data)
 {
         struct device *dev = lvts_data->dev;
 	int cnt = 0;
@@ -699,7 +699,7 @@ void lvts_wait_for_all_sensing_point_idle(struct lvts_data *lvts_data)
 }
 
 
-void dump_lvts_error_info(struct lvts_data *lvts_data)
+static void dump_lvts_error_info(struct lvts_data *lvts_data)
 {
 	struct device *dev = lvts_data->dev;
 

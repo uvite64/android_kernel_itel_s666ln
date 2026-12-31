@@ -71,7 +71,7 @@ struct board_ntc_info {
 	struct pmic_auxadc_data *adc_data;
 };
 
-unsigned int tia2_rc_sel_to_value(unsigned int sel)
+static unsigned int tia2_rc_sel_to_value(unsigned int sel)
 {
 	unsigned int resistance;
 
@@ -91,7 +91,7 @@ unsigned int tia2_rc_sel_to_value(unsigned int sel)
 	return resistance;
 }
 
-unsigned long long mt6685_adc2volt(unsigned int adc_raw)
+static unsigned long long mt6685_adc2volt(unsigned int adc_raw)
 {
 	return ((unsigned long long)adc_raw * 184000) >> 15;
 }
