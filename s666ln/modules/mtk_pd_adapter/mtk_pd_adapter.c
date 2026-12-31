@@ -356,7 +356,7 @@ static int pd_set_cap(struct adapter_device *dev, enum adapter_cap_type type,
 	return ret;
 }
 
-int pd_get_output(struct adapter_device *dev, int *mV, int *mA)
+static int pd_get_output(struct adapter_device *dev, int *mV, int *mA)
 {
 	int ret = MTK_ADAPTER_OK;
 	int tcpm_ret = TCPM_SUCCESS;
@@ -380,7 +380,7 @@ int pd_get_output(struct adapter_device *dev, int *mV, int *mA)
 	return ret;
 }
 
-int pd_get_status(struct adapter_device *dev,
+static int pd_get_status(struct adapter_device *dev,
 	struct adapter_status *sta)
 {
 	struct pd_status TAstatus = {0,};
@@ -678,17 +678,17 @@ static int pd_is_cc(struct adapter_device *dev, bool *cc)
 	return to_mtk_adapter_ret(ret);
 }
 
-int pd_set_wdt(struct adapter_device *dev, u32 wdt)
+static int pd_set_wdt(struct adapter_device *dev, u32 wdt)
 {
 	return MTK_ADAPTER_OK;
 }
 
-int pd_enable_wdt(struct adapter_device *dev, bool en)
+static int pd_enable_wdt(struct adapter_device *dev, bool en)
 {
 	return MTK_ADAPTER_OK;
 }
 
-int pd_send_hardreset(struct adapter_device *dev)
+static int pd_send_hardreset(struct adapter_device *dev)
 {
 	int ret;
 	struct mtk_pd_adapter_info *info = adapter_dev_get_drvdata(dev);

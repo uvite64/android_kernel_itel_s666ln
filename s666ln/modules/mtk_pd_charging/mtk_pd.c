@@ -194,7 +194,7 @@ static int _pd_is_algo_ready(struct chg_alg_device *alg)
 	return ret_value;
 }
 
-void __mtk_pdc_init_table(struct chg_alg_device *alg)
+static void __mtk_pdc_init_table(struct chg_alg_device *alg)
 {
 	struct mtk_pd *pd = dev_get_drvdata(&alg->dev);
 
@@ -210,7 +210,7 @@ void __mtk_pdc_init_table(struct chg_alg_device *alg)
 	pd->cap.selected_cap_idx);
 }
 
-void __mtk_pdc_get_reset_idx(struct chg_alg_device *alg)
+static void __mtk_pdc_get_reset_idx(struct chg_alg_device *alg)
 {
 	struct mtk_pd *pd = dev_get_drvdata(&alg->dev);
 	struct pd_power_cap *cap;
@@ -236,7 +236,7 @@ void __mtk_pdc_get_reset_idx(struct chg_alg_device *alg)
 	}
 }
 
-void __mtk_pdc_get_cap_max_watt(struct chg_alg_device *alg)
+static void __mtk_pdc_get_cap_max_watt(struct chg_alg_device *alg)
 {
 	struct mtk_pd *pd = dev_get_drvdata(&alg->dev);
 	struct pd_power_cap *cap;
@@ -272,7 +272,7 @@ void __mtk_pdc_get_cap_max_watt(struct chg_alg_device *alg)
 	}
 }
 
-int __mtk_pdc_get_idx(struct chg_alg_device *alg, int selected_idx,
+static int __mtk_pdc_get_idx(struct chg_alg_device *alg, int selected_idx,
 	int *boost_idx, int *buck_idx)
 {
 	struct mtk_pd *pd = dev_get_drvdata(&alg->dev);
@@ -358,7 +358,7 @@ int __mtk_pdc_get_idx(struct chg_alg_device *alg, int selected_idx,
 	return 0;
 }
 
-int __mtk_pdc_setup(struct chg_alg_device *alg, int idx)
+static int __mtk_pdc_setup(struct chg_alg_device *alg, int idx)
 {
 	int ret = -100;
 	unsigned int mivr;
@@ -482,7 +482,7 @@ int __mtk_pdc_setup(struct chg_alg_device *alg, int idx)
 }
 
 
-void mtk_pdc_reset(struct chg_alg_device *alg)
+static void mtk_pdc_reset(struct chg_alg_device *alg)
 {
 	struct mtk_pd *pd = dev_get_drvdata(&alg->dev);
 
@@ -494,7 +494,7 @@ void mtk_pdc_reset(struct chg_alg_device *alg)
 	pd->old_cv = 0;
 }
 
-int mtk_pd_input_current_protection(struct chg_alg_device *alg, int vbus)
+static int mtk_pd_input_current_protection(struct chg_alg_device *alg, int vbus)
 {
 	struct mtk_pd *pd = dev_get_drvdata(&alg->dev);
 
@@ -512,7 +512,7 @@ int mtk_pd_input_current_protection(struct chg_alg_device *alg, int vbus)
 	return 0;
 }
 
-int __mtk_pdc_get_setting(struct chg_alg_device *alg, int *newvbus, int *newcur,
+static int __mtk_pdc_get_setting(struct chg_alg_device *alg, int *newvbus, int *newcur,
 			int *newidx)
 {
 	int ret = 0;
@@ -1281,7 +1281,7 @@ static void mtk_pd_parse_dt(struct mtk_pd *pd,
 		pr_notice("disable inductor protection\n");
 }
 
-int _pd_get_prop(struct chg_alg_device *alg,
+static int _pd_get_prop(struct chg_alg_device *alg,
 		enum chg_alg_props s, int *value)
 {
 
@@ -1293,7 +1293,7 @@ int _pd_get_prop(struct chg_alg_device *alg,
 	return 0;
 }
 
-int _pd_set_setting(struct chg_alg_device *alg_dev,
+static int _pd_set_setting(struct chg_alg_device *alg_dev,
 	struct chg_limit_setting *setting)
 {
 	struct mtk_pd *pd;
@@ -1328,7 +1328,7 @@ static int pd_set_sc_pcb_current(struct chg_alg_device *alg, int cur)
 	return 0;
 }
 
-int _pd_set_prop(struct chg_alg_device *alg,
+static int _pd_set_prop(struct chg_alg_device *alg,
 		enum chg_alg_props s, int value)
 {
 	struct mtk_pd *pd;

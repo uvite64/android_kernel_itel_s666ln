@@ -73,7 +73,7 @@ static enum power_supply_property chr_type_properties[] = {
  * detection if turning on, then reads back and logs the TYPE/USB_TYPE it
  * decided. Global (non-static): matches the shipped symbol table.
  */
-void do_charger_detect(struct mtk_chr_det_info *info, bool en)
+static void do_charger_detect(struct mtk_chr_det_info *info, bool en)
 {
 	union power_supply_propval prop_online = { .intval = en };
 	union power_supply_propval prop_type = { 0 };
@@ -140,7 +140,7 @@ static void do_charger_detection_work(struct work_struct *data)
  * it always forwards the current state to do_charger_detect(). Global
  * (non-static): matches shipped symbol table.
  */
-irqreturn_t chrdet_int_handler(int irq, void *data)
+static irqreturn_t chrdet_int_handler(int irq, void *data)
 {
 	struct mtk_chr_det_info *info = data;
 	unsigned int val = 0;
