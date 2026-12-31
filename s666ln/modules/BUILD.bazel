@@ -223,6 +223,25 @@ ddk_module(
 )
 
 ddk_module(
+    name = "aw_haptic_nv",
+    srcs = [
+        "haptic_nv/haptic_nv.c",
+        "haptic_nv/aw862x.c",
+        "haptic_nv/aw862xx.c",
+        "haptic_nv/aw8623x.c",
+        "haptic_nv/aw8624x.c",
+    ],
+    out = "aw_haptic_nv.ko",
+    hdrs = glob(["haptic_nv/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "haptic_nv",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "ax88179_178a",
     srcs = [
         "ax88179_178a/ax88179_178a.c",
@@ -1839,6 +1858,21 @@ ddk_module(
         ":s666ln_headers",
         ":gz_trusty_mod",
     ],
+)
+
+ddk_module(
+    name = "hf_manager",
+    srcs = [
+        "hf_manager/hf_manager.c",
+    ],
+    out = "hf_manager.ko",
+    hdrs = glob(["hf_manager/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "hf_manager",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -5377,6 +5411,38 @@ ddk_module(
 )
 
 ddk_module(
+    name = "sensorhub",
+    srcs = [
+        "sensorhub/tiny_crc8.c",
+        "sensorhub/ready.c",
+        "sensorhub/ipi_comm.c",
+        "sensorhub/sensor_comm.c",
+        "sensorhub/sensor_list.c",
+        "sensorhub/transceiver.c",
+        "sensorhub/share_memory.c",
+        "sensorhub/timesync.c",
+        "sensorhub/debug.c",
+        "sensorhub/custom_cmd.c",
+    ],
+    out = "sensorhub.ko",
+    hdrs = glob(["sensorhub/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "sensorhub",
+        "include/drivers/misc/mediatek/sensor/2.0/core",
+        "include/drivers/misc/mediatek/sensor/2.0/sensorhub",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":hf_manager",
+        ":mtk_tinysys_ipi",
+        ":scp",
+    ],
+)
+
+ddk_module(
     name = "snd_soc_audiodsp_common",
     srcs = [
         "snd_soc_audiodsp_common/audio_buf.c",
@@ -7128,6 +7194,7 @@ kernel_module_group(
         ":arm_dsu_pmu",
         ":atf_logger",
         ":audio_ipi",
+        ":aw_haptic_nv",
         ":ax88179_178a",
         ":backlight_cooling",
         ":blocktag",
@@ -7203,6 +7270,7 @@ kernel_module_group(
         ":gz_trusty_mod",
         ":gz_tz_system",
         ":gz_virtio_mod",
+        ":hf_manager",
         ":i2c_mt65xx",
         ":iommu_debug",
         ":iommu_gz",
@@ -7352,6 +7420,7 @@ kernel_module_group(
         ":rtc_mt6397",
         ":scp",
         ":sec_rng",
+        ":sensorhub",
         ":snd_soc_audiodsp_common",
         ":richtek_spm_cls",
         ":snd_soc_rt5512",
