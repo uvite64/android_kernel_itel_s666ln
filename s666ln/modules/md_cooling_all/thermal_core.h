@@ -1,0 +1,1 @@
+../soc_temp_lvts/thermal_core.h

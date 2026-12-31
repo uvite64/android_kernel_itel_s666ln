@@ -1,0 +1,1 @@
+../thermal_interface/charger_cooling.h
