@@ -1284,7 +1284,7 @@ static void audio_dsp_tasklet_core1(struct tasklet_struct *t)
 	audio_dsp_tasklet(dsp, ADSP_B_ID);
 }
 
-void audio_irq_handler(int irq, void *data, int core_id)
+static void audio_irq_handler(int irq, void *data, int core_id)
 {
 	struct mtk_base_dsp *dsp = (struct mtk_base_dsp *)data;
 

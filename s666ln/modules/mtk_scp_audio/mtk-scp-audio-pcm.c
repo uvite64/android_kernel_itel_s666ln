@@ -107,7 +107,7 @@ int get_daiid_by_scene(int scene)
 EXPORT_SYMBOL(get_daiid_by_scene);
 
 /* feature <--> dai mapping */
-int get_feature_by_daiid(int id)
+static int get_feature_by_daiid(int id)
 {
 	if (id < 0 || id >= SCP_AUD_TASK_DAI_NUM) {
 		pr_info("%s(), id err: %d\n", __func__, id);
@@ -285,7 +285,7 @@ int send_task_sharemem_to_scp(struct mtk_scp_audio_base *scp_audio, int daiid)
 	return 0;
 }
 
-int get_audio_mem_type(struct snd_pcm_substream *substream)
+static int get_audio_mem_type(struct snd_pcm_substream *substream)
 {
 	if (substream->runtime->dma_addr < 0x20000000)
 		return MEMORY_SRAM;
@@ -293,7 +293,7 @@ int get_audio_mem_type(struct snd_pcm_substream *substream)
 		return MEMORY_DRAM;
 }
 
-int scp_audio_get_pcmdir(int dir, struct audio_hw_buffer buf)
+static int scp_audio_get_pcmdir(int dir, struct audio_hw_buffer buf)
 {
 	int ret = -1;
 	struct mtk_scp_audio_base *scp_audio = get_scp_audio_base();
@@ -446,7 +446,7 @@ int afe_pcm_ipi_to_scp(int command, struct snd_pcm_substream *substream,
 }
 EXPORT_SYMBOL_GPL(afe_pcm_ipi_to_scp);
 
-int mtk_reinit_scp_audio(void)
+static int mtk_reinit_scp_audio(void)
 {
 	int ret = 0, scene = 0, daiid = 0;
 

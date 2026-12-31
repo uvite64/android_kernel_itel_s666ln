@@ -286,7 +286,7 @@ ERROR:
 }
 EXPORT_SYMBOL(get_adsp_misc_buffer);
 
-void adsp_aed_worker(struct work_struct *ws)
+static void adsp_aed_worker(struct work_struct *ws)
 {
 	struct adsp_exception_control *ctrl = container_of(ws,
 						struct adsp_exception_control,

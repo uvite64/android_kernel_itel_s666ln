@@ -18,7 +18,7 @@ static DEFINE_MUTEX(scp_audio_mutex_request_dram);
  * @min_alloc_order: log base 2 of number of bytes each bitmap bit represents
  * @nid: node id of the node the pool structure should be allocated on, or -1
  */
-int scp_aud_gen_pool_create(int min_alloc_order, int nid)
+static int scp_aud_gen_pool_create(int min_alloc_order, int nid)
 {
 	int ret = 0;
 	unsigned long va_start;

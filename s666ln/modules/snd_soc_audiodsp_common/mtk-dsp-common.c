@@ -202,7 +202,7 @@ int get_dspdaiid_by_dspscene(int dspscene)
 EXPORT_SYMBOL(get_dspdaiid_by_dspscene);
 
 /* todo:: refine for check mechanism.*/
-int get_audio_memery_type(struct snd_pcm_substream *substream)
+static int get_audio_memery_type(struct snd_pcm_substream *substream)
 {
 	if (substream->runtime->dma_addr < 0x20000000)
 		return MEMORY_AUDIO_SRAM;

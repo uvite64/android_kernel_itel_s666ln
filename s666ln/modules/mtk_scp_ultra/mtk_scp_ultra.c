@@ -86,7 +86,7 @@ int mtk_scp_ultra_allocate_mem(struct snd_pcm_substream *substream,
 }
 EXPORT_SYMBOL_GPL(mtk_scp_ultra_allocate_mem);
 
-int notify_ultrasound_event(struct notifier_block *nb, unsigned long event, void *v)
+static int notify_ultrasound_event(struct notifier_block *nb, unsigned long event, void *v)
 {
 	int status = NOTIFY_DONE; //default don't care it.
 

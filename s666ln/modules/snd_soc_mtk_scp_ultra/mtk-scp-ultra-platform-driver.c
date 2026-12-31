@@ -90,7 +90,7 @@ static struct notifier_block usnd_scp_recover_notifier = {
 #endif  /* #ifdef CONFIG_MTK_TINYSYS_SCP_SUPPORT */
 
 
-void ultra_ipi_rx_internal(unsigned int msg_id, void *msg_data)
+static void ultra_ipi_rx_internal(unsigned int msg_id, void *msg_data)
 {
 	switch (msg_id) {
 	case AUDIO_TASK_USND_MSG_ID_PCMDUMP_OK: {
@@ -108,7 +108,7 @@ void ultra_ipi_rx_internal(unsigned int msg_id, void *msg_data)
 		break;
 	}
 }
-bool ultra_ipi_rceive_ack(unsigned int msg_id,
+static bool ultra_ipi_rceive_ack(unsigned int msg_id,
 			  unsigned int msg_data)
 {
 	bool result = false;

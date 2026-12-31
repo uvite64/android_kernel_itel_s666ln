@@ -42,7 +42,7 @@ static const struct snd_pcm_hardware scp_audio_hardware = {
 	.fifo_size = 0,
 };
 
-int set_scp_audio_base(struct mtk_scp_audio_base *pScpAudio)
+static int set_scp_audio_base(struct mtk_scp_audio_base *pScpAudio)
 {
 	if (pScpAudio == NULL)
 		pr_info("%s pScpAudio == NULL", __func__);

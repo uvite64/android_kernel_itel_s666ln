@@ -603,7 +603,7 @@ static void vow_service_Init(void)
 #endif  /* #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCP_SUPPORT) */
 }
 
-int vow_service_GetParameter(unsigned long arg)
+static int vow_service_GetParameter(unsigned long arg)
 {
 	if (copy_from_user((void *)(&vowserv.vow_info_apuser[0]),
 			   (const void __user *)(arg),
@@ -2052,7 +2052,7 @@ static int VowDrv_GetHWStatus(void)
 	return ret;
 }
 
-int VowDrv_EnableHW(int status)
+static int VowDrv_EnableHW(int status)
 {
 	int ret = 0;
 	int pwr_status = 0;
@@ -2085,7 +2085,7 @@ int VowDrv_EnableHW(int status)
 	return ret;
 }
 
-int VowDrv_ChangeStatus(void)
+static int VowDrv_ChangeStatus(void)
 {
 	VowDrv_Wait_Queue_flag = 1;
 	wake_up_interruptible(&VowDrv_Wait_Queue);
@@ -2857,7 +2857,7 @@ static int VowDrv_remap_mmap(struct file *flip, struct vm_area_struct *vma)
 	return -1;
 }
 
-int VowDrv_setup_smartdev_eint(struct platform_device *pdev)
+static int VowDrv_setup_smartdev_eint(struct platform_device *pdev)
 {
 	int ret;
 	unsigned int ints[2] = {0, 0};

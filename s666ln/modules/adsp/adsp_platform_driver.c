@@ -27,7 +27,7 @@ const struct attribute_group *adsp_core_attr_groups[] = {
 static int slb_memory_control(bool en);
 
 /* adsp operation */
-void adsp_update_c2c_memory_info(struct adsp_priv *pdata)
+static void adsp_update_c2c_memory_info(struct adsp_priv *pdata)
 {
 	struct adsp_c2c_share_dram_info_t c2c_info;
 	c2c_info.share_dram_addr = adsp_get_reserve_mem_phys(ADSP_C2C_MEM_ID);
@@ -105,7 +105,7 @@ static int wait_another_core_suspend(struct adsp_priv *pdata)
 	return 0;
 }
 
-int adsp_core0_suspend(void)
+static int adsp_core0_suspend(void)
 {
 	int ret = 0, retry = 10;
 	u32 status = 0;
@@ -164,7 +164,7 @@ ERROR:
 	return ret;
 }
 
-int adsp_core0_resume(void)
+static int adsp_core0_resume(void)
 {
 	int ret = 0;
 	struct adsp_priv *pdata = adsp_cores[ADSP_A_ID];
@@ -191,7 +191,7 @@ int adsp_core0_resume(void)
 	return 0;
 }
 
-int adsp_core1_suspend(void)
+static int adsp_core1_suspend(void)
 {
 	int ret = 0, retry = 10;
 	u32 status = 0;
@@ -238,7 +238,7 @@ ERROR:
 	return ret;
 }
 
-int adsp_core1_resume(void)
+static int adsp_core1_resume(void)
 {
 	int ret = 0;
 	struct adsp_priv *pdata = adsp_cores[ADSP_B_ID];
@@ -268,7 +268,7 @@ int adsp_core1_resume(void)
 	return 0;
 }
 
-void adsp_logger_init0_cb(struct work_struct *ws)
+static void adsp_logger_init0_cb(struct work_struct *ws)
 {
 	int ret;
 	uint64_t info[6];
@@ -291,7 +291,7 @@ void adsp_logger_init0_cb(struct work_struct *ws)
 		pr_err("[ADSP]logger initial fail, ipi ret=%d\n", ret);
 }
 
-void adsp_logger_init1_cb(struct work_struct *ws)
+static void adsp_logger_init1_cb(struct work_struct *ws)
 {
 	int ret;
 	uint64_t info[6];
@@ -377,7 +377,7 @@ static void adsp_slb_init_handler(int id, void *data, unsigned int len)
 		pr_info("%s, fail send msg to cid %d, ret %d", __func__, cid, ret);
 }
 
-int adsp_core_common_init(struct adsp_priv *pdata)
+static int adsp_core_common_init(struct adsp_priv *pdata)
 {
 	int ret = 0;
 #if IS_ENABLED(CONFIG_DEBUG_FS)

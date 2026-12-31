@@ -102,7 +102,7 @@ static int mt6789_fe_startup(struct snd_pcm_substream *substream,
 	return ret;
 }
 
-void mt6789_fe_shutdown(struct snd_pcm_substream *substream,
+static void mt6789_fe_shutdown(struct snd_pcm_substream *substream,
 			struct snd_soc_dai *dai)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -124,7 +124,7 @@ void mt6789_fe_shutdown(struct snd_pcm_substream *substream,
 	}
 }
 
-int mt6789_fe_trigger(struct snd_pcm_substream *substream, int cmd,
+static int mt6789_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 		      struct snd_soc_dai *dai)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -264,7 +264,7 @@ static int mt6789_irq_fs(struct snd_pcm_substream *substream, unsigned int rate)
 	return mt6789_general_rate_transform(afe->dev, rate);
 }
 
-int mt6789_get_memif_pbuf_size(struct snd_pcm_substream *substream)
+static int mt6789_get_memif_pbuf_size(struct snd_pcm_substream *substream)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
 

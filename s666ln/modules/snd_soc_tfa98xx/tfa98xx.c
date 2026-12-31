@@ -124,7 +124,7 @@ struct tfa98xx_rate {
 
 static uint8_t g_tfa98xx_firmware_status;
 
-int tfa98xx_send_data_to_dsp(int8_t *buffer, int16_t DataLength)
+static int tfa98xx_send_data_to_dsp(int8_t *buffer, int16_t DataLength)
 {
 	int result = 0;
 
@@ -138,7 +138,7 @@ int tfa98xx_send_data_to_dsp(int8_t *buffer, int16_t DataLength)
 	return result;
 }
 
-int tfa98xx_receive_data_from_dsp(int8_t *buffer,
+static int tfa98xx_receive_data_from_dsp(int8_t *buffer,
 	int16_t size,
 	uint32_t *DataLength)
 {
@@ -2541,7 +2541,7 @@ static int tfa98xx_hw_params(struct snd_pcm_substream *substream,
 #ifdef TFA_NON_DSP_SOLUTION
 static uint8_t bytes[3*3+1] = {0};
 
-enum Tfa98xx_Error tfa98xx_adsp_send_calib_values(void)
+static enum Tfa98xx_Error tfa98xx_adsp_send_calib_values(void)
 {
 	struct tfa98xx *tfa98xx;
 	int ret = 0;

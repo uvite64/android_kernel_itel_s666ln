@@ -120,7 +120,7 @@ void set_afe_ul_irq_target(int scp_enable)
 		 irq_data->irq_scp_en_reg);
 }
 
-int ultra_memif_set_enable(struct mtk_base_afe *afe, int afe_id)
+static int ultra_memif_set_enable(struct mtk_base_afe *afe, int afe_id)
 {
 	struct mtk_base_afe_memif *memif = &afe->memif[afe_id];
 	int reg = 0;
@@ -148,7 +148,7 @@ int ultra_memif_set_enable(struct mtk_base_afe *afe, int afe_id)
 				  1 << memif->data->enable_shift);
 }
 
-int ultra_memif_set_disable(struct mtk_base_afe *afe, int afe_id)
+static int ultra_memif_set_disable(struct mtk_base_afe *afe, int afe_id)
 {
 	struct mtk_base_afe_memif *memif = &afe->memif[afe_id];
 	int reg = 0;

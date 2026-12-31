@@ -1479,7 +1479,7 @@ static ssize_t hwen_store(struct device *dev,
 	return len;
 }
 
-int aw87xxx_awrw_write(struct aw87xxx *aw87xxx,
+static int aw87xxx_awrw_write(struct aw87xxx *aw87xxx,
 			const char *buf, size_t count)
 {
 	int i = 0, ret = -1;
@@ -1801,7 +1801,7 @@ static int aw87xx_ata_create_attr(struct device_driver *driver)
  *
  ****************************************************************************/
 
-int aw87xxx_dtsi_dev_index_check(struct aw87xxx *cur_aw87xxx)
+static int aw87xxx_dtsi_dev_index_check(struct aw87xxx *cur_aw87xxx)
 {
 	struct list_head *pos = NULL;
 	struct aw87xxx *list_aw87xxx = NULL;

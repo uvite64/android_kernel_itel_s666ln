@@ -2064,7 +2064,7 @@ static u32 moisture_detect(void)
 	return moisture_vol;
 
 }
-void accdet_irq_handle(void)
+static void accdet_irq_handle(void)
 {
 
 	u32 eintID = 0;
