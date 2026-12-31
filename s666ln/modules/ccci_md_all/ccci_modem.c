@@ -1595,19 +1595,6 @@ static void config_ap_side_feature(struct ccci_modem *md,
 				CCCI_FEATURE_NOT_SUPPORT;
 }
 
-unsigned int align_to_2_power(unsigned int n)
-{
-	n--;
-	n |= n >> 1;
-	n |= n >> 2;
-	n |= n >> 4;
-	n |= n >> 8;
-	n |= n >> 16;
-	n++;
-
-	return n;
-}
-
 static void ccci_sib_region_set_runtime(struct ccci_runtime_feature *rt_feature,
 	struct ccci_runtime_share_memory *rt_shm)
 {
