@@ -67,29 +67,6 @@ static enum power_supply_property chr_type_properties[] = {
 };
 
 /*
- * bc11_set_register_value()/get_register_value() — present in the shipped
- * .ko as global symbols but never called from anywhere inside it (no
- * internal `bl` reference to either in the disassembly). Kept as
- * non-static helpers to match the original symbol table; harmless dead
- * code, exactly as in the real binary.
- */
-void bc11_set_register_value(struct regmap *map, unsigned int addr,
-			      unsigned int mask, unsigned int shift,
-			      unsigned int val)
-{
-	regmap_update_bits(map, addr, mask << shift, val << shift);
-}
-
-unsigned int get_register_value(struct regmap *map, unsigned int addr,
-				 unsigned int mask, unsigned int shift)
-{
-	unsigned int value = 0;
-
-	regmap_read(map, addr, &value);
-	return (value & (mask << shift)) >> shift;
-}
-
-/*
  * do_charger_detect() — tells the external "bc12" power supply
  * (info->bc12_psy, resolved via DT phandle "bc12" in probe) that a
  * charger is online/offline, waits for it to settle its own BC1.2

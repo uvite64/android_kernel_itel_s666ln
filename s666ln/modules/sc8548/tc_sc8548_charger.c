@@ -713,39 +713,6 @@ static int sc8548_set_sense_resistor(struct sc8548 *sc, int r_mohm)
 	return ret;
 }
 
-int sc8548_set_charge_mode(struct sc8548 *sc, u8 charge_mode)
-{
-	int ret;
-	u8 val;
-	if(charge_mode)
-		val = SC8548_CHARGE_MODE_1_1;
-	else
-		val = SC8548_CHARGE_MODE_2_1;
-
-	val <<= SC8548_CHARGE_MODE_SHIFT;
-
-	ret = sc8548_update_bits(sc, SC8548_REG_09,
-				SC8548_CHARGE_MODE_MASK,
-				val);
-	return ret;
-}
-
-int sc8548_get_charge_mode(struct sc8548 *sc)
-{
-	int ret;
-	u8 val;
-
-	ret = sc8548_read_byte(sc, SC8548_REG_09, &val);
-	if(ret < 0) {
-		return ret;
-	}
-
-	sc->charger_mode = (val >> SC8548_CHARGE_MODE_SHIFT) &
-							SC8548_CHARGE_MODE_MASK;
-
-	return ret;
-}
-
 static int sc8548_set_wdt(struct sc8548 *sc, int ms)
 {
 	int ret;

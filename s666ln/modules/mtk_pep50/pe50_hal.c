@@ -79,11 +79,6 @@ void pe50_hal_reset_dpdm(void)
 	pr_info("%s succesfull!\n", __func__);
 }
 
-int pe50_hal_get_ta_fw(struct chg_alg_device *alg, u8 *buf, u32 len)
-{
-	return neg_abs(adapter_dev_get_ta_fw(hal_ta(alg), buf, len));
-}
-
 int pe50_hal_get_ta_output(struct chg_alg_device *alg, int *mV, int *mA)
 {
 	return neg_abs(adapter_dev_get_output(hal_ta(alg), mV, mA));
