@@ -1303,10 +1303,4 @@ struct platform_driver tz_system_driver = {
 };
 EXPORT_SYMBOL(tz_system_driver);
 
-int tz_system_std_call32(u32 smcnr, u32 a0, u32 a1, u32 a2)
-{
-	return trusty_std_call32(tz_system_dev->dev.parent,
-				smcnr, a0, a1, a2);
-}
-
 MODULE_LICENSE("GPL v2");
