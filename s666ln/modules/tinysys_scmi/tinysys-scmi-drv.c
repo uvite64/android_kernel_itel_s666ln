@@ -36,7 +36,7 @@ int scmi_tinysys_common_get(const struct scmi_protocol_handle *ph, u32 feature_i
 }
 EXPORT_SYMBOL(scmi_tinysys_common_get);
 
-int scmi_tinysys_notifier_fn(struct notifier_block *nb,
+static int scmi_tinysys_notifier_fn(struct notifier_block *nb,
 			unsigned long action, void *data)
 {
 	struct scmi_tinysys_notifier_report *r = data;
