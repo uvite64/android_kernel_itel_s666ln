@@ -5288,7 +5288,7 @@ u_int8_t qmIsIndependentPkt(IN struct SW_RFB *prSwRfb)
 	return FALSE;
 }
 
-void mqmParseAssocReqWmmIe(IN struct ADAPTER *prAdapter,
+static void mqmParseAssocReqWmmIe(IN struct ADAPTER *prAdapter,
 	IN uint8_t *pucIE, IN struct STA_RECORD *prStaRec)
 {
 	struct IE_WMM_INFO *prIeWmmInfo;
@@ -5424,7 +5424,7 @@ void mqmProcessAssocReq(IN struct ADAPTER *prAdapter,
 	}
 }
 
-void mqmParseAssocRspWmmIe(IN uint8_t *pucIE,
+static void mqmParseAssocRspWmmIe(IN uint8_t *pucIE,
 	IN struct STA_RECORD *prStaRec)
 {
 	uint8_t aucWfaOui[] = VENDOR_OUI_WFA;
@@ -5661,7 +5661,7 @@ void mqmProcessBcn(IN struct ADAPTER *prAdapter,
 }
 
 
-u_int8_t mqmUpdateEdcaParameters(IN struct BSS_INFO	*prBssInfo,
+static u_int8_t mqmUpdateEdcaParameters(IN struct BSS_INFO	*prBssInfo,
 	IN uint8_t *pucIE, IN u_int8_t fgForceOverride)
 {
 	struct AC_QUE_PARMS *prAcQueParams;
@@ -6605,7 +6605,7 @@ uint32_t mqmGenerateWmmParamIEByParam(struct ADAPTER *prAdapter,
 
 #endif
 
-u_int8_t isProbeResponse(IN struct MSDU_INFO *prMgmtTxMsdu)
+static u_int8_t isProbeResponse(IN struct MSDU_INFO *prMgmtTxMsdu)
 {
 	struct WLAN_MAC_HEADER *prWlanHdr =
 		(struct WLAN_MAC_HEADER *) NULL;
@@ -8539,7 +8539,7 @@ u_int8_t qmRxPNtoU64(uint8_t *pucPN, uint8_t uPNNum,
 /* To check PN/TSC between RxStatus and local record.
  * return TRUE if PNS is not bigger than PNT
  */
-u_int8_t qmRxDetectReplay(uint8_t *pucPNS, uint8_t *pucPNT)
+static u_int8_t qmRxDetectReplay(uint8_t *pucPNS, uint8_t *pucPNT)
 {
 	uint64_t u8RxNum = 0;
 	uint64_t u8LocalRec = 0;
@@ -8654,7 +8654,7 @@ u_int8_t qmHandleRxReplay(struct ADAPTER *prAdapter,
 }
 #endif
 
-u_int8_t
+static u_int8_t
 qmIsIPLayerPacket(uint8_t *pucPkt)
 {
 	uint16_t u2EtherType =

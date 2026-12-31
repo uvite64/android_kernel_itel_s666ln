@@ -51,7 +51,7 @@
  *******************************************************************************
  */
 
-struct MSCS_FIVE_TUPLE_T *mscsSearchFiveTuple(IN struct ADAPTER *prAdapter,
+static struct MSCS_FIVE_TUPLE_T *mscsSearchFiveTuple(IN struct ADAPTER *prAdapter,
 	IN uint8_t *prTargetTuple)
 {
 	struct STA_RECORD *prStaRec = NULL;
@@ -83,7 +83,7 @@ struct MSCS_FIVE_TUPLE_T *mscsSearchFiveTuple(IN struct ADAPTER *prAdapter,
 	return NULL;
 }
 
-void mscsAddFiveTuple(IN struct ADAPTER *prAdapter,
+static void mscsAddFiveTuple(IN struct ADAPTER *prAdapter,
 	IN uint8_t *prTargetTuple)
 {
 	struct STA_RECORD *prStaRec = NULL;
@@ -133,7 +133,7 @@ void mscsAddFiveTuple(IN struct ADAPTER *prAdapter,
 	LINK_INSERT_TAIL(prMonitorList, &prEntry->rLinkEntry);
 }
 
-void mscsDelFiveTuple(IN struct ADAPTER *prAdapter,
+static void mscsDelFiveTuple(IN struct ADAPTER *prAdapter,
 		IN struct SW_RFB *prSwRfb, IN uint8_t *prTargetTuple)
 {
 	struct STA_RECORD *prStaRec;
@@ -169,7 +169,7 @@ void mscsDelFiveTuple(IN struct ADAPTER *prAdapter,
 	DBGLOG_MEM8(TX, TRACE, prTargetTuple, 12);
 }
 
-void mscsFlushFiveTuple(IN struct ADAPTER *prAdapter,
+static void mscsFlushFiveTuple(IN struct ADAPTER *prAdapter,
 	IN struct STA_RECORD *prStaRec)
 {
 	struct LINK *prMonitorList = &prStaRec->rMscsMonitorList;
@@ -186,7 +186,7 @@ void mscsFlushFiveTuple(IN struct ADAPTER *prAdapter,
 	}
 }
 
-struct MSCS_TCP_INFO_T *mscsSearchTcpEntry(IN struct ADAPTER *prAdapter,
+static struct MSCS_TCP_INFO_T *mscsSearchTcpEntry(IN struct ADAPTER *prAdapter,
 	IN uint8_t *prTargetTcp)
 {
 	struct STA_RECORD *prStaRec = NULL;
@@ -218,7 +218,7 @@ struct MSCS_TCP_INFO_T *mscsSearchTcpEntry(IN struct ADAPTER *prAdapter,
 }
 
 
-void mscsAddTcpForMonitor(IN struct ADAPTER *prAdapter,
+static void mscsAddTcpForMonitor(IN struct ADAPTER *prAdapter,
 	IN uint8_t *prTargetTuple)
 {
 	struct STA_RECORD *prStaRec = NULL;
@@ -267,7 +267,7 @@ void mscsAddTcpForMonitor(IN struct ADAPTER *prAdapter,
 	LINK_INSERT_TAIL(prMonitorList, &prEntry->rLinkEntry);
 }
 
-void mscsFlushMonitorTcp(IN struct ADAPTER *prAdapter,
+static void mscsFlushMonitorTcp(IN struct ADAPTER *prAdapter,
 	IN struct STA_RECORD *prStaRec)
 {
 	struct LINK *prMonitorList = &prStaRec->rMscsTcpMonitorList;
@@ -294,7 +294,7 @@ void mscsDeactivate(IN struct ADAPTER *prAdapter,
 	mscsFlushMonitorTcp(prAdapter, prStaRec);
 }
 
-uint32_t
+static uint32_t
 mscsTxDoneCb(IN struct ADAPTER *prAdapter,
 	      IN struct MSDU_INFO *prMsduInfo,
 	      IN enum ENUM_TX_RESULT_CODE rTxDoneStatus)
@@ -306,7 +306,7 @@ mscsTxDoneCb(IN struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
-uint8_t fpIsPortAuthorized(IN struct ADAPTER *prAdapter)
+static uint8_t fpIsPortAuthorized(IN struct ADAPTER *prAdapter)
 {
 	struct BSS_INFO *prAisBssInfo = NULL;
 
@@ -349,7 +349,7 @@ uint8_t mscsIsFpSupport(IN struct ADAPTER *prAdapter)
 	return FALSE;
 }
 
-uint8_t mscsIsTcpNeedMonitor(IN struct ADAPTER *prAdapter, IN uint8_t *pucPkt)
+static uint8_t mscsIsTcpNeedMonitor(IN struct ADAPTER *prAdapter, IN uint8_t *pucPkt)
 {
 	uint8_t *pucEthBody = &pucPkt[ETH_HLEN];
 	uint8_t *pucTcpBody = &pucEthBody[IP_HEADER_LEN];
@@ -455,7 +455,7 @@ uint8_t mscsIsNeedRequest(IN struct ADAPTER *prAdapter, IN void *prPacket)
 	return TRUE;
 }
 
-uint8_t mscsIsMtkOui(IN uint8_t *pucAddress)
+static uint8_t mscsIsMtkOui(IN uint8_t *pucAddress)
 {
 	uint8_t aucMTKOui[] = VENDOR_OUI_MTK;
 
@@ -465,7 +465,7 @@ uint8_t mscsIsMtkOui(IN uint8_t *pucAddress)
 	return FALSE;
 }
 
-uint32_t mscsSend(IN struct ADAPTER *prAdapter,
+static uint32_t mscsSend(IN struct ADAPTER *prAdapter,
 	IN enum ENUM_MSCS_REQUEST_ACTION eAction, IN uint8_t fgRequestType,
 	IN uint8_t ucUPBitmap, IN uint8_t ucUPLimit,
 	IN struct IE_TCLAS_MASK *prTclas)
@@ -593,7 +593,7 @@ uint32_t mscsSend(IN struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
-uint32_t mscsGenerateTCLASType4(IN struct ADAPTER *prAdapter,
+static uint32_t mscsGenerateTCLASType4(IN struct ADAPTER *prAdapter,
 	IN void *prPacket, OUT uint8_t *pucContent, IN uint32_t pu4Size)
 {
 	struct IE_TCLAS_MASK *prTclas;
@@ -788,7 +788,7 @@ void mscsHandleRxPacket(IN struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb)
 	}
 }
 
-uint32_t
+static uint32_t
 fpTxDoneCb(IN struct ADAPTER *prAdapter,
 	      IN struct MSDU_INFO *prMsduInfo,
 	      IN enum ENUM_TX_RESULT_CODE rTxDoneStatus)
@@ -800,7 +800,7 @@ fpTxDoneCb(IN struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
-uint32_t fpRequestPortAuth(IN struct ADAPTER *prAdapter,
+static uint32_t fpRequestPortAuth(IN struct ADAPTER *prAdapter,
 	enum ENUM_FAST_PATH_TYPE eAuthType, enum ENUM_FAST_PATH_STATUS eStatus,
 	uint8_t ucTransactionId, uint16_t u2Mic)
 {
@@ -866,7 +866,7 @@ uint32_t fpRequestPortAuth(IN struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
-void fpReset(struct ADAPTER *prAdapter)
+static void fpReset(struct ADAPTER *prAdapter)
 {
 	struct BSS_INFO *prAisBssInfo = NULL;
 
@@ -880,7 +880,7 @@ void fpReset(struct ADAPTER *prAdapter)
 	kalMemZero(&prAisBssInfo->rFastPathInfo, sizeof(struct FAST_PATH_INFO));
 }
 
-void fpQueryInfo(struct ADAPTER *prAdapter, uint8_t *pucMacAddr,
+static void fpQueryInfo(struct ADAPTER *prAdapter, uint8_t *pucMacAddr,
 	uint16_t u2RandomNum, uint32_t *pu4KeyBitmap)
 {
 	struct CMD_FAST_PATH *prCmdBody = NULL;
@@ -928,7 +928,7 @@ err:
 	kalMemFree(prCmdBody, VIR_MEM_TYPE, sizeof(struct CMD_FAST_PATH));
 }
 
-uint8_t fpExamKeyBitmap(uint32_t *pu4KeyBitmapA, uint32_t *pu4KeyBitmapB,
+static uint8_t fpExamKeyBitmap(uint32_t *pu4KeyBitmapA, uint32_t *pu4KeyBitmapB,
 	uint32_t *pu4KeyBitmap)
 {
 	uint8_t ucIdx = 0;

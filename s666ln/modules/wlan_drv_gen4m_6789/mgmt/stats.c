@@ -308,7 +308,7 @@ void StatsEnvTxTime2Hif(IN struct ADAPTER *prAdapter,
 	}
 }
 
-void statsParseARPInfo(struct sk_buff *skb,
+static void statsParseARPInfo(struct sk_buff *skb,
 		uint8_t *pucEthBody, uint8_t eventType)
 {
 	uint16_t u2OpCode = (pucEthBody[6] << 8) | pucEthBody[7];
@@ -340,7 +340,7 @@ void statsParseARPInfo(struct sk_buff *skb,
 	}
 }
 
-void statsParseUDPInfo(struct sk_buff *skb, uint8_t *pucEthBody,
+static void statsParseUDPInfo(struct sk_buff *skb, uint8_t *pucEthBody,
 		uint8_t eventType, uint16_t u2IpId)
 {
 	/* the number of DHCP packets is seldom so we print log here */
@@ -449,7 +449,7 @@ void statsParseUDPInfo(struct sk_buff *skb, uint8_t *pucEthBody,
 	}
 }
 
-void statsParseIPV4Info(struct sk_buff *skb,
+static void statsParseIPV4Info(struct sk_buff *skb,
 		uint8_t *pucEthBody, uint8_t eventType)
 {
 	/* IP header without options */
@@ -500,7 +500,7 @@ void statsParseIPV4Info(struct sk_buff *skb,
 	}
 }
 
-void statsLogData(uint8_t eventType, enum WAKE_DATA_TYPE wakeType)
+static void statsLogData(uint8_t eventType, enum WAKE_DATA_TYPE wakeType)
 {
 	if (eventType == EVENT_TX)
 		wlanLogTxData(wakeType);

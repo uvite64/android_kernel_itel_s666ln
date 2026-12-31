@@ -963,7 +963,7 @@ static int mtk_axi_suspend(IN struct platform_device *pdev,
 	return 0;
 }
 
-int mtk_axi_resume(IN struct platform_device *pdev)
+static int mtk_axi_resume(IN struct platform_device *pdev)
 {
 	return 0;
 }

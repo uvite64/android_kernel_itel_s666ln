@@ -3702,7 +3702,7 @@ static int wext_set_country(IN struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
-int wext_get_priv(IN struct net_device *prNetDev,
+static int wext_get_priv(IN struct net_device *prNetDev,
 		  OUT struct iw_point *prData)
 {
 	uint16_t u2BufferSize = prData->length;

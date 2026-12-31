@@ -225,7 +225,7 @@ static void halDumpTxHangLog(struct ADAPTER *prAdapter, uint32_t u4TokenId)
 	halTriggerTxHangFwDebugSop(prAdapter, ucBssIndex);
 }
 
-bool halCheckFullDump(struct ADAPTER *prAdapter)
+static bool halCheckFullDump(struct ADAPTER *prAdapter)
 {
 	bool ret = FALSE;
 	uint32_t n = prAdapter->u4HifTxHangDumpBitmap;

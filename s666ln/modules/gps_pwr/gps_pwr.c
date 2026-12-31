@@ -55,7 +55,7 @@ static wait_queue_head_t GPS_PWR_wq;
 enum conn_pwr_low_battery_level battery_level;
 bool gps_pwr_open_state;
 
-int gps_pwr_msg_cb(enum conn_pwr_event_type event_type, void *level)
+static int gps_pwr_msg_cb(enum conn_pwr_event_type event_type, void *level)
 {
 	int ret = 0;
 
@@ -70,14 +70,14 @@ int gps_pwr_msg_cb(enum conn_pwr_event_type event_type, void *level)
 }
 
 /*---------------------------------------------------------------------------*/
-long gps_pwr_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+static long gps_pwr_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	long retval = 0;
 
 	return retval;
 }
 
-long gps_pwr_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+static long gps_pwr_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	return gps_pwr_unlocked_ioctl(filp, cmd, arg);
 }
@@ -237,13 +237,13 @@ static void gps_pwr_exit(void)
 	pr_info("Done\n");
 }
 
-int mtk_gps_pwr_init(void)
+static int mtk_gps_pwr_init(void)
 {
 	pr_info("gps_pwr init begin");
 	return gps_pwr_init();
 }
 
-void mtk_gps_pwr_exit(void)
+static void mtk_gps_pwr_exit(void)
 {
 	pr_info("gps_pwr exit begin");
 	return gps_pwr_exit();

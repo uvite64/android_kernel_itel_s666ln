@@ -690,7 +690,7 @@ INT32 mtk_wcn_consys_sleep_info_restore(VOID)
 	return 0;
 }
 
-INT32 mtk_wcn_consys_hw_reg_ctrl(UINT32 on, UINT32 co_clock_type)
+static INT32 mtk_wcn_consys_hw_reg_ctrl(UINT32 on, UINT32 co_clock_type)
 {
 	INT32 iRet = 0;
 
@@ -913,7 +913,7 @@ struct pinctrl *mtk_wcn_consys_get_pinctrl(void)
 	return consys_pinctrl;
 }
 
-INT32 mtk_wcn_consys_hw_gpio_ctrl(UINT32 on)
+static INT32 mtk_wcn_consys_hw_gpio_ctrl(UINT32 on)
 {
 	INT32 iRet = 0;
 
@@ -1047,7 +1047,7 @@ INT32 mtk_wcn_consys_hw_state_show(VOID)
 	return 0;
 }
 
-INT32 mtk_wcn_consys_hw_restore(struct device *device)
+static INT32 mtk_wcn_consys_hw_restore(struct device *device)
 {
 	if (gConEmiPhyBase) {
 		if (wmt_consys_ic_ops->consys_ic_emi_mpu_set_region_protection)

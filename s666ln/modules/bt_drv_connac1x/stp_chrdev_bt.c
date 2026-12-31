@@ -99,7 +99,7 @@ struct bthost_info{
 };
 struct bthost_info bthost_info_table[BTHOST_INFO_MAX];
 
-void bthost_debug_init(void)
+static void bthost_debug_init(void)
 {
 	uint32_t i = 0;
 	for (i = 0; i < BTHOST_INFO_MAX; i++){
@@ -109,7 +109,7 @@ void bthost_debug_init(void)
 	}
 }
 
-void bthost_debug_print(void)
+static void bthost_debug_print(void)
 {
 	uint32_t i = 0;
 	int32_t ret = 0;
@@ -148,7 +148,7 @@ void bthost_debug_print(void)
 	BT_LOG_PRT_WARN("%s", dump_buffer);
 }
 
-void bthost_debug_save(uint32_t id, uint32_t value, char* desc)
+static void bthost_debug_save(uint32_t id, uint32_t value, char* desc)
 {
 	uint32_t i = 0;
 	if (id == 0) {
@@ -415,7 +415,7 @@ static VOID BT_event_cb(VOID)
 	ftrace_print("%s wake_up triggered", __func__);
 }
 
-unsigned int BT_poll(struct file *filp, poll_table *wait)
+static unsigned int BT_poll(struct file *filp, poll_table *wait)
 {
 	UINT32 mask = 0;
 
@@ -492,7 +492,7 @@ ssize_t send_hci_frame(const PUINT8 buff, size_t count)
 	return retval;
 }
 
-ssize_t BT_write_iter(struct kiocb *iocb, struct iov_iter *from)
+static ssize_t BT_write_iter(struct kiocb *iocb, struct iov_iter *from)
 {
 	INT32 retval = 0;
 	size_t count = iov_iter_count(from);
@@ -529,7 +529,7 @@ OUT:
 	return retval;
 }
 
-ssize_t BT_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
+static ssize_t BT_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
 	INT32 retval = 0;
 
@@ -565,7 +565,7 @@ OUT:
 	return retval;
 }
 
-ssize_t BT_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
+static ssize_t BT_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
 	INT32 retval = 0;
 
@@ -674,7 +674,7 @@ OUT:
 }
 
 /* int BT_ioctl(struct inode *inode, struct file *filp, unsigned int cmd, unsigned long arg) */
-long BT_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+static long BT_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	INT32 retval = 0;
 	UINT32 reason;
@@ -740,7 +740,7 @@ long BT_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	return retval;
 }
 
-long BT_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+static long BT_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	return BT_unlocked_ioctl(filp, cmd, arg);
 }

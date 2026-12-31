@@ -167,7 +167,7 @@ void scnInit(IN struct ADAPTER *prAdapter)
 #endif
 }	/* end of scnInit() */
 
-void scnFreeAllPendingScanRquests(IN struct ADAPTER *prAdapter)
+static void scnFreeAllPendingScanRquests(IN struct ADAPTER *prAdapter)
 {
 	struct SCAN_INFO *prScanInfo;
 	struct MSG_HDR *prMsgHdr;
@@ -279,7 +279,7 @@ struct BSS_DESC *scanSearchBssDescByBssid(IN struct ADAPTER *prAdapter,
  * @return   TRUE if the bit of the given bitmap is set, FALSE otherwise
  */
 /*----------------------------------------------------------------------------*/
-u_int8_t scanIsBitSet(IN uint32_t bit, IN uint32_t bitMap[],
+static u_int8_t scanIsBitSet(IN uint32_t bit, IN uint32_t bitMap[],
 		IN uint32_t bitMapSize)
 {
 	if (bit >= bitMapSize * BITS_OF_BYTE) {
@@ -335,7 +335,7 @@ u_int8_t scan6gPscIsBitSet(IN uint32_t bit, IN uint32_t bitMap[],
  * @return   void
  */
 /*----------------------------------------------------------------------------*/
-void scanSetBit(IN uint32_t bit, OUT uint32_t bitMap[], IN uint32_t bitMapSize)
+static void scanSetBit(IN uint32_t bit, OUT uint32_t bitMap[], IN uint32_t bitMapSize)
 {
 	if (bit >= bitMapSize * BITS_OF_BYTE) {
 		log_dbg(SCN, WARN, "set bit %u to array(%u bits) failed\n",
@@ -1355,7 +1355,7 @@ void scanParsingMBSSIDSubelement(IN struct ADAPTER *prAdapter,
 }
 #endif
 #if (CFG_SUPPORT_WIFI_RNR == 1)
-void scanHandleRnrSsid(IN struct PARAM_SCAN_REQUEST_ADV *prScanRequest,
+static void scanHandleRnrSsid(IN struct PARAM_SCAN_REQUEST_ADV *prScanRequest,
 	IN struct BSS_DESC *prBssDesc, IN uint8_t ucBssidNum)
 {
 	uint8_t i, fgHasEqualSsid = FALSE;
@@ -1392,7 +1392,7 @@ void scanHandleRnrSsid(IN struct PARAM_SCAN_REQUEST_ADV *prScanRequest,
 	}
 }
 
-uint8_t scanGetRnrChannel(IN struct ADAPTER *prAdapter,
+static uint8_t scanGetRnrChannel(IN struct ADAPTER *prAdapter,
 	IN struct NEIGHBOR_AP_INFO_FIELD *prNeighborAPInfoField)
 {
 	uint8_t ucRnrChNum;
@@ -1428,7 +1428,7 @@ uint8_t scanGetRnrChannel(IN struct ADAPTER *prAdapter,
 	return ucRnrChNum;
 }
 
-void scanProcessRnrChannel(IN uint8_t ucRnrChNum,
+static void scanProcessRnrChannel(IN uint8_t ucRnrChNum,
 	IN uint16_t u2OpClass,
 	IN struct PARAM_SCAN_REQUEST_ADV *prScanRequest)
 {
@@ -1478,7 +1478,7 @@ void scanProcessRnrChannel(IN uint8_t ucRnrChNum,
 	log_dbg(SCN, LOUD, "RnrCh=%d\n", ucRnrChNum);
 }
 
-uint8_t scanValidRnrTbttInfo(IN uint16_t u2TbttInfoLength)
+static uint8_t scanValidRnrTbttInfo(IN uint16_t u2TbttInfoLength)
 {
 	uint8_t ucValidInfo;
 
@@ -1501,7 +1501,7 @@ uint8_t scanValidRnrTbttInfo(IN uint16_t u2TbttInfoLength)
 	}
 	return ucValidInfo;
 }
-uint8_t scanSearchBssidInCurrentList(
+static uint8_t scanSearchBssidInCurrentList(
 	IN struct PARAM_SCAN_REQUEST_ADV *prScanRequest,
 	IN uint8_t aucBSSID[],
 	IN uint8_t ucBssidNum)
@@ -1518,7 +1518,7 @@ uint8_t scanSearchBssidInCurrentList(
 	return FALSE;
 }
 
-uint8_t scanRnrChnlIsNeedScan(struct ADAPTER *prAdapter,
+static uint8_t scanRnrChnlIsNeedScan(struct ADAPTER *prAdapter,
 	uint8_t ucRnrChNum, uint8_t ucOpClass)
 {
 	struct SCAN_INFO *prScanInfo;
@@ -1576,7 +1576,7 @@ uint8_t scanRnrChnlIsNeedScan(struct ADAPTER *prAdapter,
  * @return   NULL, if has no space.
  */
 /*----------------------------------------------------------------------------*/
-void scanParsingRnrElement(IN struct ADAPTER *prAdapter,
+static void scanParsingRnrElement(IN struct ADAPTER *prAdapter,
 	IN struct BSS_DESC *prBssDesc, IN uint8_t *pucIE)
 {
 	uint8_t *pucProfileIE, i = 0, j = 0, ucNewLink = FALSE;
@@ -3386,7 +3386,7 @@ uint32_t scanAddScanResult(IN struct ADAPTER *prAdapter,
 
 }	/* end of scanAddScanResult() */
 
-u_int8_t scanCheckBssIsLegal(IN struct ADAPTER *prAdapter,
+static u_int8_t scanCheckBssIsLegal(IN struct ADAPTER *prAdapter,
 			     struct BSS_DESC *prBssDesc)
 {
 	u_int8_t fgAddToScanResult = FALSE;

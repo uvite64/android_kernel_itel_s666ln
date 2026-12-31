@@ -652,7 +652,7 @@ void nicMCRInit(IN struct ADAPTER *prAdapter)
 	/* 4 <0> Initial value */
 }
 
-void nicHifInit(IN struct ADAPTER *prAdapter)
+static void nicHifInit(IN struct ADAPTER *prAdapter)
 {
 
 	ASSERT(prAdapter);
@@ -5088,17 +5088,17 @@ uint32_t nicApplyNetworkAddress(IN struct ADAPTER
 }
 
 #if 1
-uint8_t nicGetChipHwVer(void)
+static uint8_t nicGetChipHwVer(void)
 {
 	return g_eco_info.ucHwVer;
 }
 
-uint8_t nicGetChipSwVer(void)
+static uint8_t nicGetChipSwVer(void)
 {
 	return g_eco_info.ucRomVer;
 }
 
-uint8_t nicGetChipFactoryVer(void)
+static uint8_t nicGetChipFactoryVer(void)
 {
 	return g_eco_info.ucFactoryVer;
 }

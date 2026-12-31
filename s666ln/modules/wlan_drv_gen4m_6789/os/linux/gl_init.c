@@ -1890,7 +1890,7 @@ static void wlanSetMulticastListWorkQueue(
  *           None
  */
 /*----------------------------------------------------------------------------*/
-void wlanSchedScanStoppedWorkQueue(struct work_struct *work)
+static void wlanSchedScanStoppedWorkQueue(struct work_struct *work)
 {
 	struct GLUE_INFO *prGlueInfo = NULL;
 	struct net_device *prDev = gPrDev;
@@ -2303,7 +2303,7 @@ static int wlanStop(struct net_device *prDev)
 	return 0;		/* success */
 }				/* end of wlanStop() */
 
-void wlanUpdateChannelFlagByBand(struct GLUE_INFO *prGlueInfo,
+static void wlanUpdateChannelFlagByBand(struct GLUE_INFO *prGlueInfo,
 				enum ENUM_BAND eBand)
 {
 	uint8_t i, j;
@@ -3635,7 +3635,7 @@ static void wlan_late_resume(struct early_suspend *h)
 
 #if (CFG_MTK_ANDROID_WMT || WLAN_INCLUDE_PROC)
 
-void reset_p2p_mode(struct GLUE_INFO *prGlueInfo)
+static void reset_p2p_mode(struct GLUE_INFO *prGlueInfo)
 {
 	struct PARAM_CUSTOM_P2P_SET_STRUCT rSetP2P;
 	uint32_t rWlanStatus = WLAN_STATUS_SUCCESS;
@@ -4077,7 +4077,7 @@ label_exit:
 	return retWlanStat;
 }
 #if (CONFIG_WLAN_SERVICE == 1)
-uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo)
+static uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo)
 {
 
 	struct service_test *prServiceTest;
@@ -4196,7 +4196,7 @@ label_exit:
 
 	return WLAN_STATUS_FAILURE;
 }
-uint32_t wlanServiceExit(struct GLUE_INFO *prGlueInfo)
+static uint32_t wlanServiceExit(struct GLUE_INFO *prGlueInfo)
 {
 	uint32_t rStatus = WLAN_STATUS_SUCCESS;
 	struct service_test *prServiceTest;
@@ -5114,7 +5114,7 @@ int set_nan_handler(struct net_device *netdev, uint32_t ucEnable)
 }
 #endif
 
-void wlanOffWaitWlanThreads(IN struct completion *prComp,
+static void wlanOffWaitWlanThreads(IN struct completion *prComp,
 		IN struct task_struct *prThread)
 {
 	uint32_t waitRet = 0;
@@ -5130,7 +5130,7 @@ void wlanOffWaitWlanThreads(IN struct completion *prComp,
 	}
 }
 
-void wlanOffStopWlanThreads(IN struct GLUE_INFO *prGlueInfo)
+static void wlanOffStopWlanThreads(IN struct GLUE_INFO *prGlueInfo)
 {
 	DBGLOG(INIT, TRACE, "start.\n");
 
@@ -5833,7 +5833,7 @@ void wlanCfgResyncSchedule(void)
 	schedule_delayed_work(&rCfgResyncWork, 2 * HZ);
 }
 
-void
+static void
 wlanOffNotifyCfg80211Disconnect(IN struct GLUE_INFO *prGlueInfo)
 {
 	uint32_t u4Idx = 0;

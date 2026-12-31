@@ -2732,7 +2732,7 @@ uint32_t kalReadExtCfg(IN struct GLUE_INFO *prGlueInfo)
 }
 #endif
 
-u_int8_t
+static u_int8_t
 kalIPv4FrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 		       IN void *prPacket, IN uint8_t *pucIpHdr,
 		       OUT struct TX_PACKET_INFO *prTxPktInfo)
@@ -2852,7 +2852,7 @@ kalIPv4FrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
-u_int8_t
+static u_int8_t
 kalIPv6FrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 		       IN void *prPacket, IN uint8_t *pucIpv6Hdr,
 		       OUT struct TX_PACKET_INFO *prTxPktInfo)
@@ -2898,7 +2898,7 @@ kalIPv6FrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
-u_int8_t
+static u_int8_t
 kalArpFrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 		      IN void *prPacket, IN uint8_t *pucIpHdr,
 		      OUT struct TX_PACKET_INFO *prTxPktInfo)
@@ -2910,7 +2910,7 @@ kalArpFrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
-u_int8_t
+static u_int8_t
 kalTdlsFrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 		       IN void *prPacket, IN uint8_t *pucIpHdr,
 		       OUT struct TX_PACKET_INFO *prTxPktInfo)
@@ -2924,7 +2924,7 @@ kalTdlsFrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
-u_int8_t
+static u_int8_t
 kalSecurityFrameClassifier(IN struct GLUE_INFO *prGlueInfo,
 			   IN void *prPacket, IN uint8_t *pucIpHdr,
 			   IN uint16_t u2EthType, IN uint8_t *aucLookAheadBuf,
@@ -3263,7 +3263,7 @@ static int32_t kalThreadSchedRetrieve(struct task_struct *pThread,
  *	-1 : Kernel's schedstats feature not enabled
  *	-2 : pThread not yet initialized or invalid parameters
  */
-int32_t kalThreadSchedMark(struct task_struct *pThread,
+static int32_t kalThreadSchedMark(struct task_struct *pThread,
 				struct KAL_THREAD_SCHEDSTATS *pSchedstats)
 {
 	return kalThreadSchedRetrieve(pThread, pSchedstats);
@@ -3278,7 +3278,7 @@ int32_t kalThreadSchedMark(struct task_struct *pThread,
  *	-1 : Kernel's schedstats feature not enabled
  *	-2 : pThread not yet initialized or invalid parameters
  */
-int32_t kalThreadSchedUnmark(struct task_struct *pThread,
+static int32_t kalThreadSchedUnmark(struct task_struct *pThread,
 				struct KAL_THREAD_SCHEDSTATS *pSchedstats)
 {
 	int32_t ret;
@@ -3894,7 +3894,7 @@ void kalClearCommandQueue(IN struct GLUE_INFO *prGlueInfo,
  * \retval is TRUE (run command Data path flow) or FALSE (not use)
  */
 /*----------------------------------------------------------------------------*/
-u_int8_t kalIsCommandDataPath(IN struct ADAPTER
+static u_int8_t kalIsCommandDataPath(IN struct ADAPTER
 				  *prAdapter, IN void *prPacket)
 {
 	struct sk_buff *skb = (struct sk_buff *)prPacket;
@@ -3958,7 +3958,7 @@ u_int8_t kalIsCommandDataPath(IN struct ADAPTER
 }
 #endif
 
-uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo,
+static uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo,
 			    struct sk_buff *prSkb)
 {
 	uint32_t u4Status = WLAN_STATUS_SUCCESS;
@@ -6567,7 +6567,7 @@ kalGetIPv6Address(IN struct net_device *prDev,
 }
 #endif /* IS_ENABLED(CONFIG_IPV6) */
 
-void
+static void
 kalSetNetAddress(IN struct GLUE_INFO *prGlueInfo,
 		 IN uint8_t ucBssIdx,
 		 IN uint8_t *pucIPv4Addr, IN uint32_t u4NumIPv4Addr,
@@ -6805,7 +6805,7 @@ void kalSetWfcKeepAlive(IN struct GLUE_INFO *prGlueInfo,
 
 #if CFG_MET_PACKET_TRACE_SUPPORT
 
-u_int8_t kalMetCheckProfilingPacket(IN struct GLUE_INFO
+static u_int8_t kalMetCheckProfilingPacket(IN struct GLUE_INFO
 				    *prGlueInfo, IN void *prPacket)
 {
 	uint32_t u4PacketLen;
@@ -7398,7 +7398,7 @@ void kalWowInit(IN struct GLUE_INFO *prGlueInfo)
 		   sizeof(struct WOW_PORT));
 }
 
-void kalWowCmdEventSetCb(IN struct ADAPTER *prAdapter,
+static void kalWowCmdEventSetCb(IN struct ADAPTER *prAdapter,
 			IN struct CMD_INFO *prCmdInfo, IN uint8_t *pucEventBuf)
 {
 	ASSERT(prAdapter);
@@ -7723,7 +7723,7 @@ void kalPerMonDump(IN struct GLUE_INFO *prGlueInfo)
 
 #define PERF_UPDATE_PERIOD      1000 /* ms */
 #if (CFG_SUPPORT_PERF_IND == 1)
-void kalPerfIndReset(IN struct ADAPTER *prAdapter)
+static void kalPerfIndReset(IN struct ADAPTER *prAdapter)
 {
 	uint8_t i;
 
@@ -7738,7 +7738,7 @@ void kalPerfIndReset(IN struct ADAPTER *prAdapter)
 	}
 } /* kalPerfIndReset */
 
-void kalSetPerfReport(IN struct ADAPTER *prAdapter)
+static void kalSetPerfReport(IN struct ADAPTER *prAdapter)
 {
 	struct CMD_PERF_IND *prCmdPerfReport;
 	uint8_t i;
@@ -8556,7 +8556,7 @@ int32_t __weak kalCheckVcoreBoost(IN struct ADAPTER *prAdapter,
 }
 
 /* mimic store_rps_map as net-sysfs.c does */
-int wlan_set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value)
+static int wlan_set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value)
 {
 	struct rps_map *old_map, *map;
 	cpumask_var_t mask;
@@ -8900,7 +8900,7 @@ u_int8_t kalIsValidMacAddr(const uint8_t *addr)
 	return (addr != NULL) && is_valid_ether_addr(addr);
 }
 
-u_int8_t kalParseRandomMac(const struct net_device *ndev,
+static u_int8_t kalParseRandomMac(const struct net_device *ndev,
 		uint8_t *pucMacAddr, uint8_t *pucMacAddrMask,
 		uint8_t *pucRandomMac)
 {
@@ -9845,7 +9845,7 @@ void kalUpdateCompHdlrRec(IN struct ADAPTER *prAdapter,
 					% OID_HDLR_REC_NUM;
 }
 
-void kalPrintUTC(char *msg_buf, int msg_buf_size)
+static void kalPrintUTC(char *msg_buf, int msg_buf_size)
 {
 	int ret = 0;
 	struct rtc_time tm;
@@ -9878,7 +9878,7 @@ void kalPrintUTC(char *msg_buf, int msg_buf_size)
 	}
 }
 
-void kalPrintTrace(char *buffer, const int len)
+static void kalPrintTrace(char *buffer, const int len)
 {
 	if (buffer[len - 1] == '\n')
 		buffer[len - 1] = '\0';

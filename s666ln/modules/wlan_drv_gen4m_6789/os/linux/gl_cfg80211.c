@@ -2463,7 +2463,7 @@ int mtk_cfg80211_cancel_remain_on_channel(
 	return i4Rslt;
 }
 
-int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+static int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
 		struct wireless_dev *wdev, struct ieee80211_channel *chan,
 		bool offchan, unsigned int wait, const u8 *buf, size_t len,
 		bool no_cck, bool dont_wait_for_ack, u64 *cookie)
@@ -5293,7 +5293,7 @@ bool is_world_regdom(const char *alpha2)
 }
 #endif
 
-enum regd_state regd_state_machine(IN struct regulatory_request *pRequest)
+static enum regd_state regd_state_machine(IN struct regulatory_request *pRequest)
 {
 	switch (pRequest->initiator) {
 	case NL80211_REGDOM_SET_BY_USER:
@@ -5334,7 +5334,7 @@ enum regd_state regd_state_machine(IN struct regulatory_request *pRequest)
 }
 
 
-void
+static void
 mtk_apply_custom_regulatory(IN struct wiphy *pWiphy,
 			    IN const struct ieee80211_regdomain *pRegdom)
 {
@@ -5747,7 +5747,7 @@ int mtk_IsP2PNetDevice(struct GLUE_INFO *prGlueInfo,
  *
  */
 /*----------------------------------------------------------------------------*/
-int mtk_init_sta_role(struct ADAPTER *prAdapter,
+static int mtk_init_sta_role(struct ADAPTER *prAdapter,
 		      struct net_device *ndev)
 {
 	struct GLUE_INFO *prGlueInfo;
@@ -5789,7 +5789,7 @@ int mtk_init_sta_role(struct ADAPTER *prAdapter,
  *
  */
 /*----------------------------------------------------------------------------*/
-int mtk_uninit_sta_role(struct ADAPTER *prAdapter,
+static int mtk_uninit_sta_role(struct ADAPTER *prAdapter,
 			struct net_device *ndev)
 {
 	struct NETDEV_PRIVATE_GLUE_INFO *prNdevPriv = NULL;
@@ -5931,7 +5931,7 @@ int mtk_init_ap_role(struct GLUE_INFO *prGlueInfo,
  *
  */
 /*----------------------------------------------------------------------------*/
-uint32_t
+static uint32_t
 mtk_oid_uninit_ap_role(struct ADAPTER *prAdapter, void *pvSetBuffer,
 	uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen)
 {
@@ -5975,7 +5975,7 @@ mtk_oid_uninit_ap_role(struct ADAPTER *prAdapter, void *pvSetBuffer,
 
 }
 
-int mtk_uninit_ap_role(struct GLUE_INFO *prGlueInfo,
+static int mtk_uninit_ap_role(struct GLUE_INFO *prGlueInfo,
 		       struct net_device *ndev)
 {
 	unsigned char u4Idx;

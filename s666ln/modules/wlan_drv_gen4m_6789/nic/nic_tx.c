@@ -450,7 +450,7 @@ uint32_t nicTxResourceGetPleFreeCount(IN struct ADAPTER
  */
 /*----------------------------------------------------------------------------*/
 
-uint32_t nicTxAcquireResourcePLE(IN struct ADAPTER
+static uint32_t nicTxAcquireResourcePLE(IN struct ADAPTER
 				 *prAdapter, IN uint8_t ucTC)
 {
 	struct TX_CTRL *prTxCtrl;
@@ -1798,7 +1798,7 @@ uint32_t nicTxGetMsduPendingCnt(IN struct ADAPTER
 
 #endif
 
-void nicTxComposeDescAppend(IN struct ADAPTER *prAdapter,
+static void nicTxComposeDescAppend(IN struct ADAPTER *prAdapter,
 			    IN struct MSDU_INFO *prMsduInfo,
 			    OUT uint8_t *prTxDescBuffer)
 {
@@ -1820,7 +1820,7 @@ void nicTxComposeDescAppend(IN struct ADAPTER *prAdapter,
  * @retval VOID
  */
 /*----------------------------------------------------------------------------*/
-void
+static void
 nicTxComposeDesc(
 	IN struct ADAPTER *prAdapter,
 	IN struct MSDU_INFO *prMsduInfo,
@@ -1861,7 +1861,7 @@ nicTxComposeSecurityFrameDesc(
 			__func__);
 }
 
-void
+static void
 nicTxForceAmsduForCert(
 	struct ADAPTER *prAdapter,
 	u_int8_t *prTxDescBuffer)
@@ -1881,7 +1881,7 @@ nicTxForceAmsduForCert(
 #endif
 }
 
-u_int8_t nicTxIsTXDTemplateAllowed(IN struct ADAPTER
+static u_int8_t nicTxIsTXDTemplateAllowed(IN struct ADAPTER
 				   *prAdapter, IN struct MSDU_INFO *prMsduInfo,
 				   IN struct STA_RECORD *prStaRec)
 {
@@ -3462,7 +3462,7 @@ u_int8_t nicTxProcessCmdDataPacket(IN struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
-u_int8_t nicTxProcessMngPacket(IN struct ADAPTER *prAdapter,
+static u_int8_t nicTxProcessMngPacket(IN struct ADAPTER *prAdapter,
 			       IN struct MSDU_INFO *prMsduInfo)
 {
 #if 0

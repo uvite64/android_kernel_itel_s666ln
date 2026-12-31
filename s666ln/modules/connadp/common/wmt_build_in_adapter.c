@@ -79,7 +79,7 @@ static struct cdev gConnDbgdev;
  ******************************************************************************/
 static struct wmt_platform_bridge bridge;
 
-ssize_t conn_dbg_dev_write(struct file *filp, const char __user *buffer,
+static ssize_t conn_dbg_dev_write(struct file *filp, const char __user *buffer,
 				size_t count, loff_t *f_pos)
 {
 	if (bridge.debug_write_cb)
@@ -88,7 +88,7 @@ ssize_t conn_dbg_dev_write(struct file *filp, const char __user *buffer,
 	return 0;
 }
 
-ssize_t conn_dbg_dev_read(struct file *filp, char __user *buffer,
+static ssize_t conn_dbg_dev_read(struct file *filp, char __user *buffer,
 				size_t count, loff_t *f_pos)
 {
 	if (bridge.debug_read_cb)

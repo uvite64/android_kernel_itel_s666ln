@@ -66,7 +66,7 @@ int32_t kalCheckTputLoad(IN struct ADAPTER *prAdapter,
 	       TRUE : FALSE;
 }
 
-void kalSetTaskUtilMinPct(IN int pid, IN unsigned int min)
+static void kalSetTaskUtilMinPct(IN int pid, IN unsigned int min)
 {
 	int ret = 0;
 	unsigned int blc_1024;
@@ -113,7 +113,7 @@ struct wlan_policy {
 	struct list_head	list;
 };
 
-void kalSetCpuFreq(IN int32_t freq)
+static void kalSetCpuFreq(IN int32_t freq)
 {
 	int cpu, ret;
 	struct cpufreq_policy *policy;
@@ -148,7 +148,7 @@ void kalSetCpuFreq(IN int32_t freq)
 	}
 }
 
-void kalSetDramBoost(IN struct ADAPTER *prAdapter, IN u_int8_t onoff)
+static void kalSetDramBoost(IN struct ADAPTER *prAdapter, IN u_int8_t onoff)
 {
 	/* TODO */
 }

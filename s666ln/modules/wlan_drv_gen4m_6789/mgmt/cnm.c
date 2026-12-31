@@ -1170,7 +1170,7 @@ void cnmCsaDoneEvent(IN struct ADAPTER *prAdapter,
 #define CFG_SUPPORT_IDC_CROSS_BAND_SWITCH   1
 
 #if CFG_SUPPORT_IDC_CH_SWITCH
-uint8_t cnmIsSafeCh(IN struct BSS_INFO *prBssInfo)
+static uint8_t cnmIsSafeCh(IN struct BSS_INFO *prBssInfo)
 {
 	enum ENUM_BAND eBand;
 	uint8_t ucChannel;
@@ -1218,7 +1218,7 @@ uint8_t cnmIsSafeCh(IN struct BSS_INFO *prBssInfo)
 	return FALSE;
 }
 
-uint8_t cnmDecideSapNewChannel(
+static uint8_t cnmDecideSapNewChannel(
 	IN struct GLUE_INFO *prGlueInfo,
 	IN struct BSS_INFO *prBssInfo)
 {
@@ -1380,12 +1380,12 @@ uint8_t cnmIdcCsaReq(IN struct ADAPTER *prAdapter,
 	}
 }
 
-void cnmSetIdcBssIdx(IN struct ADAPTER *prAdapter, IN uint8_t hwBssIdx)
+static void cnmSetIdcBssIdx(IN struct ADAPTER *prAdapter, IN uint8_t hwBssIdx)
 {
 	g_rLteSafeChInfo.aucReserved[0] = hwBssIdx;
 }
 
-uint8_t cnmGetIdcBssIdx(IN struct ADAPTER *prAdapter)
+static uint8_t cnmGetIdcBssIdx(IN struct ADAPTER *prAdapter)
 {
 	return g_rLteSafeChInfo.aucReserved[0];
 }
@@ -4009,7 +4009,7 @@ void cnmFreeWmmIndex(
 	prBssInfo->fgIsWmmInited = FALSE;
 }
 
-enum ENUM_CNM_OPMODE_REQ_T
+static enum ENUM_CNM_OPMODE_REQ_T
 cnmOpModeMapEvtReason(
 	enum ENUM_EVENT_OPMODE_CHANGE_REASON eEvt
 )
@@ -4048,7 +4048,7 @@ cnmOpModeMapEvtReason(
 	return eReqIdx;
 }
 
-void cnmOpModeDump(
+static void cnmOpModeDump(
 	IN struct ADAPTER *prAdapter,
 	IN uint8_t ucBssIndex
 )
@@ -4067,7 +4067,7 @@ void cnmOpModeDump(
 			prBssInfo->ucOpChangeRxNss : 0xFF);
 }
 
-void cnmOpModeCallbackDispatcher(
+static void cnmOpModeCallbackDispatcher(
 	IN struct ADAPTER *prAdapter,
 	IN uint8_t ucBssIndex,
 	IN bool fgSuccess)
@@ -4600,7 +4600,7 @@ void cnmOpmodeEventHandler(
 #endif
 }
 
-enum ENUM_CNM_WMM_QUOTA_REQ_T
+static enum ENUM_CNM_WMM_QUOTA_REQ_T
 cnmWmmQuotaReqDispatcher(
 	struct CNM_WMM_QUOTA_CONTROL_T *prWmmQuotaCtrl
 )

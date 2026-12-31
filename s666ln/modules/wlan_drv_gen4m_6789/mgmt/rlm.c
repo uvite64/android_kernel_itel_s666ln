@@ -1866,7 +1866,7 @@ void rlmGenerateVhtTPEIE(
  * \return ucRxNss
  */
 /*----------------------------------------------------------------------------*/
-uint8_t
+static uint8_t
 rlmGetSupportRxNssInVhtCap(struct IE_VHT_CAP *prVhtCap)
 {
 	uint8_t ucRxNss = 1;
@@ -7851,7 +7851,7 @@ void rlmSetMaxTxPwrLimit(IN struct ADAPTER *prAdapter, int8_t cLimit,
  * \return none
  */
 /*----------------------------------------------------------------------------*/
-uint32_t rlmSendChannelSwitchTxDone(IN struct ADAPTER *prAdapter,
+static uint32_t rlmSendChannelSwitchTxDone(IN struct ADAPTER *prAdapter,
 	IN struct MSDU_INFO *prMsduInfo,
 	IN enum ENUM_TX_RESULT_CODE rTxDoneStatus)
 {

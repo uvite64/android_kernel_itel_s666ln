@@ -2204,7 +2204,7 @@ void p2pRoleFsmRunEventDfsShutDownTimeout(IN struct ADAPTER *prAdapter,
 
 #endif
 
-void
+static void
 p2pRoleFsmScanTargetBss(IN struct ADAPTER *prAdapter,
 		IN struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
 		IN uint8_t ucChannelNum,
@@ -4538,7 +4538,7 @@ static void initAcsChnlMask(IN struct ADAPTER *prAdapter,
 			prAcsReqInfo->u4LteSafeChnMask_6G);
 }
 
-u_int8_t indicateApAcsOverwrite(
+static u_int8_t indicateApAcsOverwrite(
 	IN struct ADAPTER *prAdapter,
 	IN struct MSG_P2P_ACS_REQUEST *prMsgAcsRequest,
 	IN struct P2P_ACS_REQ_INFO *prAcsReqInfo)

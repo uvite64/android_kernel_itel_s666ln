@@ -147,7 +147,7 @@ INT32 execute_dump_action(const char *trg_str, const char *dump_prefix, struct c
 	return 0;
 }
 
-VOID init_dump_util_variable(UINT32 chipid)
+static VOID init_dump_util_variable(UINT32 chipid)
 {
 	int table_ary_sz = 0;
 	P_REG_MAP_ADDR table_ary = NULL;

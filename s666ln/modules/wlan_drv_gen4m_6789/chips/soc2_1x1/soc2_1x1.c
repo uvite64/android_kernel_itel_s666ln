@@ -78,7 +78,7 @@ struct PCIE_CHIP_CR_MAPPING soc2_1x1_bus2chip_cr_mapping[] = {
 };
 #endif /* _HIF_PCIE || _HIF_AXI */
 
-void soc2_1x1ShowHifInfo(IN struct ADAPTER *prAdapter)
+static void soc2_1x1ShowHifInfo(IN struct ADAPTER *prAdapter)
 {
 	uint32_t u4Value = 0;
 
@@ -127,7 +127,7 @@ void soc2_1x1ShowHifInfo(IN struct ADAPTER *prAdapter)
 	DBGLOG(HAL, INFO, "Conn_on_host debug flag: 0x%08x\n", u4Value);
 }
 
-void soc2_1x1ConstructFirmwarePrio(struct GLUE_INFO *prGlueInfo,
+static void soc2_1x1ConstructFirmwarePrio(struct GLUE_INFO *prGlueInfo,
 	uint8_t **apucNameTable, uint8_t **apucName,
 	uint8_t *pucNameIdx, uint8_t ucMaxNameIdx)
 {
@@ -199,7 +199,7 @@ void soc2_1x1ConstructFirmwarePrio(struct GLUE_INFO *prGlueInfo,
 	}
 }
 
-void soc2_1x1ConstructPatchName(struct GLUE_INFO *prGlueInfo,
+static void soc2_1x1ConstructPatchName(struct GLUE_INFO *prGlueInfo,
 	uint8_t **apucName, uint8_t *pucNameIdx)
 {
 	int ret = 0;
@@ -211,7 +211,7 @@ void soc2_1x1ConstructPatchName(struct GLUE_INFO *prGlueInfo,
 		DBGLOG(INIT, ERROR, "kalSnprintf failed, ret: %d\n", ret);
 }
 
-void soc2_1x1wlanCalDebugCmd(uint32_t cmd, uint32_t para)
+static void soc2_1x1wlanCalDebugCmd(uint32_t cmd, uint32_t para)
 {
 	DBGLOG(RFTEST, INFO, "Cal CMD: (%d, %d) -> WMT reset\n", cmd, para);
 	mtk_wcn_wmt_do_reset_only(WMTDRV_TYPE_WIFI);

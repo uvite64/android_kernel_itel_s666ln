@@ -94,7 +94,7 @@ unsigned int wlan_ring_overwrite_prepare(unsigned int sz, struct ring_segment *s
 	return seg->remain;
 }
 
-void __wlan_ring_segment_prepare(unsigned int from, unsigned int sz,
+static void __wlan_ring_segment_prepare(unsigned int from, unsigned int sz,
 						struct ring_segment *seg,
 						struct ring *ring)
 {

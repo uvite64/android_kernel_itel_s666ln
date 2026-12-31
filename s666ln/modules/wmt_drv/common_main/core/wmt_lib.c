@@ -1191,7 +1191,7 @@ UINT32 wmt_lib_wait_event_checker(P_OSAL_THREAD pThread)
 	return 0;
 }
 
-UINT32 wmt_lib_worker_wait_event_checker(P_OSAL_THREAD pThread)
+static UINT32 wmt_lib_worker_wait_event_checker(P_OSAL_THREAD pThread)
 {
 	P_DEV_WMT pDevWmt;
 
@@ -2139,7 +2139,7 @@ MTK_WCN_BOOL wmt_lib_btm_cb(MTKSTP_BTM_WMT_OP_T op)
 	return bRet;
 }
 
-MTK_WCN_BOOL wmt_cdev_rstmsg_snd(ENUM_WMTRSTMSG_TYPE_T msg)
+static MTK_WCN_BOOL wmt_cdev_rstmsg_snd(ENUM_WMTRSTMSG_TYPE_T msg)
 {
 
 	INT32 i = 0;
@@ -2169,7 +2169,7 @@ MTK_WCN_BOOL wmt_cdev_rstmsg_snd(ENUM_WMTRSTMSG_TYPE_T msg)
 	return MTK_WCN_BOOL_TRUE;
 }
 
-VOID wmt_lib_state_init(VOID)
+static VOID wmt_lib_state_init(VOID)
 {
 	/* UINT32 i = 0; */
 	P_DEV_WMT pDevWmt = &gDevWmt;

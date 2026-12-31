@@ -222,7 +222,7 @@ static void gps_hold_wake_lock(int hold)
 	}
 }
 
-bool rtc_GPS_low_power_detected(void)
+static bool rtc_GPS_low_power_detected(void)
 {
 	static bool first_query = true;
 
@@ -235,7 +235,7 @@ bool rtc_GPS_low_power_detected(void)
 	}
 }
 
-ssize_t GPS_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
+static ssize_t GPS_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
 	int retval = 0;
 	int written = 0;
@@ -294,7 +294,7 @@ out:
 	return retval;
 }
 
-ssize_t GPS_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
+static ssize_t GPS_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
 	long val = 0;
 	int retval;
@@ -486,7 +486,7 @@ long GPS_fwctl(struct gps_fwctl_data *user_ptr)
 #define GPS_FWLOG_CTRL_BUF_MAX  (20)
 
 #define GPS_NSEC_IN_MSEC (1000000)
-UINT64 GPS_get_local_clock_ms(void)
+static UINT64 GPS_get_local_clock_ms(void)
 {
 	UINT64 tmp;
 
@@ -499,7 +499,7 @@ UINT64 GPS_get_local_clock_ms(void)
 	return tmp;
 }
 
-void GPS_fwlog_ctrl_inner(bool on)
+static void GPS_fwlog_ctrl_inner(bool on)
 {
 	UINT8 tx_buf[GPS_FWLOG_CTRL_BUF_MAX];
 	UINT8 rx_buf[GPS_FWLOG_CTRL_BUF_MAX];
@@ -740,7 +740,7 @@ static int GPS_listen_wmt_rst(void)
 }
 
 /* int GPS_ioctl(struct inode *inode, struct file *filp, unsigned int cmd, unsigned long arg) */
-long GPS_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+static long GPS_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	int retval = 0;
 	#if 0
@@ -952,7 +952,7 @@ long GPS_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	return retval;
 }
 
-long GPS_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+static long GPS_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	long ret;
 

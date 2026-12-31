@@ -555,7 +555,7 @@ static VOID consys_hw_spm_clk_gating_enable(VOID)
 	consys_hw_spm_clk_gating_enable_mt6789_gen();
 }
 
-int consys_platform_spm_conn_ctrl_mt6789(unsigned int enable)
+static int consys_platform_spm_conn_ctrl_mt6789(unsigned int enable)
 {
 	int ret = 0;
 	struct platform_device *pdev = get_consys_device();

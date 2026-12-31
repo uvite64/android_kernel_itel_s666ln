@@ -72,7 +72,7 @@ static const tBT_DEV_DBG_STRUCT bt_dev_dbg_struct[] = {
 ********************************************************************************
 */
 
-void _bt_dbg_reset_dump_buf(void)
+static void _bt_dbg_reset_dump_buf(void)
 {
 	memset(g_bt_dump_buf, '\0', BT_DBG_DUMP_BUF_SIZE);
 	g_bt_dump_buf_ptr = g_bt_dump_buf;
@@ -128,7 +128,7 @@ int bt_dbg_setlog_level(int par1, int par2, int par3)
 	return 0;
 }
 
-ssize_t bt_dbg_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
+static ssize_t bt_dbg_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
 	int ret = 0;
 	int dump_len;
@@ -166,7 +166,7 @@ exit:
 	return ret;
 }
 
-int _osal_strtol(const char *str, unsigned int adecimal, long *res)
+static int _osal_strtol(const char *str, unsigned int adecimal, long *res)
 {
 	if (sizeof(long) == 4)
 		return kstrtou32(str, adecimal, (unsigned int *) res);
@@ -174,7 +174,7 @@ int _osal_strtol(const char *str, unsigned int adecimal, long *res)
 		return kstrtol(str, adecimal, res);
 }
 
-void bt_dbg_user_trx_cb(char *buf, int len)
+static void bt_dbg_user_trx_cb(char *buf, int len)
 {
 	unsigned char *ptr = g_bt_dbg_st.rx_buf;
 	unsigned int i = 0, evt_len = 0;
@@ -223,7 +223,7 @@ void bt_dbg_user_trx_cb(char *buf, int len)
 	complete(&g_bt_dbg_st.trx_comp);
 }
 
-void bt_dbg_user_trx_proc(char *cmd_raw)
+static void bt_dbg_user_trx_proc(char *cmd_raw)
 {
 #define LEN_64 64
 	unsigned char hci_cmd[LEN_64];
@@ -261,7 +261,7 @@ void bt_dbg_user_trx_proc(char *cmd_raw)
 	g_bt_dbg_st.trx_enable = FALSE;
 }
 
-ssize_t bt_dbg_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos)
+static ssize_t bt_dbg_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos)
 {
 	bool is_passwd = FALSE, is_turn_on = FALSE;
 	size_t len = count;

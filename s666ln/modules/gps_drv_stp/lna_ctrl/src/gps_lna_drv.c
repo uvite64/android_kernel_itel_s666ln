@@ -68,7 +68,7 @@ enum gps_lna_pinctrl_state_enum gps_lna_pin_state[GPS_DATA_LINK_NUM] = {GPS_DL_L
 struct pinctrl_state *g_gps_lna_pinctrl_state_struct_list[GPS_DL_PINCTRL_STATE_CNT];
 struct pinctrl *g_gps_lna_pinctrl_ptr;
 
-void gps_lna_pinctrl_show_info(void)
+static void gps_lna_pinctrl_show_info(void)
 {
 	enum gps_lna_pinctrl_state_enum state_id;
 	const char *p_name;
@@ -83,7 +83,7 @@ void gps_lna_pinctrl_show_info(void)
 	}
 }
 
-void gps_lna_pinctrl_context_init(void)
+static void gps_lna_pinctrl_context_init(void)
 {
 	enum gps_lna_pinctrl_state_enum state_id;
 	const char *p_name;
