@@ -64,7 +64,7 @@ inline static int dmabuf_to_iova(struct device *dev, struct mml_dma_buf *dma)
 	}
 
 	dma->attach->dma_map_attrs |= DMA_ATTR_SKIP_CPU_SYNC;
-	dma->sgt = dma_buf_map_attachment(dma->attach, DMA_TO_DEVICE);
+	dma->sgt = dma_buf_map_attachment_unlocked(dma->attach, DMA_TO_DEVICE);
 	if (IS_ERR_OR_NULL(dma->sgt)) {
 		err = PTR_ERR(dma->sgt);
 		mml_err("%s map failed err %d attach %p dev %p",
@@ -132,7 +132,7 @@ int mml_buf_va_get(struct mml_file_buf *buf)
 
 inline static void dmabuf_iova_free(struct mml_dma_buf *dma)
 {
-	dma_buf_unmap_attachment(dma->attach, dma->sgt, DMA_FROM_DEVICE);
+	dma_buf_unmap_attachment_unlocked(dma->attach, dma->sgt, DMA_FROM_DEVICE);
 	dma_buf_detach(dma->dmabuf, dma->attach);
 
 	dma->sgt = NULL;
