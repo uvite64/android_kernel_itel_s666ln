@@ -446,11 +446,15 @@ static u32 rs4_anti_flicker_rate(u32 fps)
 	return 0;
 }
 
+/* 22 bits less the frame margin, the limit of the stock HI5022Q driver. */
+#define RS4_LONG_SHUTTER_MAX	0x3fffef
+
 static int rs4_set_frame(struct rs4_sensor *s, u32 frame)
 {
 	u32 margin = s == &jn ? 4 : 16;
 
-	frame = clamp_t(u32, frame, s->shutter + margin, 65535);
+	/* The sensor extends the frame when the exposure is longer. */
+	frame = min(max(frame, s->shutter + margin), 65535U);
 	if (rs4_write(s, s == &hi ? 0x050c : 0x0340, frame, false))
 		return -EIO;
 	s->frame = frame;
@@ -460,9 +464,10 @@ static int rs4_set_frame(struct rs4_sensor *s, u32 frame)
 static int rs4_expose(struct rs4_sensor *s, u64 lines, u32 frame)
 {
 	bool fixed = frame > 1;
-	u32 fps;
+	u32 fps, steps;
 
-	s->shutter = clamp_t(u64, lines, s == &hi ? 16 : 4, 65519);
+	s->shutter = clamp_t(u64, lines, s == &hi ? 16 : 4,
+			     s == &gc ? 65518 : RS4_LONG_SHUTTER_MAX);
 	if (!fixed)
 		frame = s->min_frame;
 	/* The stock S5KJN1 driver keeps a frame length set by the HAL. */
@@ -475,8 +480,19 @@ static int rs4_expose(struct rs4_sensor *s, u64 lines, u32 frame)
 	if (rs4_set_frame(s, frame))
 		return -EIO;
 	if (s == &hi)
-		return rs4_write(s, 0x0512, 0, false) ||
+		return rs4_write(s, 0x0512, s->shutter >> 16, false) ||
 		       rs4_write(s, 0x0510, s->shutter, false);
+	if (s == &jn && s->shutter >= 65532) {
+		/*
+		 * Count the exposure and the frame in units of 64 lines. The
+		 * factor is the one of the stock driver.
+		 */
+		steps = min_t(u64, (u64)s->shutter * 1634 / 100000, 65532);
+		return rs4_write(s, 0x0340, steps + 3, false) ||
+		       rs4_write(s, 0x0202, steps, false) ||
+		       rs4_write(s, 0x0702, 0x0600, false) ||
+		       rs4_write(s, 0x0704, 0x0600, false);
+	}
 	if (rs4_write(s, 0x0202, s->shutter, false))
 		return -EIO;
 	return s == &jn && (rs4_write(s, 0x0702, 0, false) ||
