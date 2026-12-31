@@ -1710,6 +1710,43 @@ ddk_headers(
     visibility = ["//visibility:private"],
 )
 
+# Kernel headers outside the common allowlist that the s666ln drivers include.
+ddk_headers(
+    name = "all_headers_s666ln",
+    hdrs = glob([
+        "drivers/android/*.h",
+        "drivers/clk/mediatek/*.h",
+        "drivers/devfreq/*.h",
+        "drivers/dma/*.h",
+        "drivers/firmware/arm_scmi/*.h",
+        "drivers/gpu/drm/*.h",
+        "drivers/mmc/core/*.h",
+        "drivers/mmc/host/*.h",
+        "drivers/pinctrl/mediatek/*.h",
+        "drivers/usb/gadget/function/*.h",
+        "drivers/usb/typec/*.h",
+        "kernel/printk/*.h",
+        "kernel/sched/*.h",
+        "net/wireless/*.h",
+    ]),
+    includes = ["."],
+    linux_includes = [
+        "drivers/android",
+        "drivers/clk/mediatek",
+        "drivers/devfreq",
+        "drivers/dma",
+        "drivers/firmware/arm_scmi",
+        "drivers/gpu/drm",
+        "drivers/mmc/core",
+        "drivers/mmc/host",
+        "drivers/pinctrl/mediatek",
+        "drivers/usb/gadget/function",
+        "kernel",
+        "net",
+    ],
+    visibility = ["//common/s666ln:__subpackages__"],
+)
+
 # DDK headers allowlist. This is the list of all headers and include
 # directories that are safe to use in DDK modules.
 ddk_headers(
