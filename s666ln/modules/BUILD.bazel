@@ -531,6 +531,123 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mt6358_regulator",
+    srcs = [
+        "mt6358_regulator/mt6358_regulator.c",
+    ],
+    out = "mt6358_regulator.ko",
+    hdrs = glob(["mt6358_regulator/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6358_regulator",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mt635x_auxadc",
+    srcs = [
+        "mt635x_auxadc/mt635x_auxadc.c",
+    ],
+    out = "mt635x_auxadc.ko",
+    hdrs = glob(["mt635x_auxadc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt635x_auxadc",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mt6397",
+    srcs = [
+        "mt6397/mt6397-core.c",
+        "mt6397/mt6397-irq.c",
+        "mt6397/mt6358-irq.c",
+    ],
+    out = "mt6397.ko",
+    hdrs = glob(["mt6397/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6397",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_expand_key",
+    ],
+)
+
+ddk_module(
+    name = "mt63xx_debug",
+    srcs = [
+        "mt63xx_debug/mt63xx_debug.c",
+    ],
+    out = "mt63xx_debug.ko",
+    hdrs = glob(["mt63xx_debug/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt63xx_debug",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mt6577_auxadc",
+    srcs = [
+        "mt6577_auxadc/mt6577_auxadc.c",
+    ],
+    out = "mt6577_auxadc.ko",
+    hdrs = glob(["mt6577_auxadc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6577_auxadc",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DEVINFO=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mt6375",
+    srcs = [
+        "mt6375/mt6375_main.c",
+        "mt6375/mt6375.c",
+        "mt6375/mt6375_adc.c",
+        "mt6375/mt6375_auxadc.c",
+        "mt6375/mt6375_charger.c",
+    ],
+    out = "mt6375.ko",
+    hdrs = glob(["mt6375/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6375",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":kfifo_buf",
+        ":industrialio_triggered_buffer",
+    ],
+)
+
+ddk_module(
+    name = "mt63xx_oc_debug",
+    srcs = [
+        "mt63xx_oc_debug/mt63xx-oc-debug.c",
+    ],
+    out = "mt63xx_oc_debug.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt63xx_oc_debug",
+        "include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_boot_common",
     srcs = [
         "mtk_boot_common/mtk_boot_common.c",
@@ -539,6 +656,34 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_pmic_keys",
+    srcs = [
+        "mtk_pmic_keys/mtk_pmic_keys.c",
+    ],
+    out = "mtk_pmic_keys.ko",
+    hdrs = glob(["mtk_pmic_keys/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pmic_keys",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_pmic_wrap",
+    srcs = [
+        "mtk_pmic_wrap/mtk_pmic_wrap.c",
+    ],
+    out = "mtk_pmic_wrap.ko",
+    hdrs = glob(["mtk_pmic_wrap/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pmic_wrap",
     ],
     deps = [":s666ln_headers"],
 )
@@ -572,6 +717,37 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "mtk_socinfo",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_spmi_pmic",
+    srcs = [
+        "mtk_spmi_pmic/mtk_spmi_pmic.c",
+    ],
+    out = "mtk_spmi_pmic.ko",
+    hdrs = glob(["mtk_spmi_pmic/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_spmi_pmic",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_expand_key",
+    ],
+)
+
+ddk_module(
+    name = "nvmem_mt635x_efuse",
+    srcs = [
+        "nvmem_mt635x_efuse/mt635x-efuse.c",
+    ],
+    out = "nvmem_mt635x_efuse.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "nvmem_mt635x_efuse",
+        "include",
     ],
     deps = [":s666ln_headers"],
 )
@@ -625,6 +801,88 @@ ddk_module(
 )
 
 ddk_module(
+    name = "pmic_lbat_service",
+    srcs = [
+        "pmic_lbat_service/pmic_lbat_service.c",
+    ],
+    out = "pmic_lbat_service.ko",
+    hdrs = glob(["pmic_lbat_service/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pmic_lbat_service",
+    ],
+    local_defines = [
+        "CONFIG_PMIC_LBAT_SERVICE=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "pmic_lvsys_notify",
+    srcs = [
+        "pmic_lvsys_notify/pmic_lvsys_notify.c",
+    ],
+    out = "pmic_lvsys_notify.ko",
+    hdrs = glob(["pmic_lvsys_notify/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pmic_lvsys_notify",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "rt5133_regulator",
+    srcs = [
+        "rt5133_regulator/rt5133_regulator.c",
+    ],
+    out = "rt5133_regulator.ko",
+    hdrs = glob(["rt5133_regulator/extdev_io_class.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rt5133_regulator",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":extdev_io_class",
+    ],
+)
+
+ddk_module(
+    name = "rtc_mt6397",
+    srcs = [
+        "rtc_mt6397/rtc_mt6397.c",
+    ],
+    out = "rtc_mt6397.ko",
+    hdrs = glob(["rtc_mt6397/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rtc_mt6397",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "spmi_mtk_pmif",
+    srcs = [
+        "spmi_mtk_pmif/spmi-mtk-pmif-core.c",
+        "spmi_mtk_pmif/spmi-mtk-debug.c",
+    ],
+    out = "spmi_mtk_pmif.ko",
+    hdrs = glob(["spmi_mtk_pmif/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "spmi_mtk_pmif",
+        "include/drivers/misc/mediatek/include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_HANG_DETECT=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "prop_ta_class",
     srcs = [
         "prop_ta_class/prop_ta_class.c",
@@ -634,6 +892,22 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "prop_ta_class",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "regulator_vibrator",
+    srcs = [
+        "regulator_vibrator/regulator_vibrator.c",
+    ],
+    out = "regulator_vibrator.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "regulator_vibrator",
         "include",
     ],
     deps = [
@@ -665,6 +939,27 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":mrdump",
+    ],
+)
+
+ddk_module(
+    name = "tran_expand_key",
+    srcs = [
+        "tran_expand_key/tran_expand_key.c",
+    ],
+    out = "tran_expand_key.ko",
+    hdrs = glob(["tran_expand_key/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_expand_key",
+        "tran_expand_key",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":transsion_tranlog",
+        ":mtk_pmic_keys",
+        ":monitor_hang",
     ],
 )
 
@@ -702,7 +997,9 @@ kernel_module_group(
     srcs = [
         ":industrialio_triggered_buffer",
         ":kfifo_buf",
+        ":tran_expand_key",
         ":monitor_hang",
+        ":regulator_vibrator",
         ":prop_ta_class",
         ":adapter_class",
         ":aee_aed",
@@ -733,11 +1030,27 @@ kernel_module_group(
         ":extdev_io_class",
         ":irq_dbg",
         ":mrdump",
+        ":mt6358_regulator",
+        ":mt635x_auxadc",
+        ":mt6397",
+        ":mt6375",
+        ":mt63xx_debug",
+        ":mt63xx_oc_debug",
+        ":mt6577_auxadc",
         ":mtk_boot_common",
+        ":mtk_pmic_keys",
+        ":mtk_pmic_wrap",
         ":mtk_printk_ctrl",
         ":mtk_socinfo",
+        ":mtk_spmi_pmic",
+        ":nvmem_mt635x_efuse",
         ":nvmem_mtk_devinfo",
         ":pd_chk_mt6789",
         ":pidmap",
+        ":pmic_lbat_service",
+        ":pmic_lvsys_notify",
+        ":rt5133_regulator",
+        ":rtc_mt6397",
+        ":spmi_mtk_pmif",
     ],
 )
