@@ -105,7 +105,7 @@ void qos_sram_init(void __iomem *regs, unsigned int bound)
 		writel(0x0, qos_sram_base+i);
 }
 
-unsigned int mtk_qos_get_boot_mode(void)
+static unsigned int mtk_qos_get_boot_mode(void)
 {
 	struct device_node *qos_dev = NULL;
 	struct tag_bootmode *tag_boot = NULL;

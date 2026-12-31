@@ -347,7 +347,7 @@ static unsigned int mcupm_log_if_poll(struct file *file, poll_table *wait)
 	return ret;
 }
 
-void mcupm_log_if_wake(void)
+static void mcupm_log_if_wake(void)
 {
 	wake_up(&logwait);
 }
@@ -614,7 +614,7 @@ static ssize_t mcupm_alive_show(struct device *kobj,
 }
 DEVICE_ATTR_RO(mcupm_alive);
 
-int __init mcupm_plt_init(void)
+static int __init mcupm_plt_init(void)
 {
 	int ret, i;
 #if MCUPM_ACCESS_DRAM_SUPPORT

@@ -838,7 +838,7 @@ const struct file_operations scp_A_log_file_ops = {
  * NOTE: this function may be blocked
  * @param scp_core_id:  fill scp id to get last log
  */
-void scp_crash_log_move_to_buf(enum scp_core_id scp_id)
+static void scp_crash_log_move_to_buf(enum scp_core_id scp_id)
 {
 	int pos;
 	unsigned int ret;

@@ -220,7 +220,7 @@ void vcp_dump_last_regs(int mmup_enable)
 	kfree(out);
 }
 
-void vcp_do_regdump(uint32_t *out, uint32_t *out_end)
+static void vcp_do_regdump(uint32_t *out, uint32_t *out_end)
 {
 #if VCP_RECOVERY_SUPPORT
 	int i = 0;
@@ -265,7 +265,7 @@ void vcp_do_l1cdump(uint32_t *out, uint32_t *out_end)
 }
 #endif
 
-void vcp_do_tbufdump_RV33(uint32_t *out, uint32_t *out_end)
+static void vcp_do_tbufdump_RV33(uint32_t *out, uint32_t *out_end)
 {
 	uint32_t *buf = out;
 	uint32_t tmp, index, offset, wbuf_ptr;
@@ -303,7 +303,7 @@ void vcp_do_tbufdump_RV33(uint32_t *out, uint32_t *out_end)
 	}
 }
 
-void vcp_do_tbufdump_RV55(uint32_t *out, uint32_t *out_end)
+static void vcp_do_tbufdump_RV55(uint32_t *out, uint32_t *out_end)
 {
 	uint32_t *buf = out;
 	uint32_t tmp, tmp1, index, offset, wbuf_ptr, wbuf1_ptr;

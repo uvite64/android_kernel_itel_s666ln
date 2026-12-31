@@ -554,7 +554,7 @@ void scp_init_vcore_request(void)
 		scp_vcore_request(dvfs.opp[0].freq);
 }
 
-int scp_request_freq_vcore(void)
+static int scp_request_freq_vcore(void)
 {
 	int timeout = 50;
 	int ret = 0;
@@ -639,7 +639,7 @@ int scp_request_freq_vcore(void)
 	return 0;
 }
 
-int scp_request_freq_vlp(void)
+static int scp_request_freq_vlp(void)
 {
 	int timeout = 50;
 	int ret = 0;
@@ -856,7 +856,7 @@ int scp_pll_ctrl_set(unsigned int pll_ctrl_flag, unsigned int pll_sel)
 	return ret;
 }
 
-void mt_scp_dvfs_state_dump(void)
+static void mt_scp_dvfs_state_dump(void)
 {
 	unsigned int scp_state, slp_pwr_ctrl, power_status;
 	char *scp_status = 0;

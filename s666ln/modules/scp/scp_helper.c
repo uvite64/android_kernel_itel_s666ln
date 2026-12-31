@@ -521,7 +521,7 @@ void scp_schedule_work(struct scp_work_struct *scp_ws)
 	queue_work(scp_workqueue, &scp_ws->work);
 }
 
-void scp_schedule_reset_work(struct scp_work_struct *scp_ws)
+static void scp_schedule_reset_work(struct scp_work_struct *scp_ws)
 {
 	queue_work(scp_reset_workqueue, &scp_ws->work);
 }
@@ -1339,7 +1339,7 @@ static int create_files(void)
 
 #if SCP_RESERVED_MEM && defined(CONFIG_OF_RESERVED_MEM)
 #define SCP_MEM_RESERVED_KEY "mediatek,reserve-memory-scp_share"
-int scp_reserve_mem_of_init(struct reserved_mem *rmem)
+static int scp_reserve_mem_of_init(struct reserved_mem *rmem)
 {
 	pr_notice("[SCP]%s %pa %pa\n", __func__, &rmem->base, &rmem->size);
 	scp_mem_base_phys = (phys_addr_t) rmem->base;
@@ -1859,7 +1859,7 @@ void scp_reset_wait_timeout(void)
  * and should not be called in interrupt context
  * @param ws:   work struct
  */
-void scp_sys_reset_ws(struct work_struct *ws)
+static void scp_sys_reset_ws(struct work_struct *ws)
 {
 	struct scp_work_struct *sws = container_of(ws
 					, struct scp_work_struct, work);
@@ -2037,7 +2037,7 @@ void scp_region_info_init(void)
 void scp_region_info_init(void) {}
 #endif
 
-void scp_recovery_init(void)
+static void scp_recovery_init(void)
 {
 #if SCP_RECOVERY_SUPPORT
 	uint64_t ap_loader_start = scp_region_info_copy.ap_loader_start;
@@ -2645,7 +2645,7 @@ static struct platform_driver mtk_scpsys_device = {
 	},
 };
 
-int notify_scp_semaphore_event(struct notifier_block *nb,
+static int notify_scp_semaphore_event(struct notifier_block *nb,
 			       unsigned long event, void *v)
 {
 	int status = NOTIFY_DONE;

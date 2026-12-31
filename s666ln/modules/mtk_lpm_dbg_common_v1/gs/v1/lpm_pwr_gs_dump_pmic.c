@@ -20,7 +20,7 @@ struct lpm_gs_pmic_info_inst {
 	struct lpm_gs_pmic_info *info;
 };
 static struct lpm_gs_pmic_info_inst lpm_pmics;
-void generic_dump_pmic(const char *pmic_name, int pmic_num,
+static void generic_dump_pmic(const char *pmic_name, int pmic_num,
 			      struct lpm_gs_pmic_user *user,
 			      struct regmap *regmap)
 {
@@ -103,7 +103,7 @@ void generic_dump_pmic(const char *pmic_name, int pmic_num,
 ERROR:
 	return;
 }
-int lpm_gs_pmic_cmp_init(void *data)
+static int lpm_gs_pmic_cmp_init(void *data)
 {
 	int i = 0;
 	struct lpm_gs_pmic_info *_info;
@@ -139,7 +139,7 @@ static struct regmap *pmic_get_regmap(const char *name)
 	return dev_get_regmap(pdev->dev.parent, NULL);
 }
 
-int lpm_gs_pmic_cmp(int user)
+static int lpm_gs_pmic_cmp(int user)
 {
 	int i = 0;
 	struct lpm_gs_pmic_info *_info = lpm_pmics.info;

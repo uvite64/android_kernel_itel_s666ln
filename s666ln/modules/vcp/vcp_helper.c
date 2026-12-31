@@ -457,7 +457,7 @@ void vcp_schedule_work(struct vcp_work_struct *vcp_ws)
 	queue_work(vcp_workqueue, &vcp_ws->work);
 }
 
-void vcp_schedule_reset_work(struct vcp_work_struct *vcp_ws)
+static void vcp_schedule_reset_work(struct vcp_work_struct *vcp_ws)
 {
 	if (mmup_enable_count() > 0)
 		queue_work(vcp_reset_workqueue, &vcp_ws->work);
@@ -674,7 +674,7 @@ unsigned int get_vcp_generation(void)
 }
 EXPORT_SYMBOL_GPL(get_vcp_generation);
 
-uint32_t vcp_wait_ready_sync(enum feature_id id)
+static uint32_t vcp_wait_ready_sync(enum feature_id id)
 {
 	int i = 0;
 	int j = 0;
@@ -942,7 +942,7 @@ static struct notifier_block vcp_pm_notifier_block = {
 	.priority = 0,
 };
 
-void vcp_set_clk(void)
+static void vcp_set_clk(void)
 {
 	int ret, i;
 	int clk_retry = 10;
@@ -1487,7 +1487,7 @@ EXPORT_SYMBOL_GPL(vcp_get_io_device);
 
 #if VCP_RESERVED_MEM && defined(CONFIG_OF_RESERVED_MEM)
 #define VCP_MEM_RESERVED_KEY "mediatek,reserve-memory-vcp_share"
-int vcp_reserve_mem_of_init(struct reserved_mem *rmem)
+static int vcp_reserve_mem_of_init(struct reserved_mem *rmem)
 {
 	pr_notice("[VCP]%s %pa %pa\n", __func__, &rmem->base, &rmem->size);
 	vcp_mem_base_phys = (phys_addr_t) rmem->base;
@@ -1997,7 +1997,7 @@ void vcp_region_info_init(void)
 void vcp_region_info_init(void) {}
 #endif
 
-void vcp_recovery_init(void)
+static void vcp_recovery_init(void)
 {
 #if VCP_RECOVERY_SUPPORT
 	/*create wq for vcp reset*/

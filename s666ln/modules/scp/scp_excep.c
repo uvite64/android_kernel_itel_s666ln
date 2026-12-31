@@ -251,7 +251,7 @@ void scp_show_bus_tracker_status(void)
 		}
 }
 
-void scp_do_regdump(uint32_t *out, uint32_t *out_end)
+static void scp_do_regdump(uint32_t *out, uint32_t *out_end)
 {
 	int i = 0;
 	void *from;
@@ -277,7 +277,7 @@ void scp_do_regdump(uint32_t *out, uint32_t *out_end)
 	}
 }
 
-void scp_do_l1cdump(uint32_t *out, uint32_t *out_end)
+static void scp_do_l1cdump(uint32_t *out, uint32_t *out_end)
 {
 	uint32_t *buf = out;
 	uint32_t tmp;
@@ -295,7 +295,7 @@ void scp_do_l1cdump(uint32_t *out, uint32_t *out_end)
 	writel(tmp, R_SEC_CTRL);
 }
 
-void scp_do_tbufdump_RV33(uint32_t *out, uint32_t *out_end)
+static void scp_do_tbufdump_RV33(uint32_t *out, uint32_t *out_end)
 {
 	uint32_t *buf = out;
 	uint32_t tmp, index, offset, wbuf_ptr;
@@ -333,7 +333,7 @@ void scp_do_tbufdump_RV33(uint32_t *out, uint32_t *out_end)
 	}
 }
 
-void scp_do_tbufdump_RV55(uint32_t *out, uint32_t *out_end)
+static void scp_do_tbufdump_RV55(uint32_t *out, uint32_t *out_end)
 {
 	uint32_t *buf = out;
 	uint32_t tmp, tmp1, index, offset, wbuf_ptr, wbuf1_ptr;
