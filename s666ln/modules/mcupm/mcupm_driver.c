@@ -887,18 +887,6 @@ static char *pin_name[MCUPM_IPI_COUNT] = {
 	"SUSPEND",
 };
 
-/* platform callback when ipi timeout */
-void mcupm_ipi_timeout_cb(int ipi_id)
-{
-	pr_info("Error: possible error IPI %d pin=%s\n",
-		ipi_id, pin_name[ipi_id]);
-
-	ipi_monitor_dump(&mcupm_ipidev);
-//	mtk_emidbg_dump();
-
-	WARN_ON(1);
-}
-
 static const struct of_device_id mcupm_of_match[] = {
 	{ .compatible = "mediatek,mcupm", },
 	{},

@@ -123,64 +123,6 @@ int lpm_gs_pmic_cmp_init(void *data)
 #define LPM_GS_NODE "power-gs"
 #define LPM_GS_REGULATOR_NAME "value"
 #define LPM_GS_REGULATOR_NODE "target"
-struct regmap *lpm_gs_get_regmap(struct lpm_gs_pmic const *pmic)
-{
-	struct device_node *lpm, *regulator_node, *np;
-	struct mt6397_chip *chip;
-	struct platform_device *pmic_pdev;
-	struct regmap *regmap = NULL;
-	int idx = 0, retry = 0;
-	const char *regulator_name = NULL;
-
-	lpm = of_find_compatible_node(NULL, NULL, MTK_LPM_DTS_COMPATIBLE);
-	if (!lpm) {
-		pr_info("[name:mtk_lpm][P] - get lpm dts node fail!\n");
-		return NULL;
-	}
-	while ((np = of_parse_phandle(lpm, LPM_GS_NODE, idx))) {
-		of_property_read_string(np, LPM_GS_REGULATOR_NAME, &regulator_name);
-		if (regulator_name && !strcmp(regulator_name, pmic->regulator)) {
-			regulator_node = of_parse_phandle(np, LPM_GS_REGULATOR_NODE, 0);
-			if (!regulator_node) {
-				pr_info("[name:mtk_lpm][P] - get pwrap node fail!\n");
-				break;
-			}
-			regulator_node = of_find_compatible_node(regulator_node,
-								 NULL, regulator_name);
-RETRY:
-			if (!regulator_node) {
-				pr_info("[name:mtk_lpm][P] - get pwrap node fail!\n");
-				break;
-			}
-			pmic_pdev = of_find_device_by_node(regulator_node);
-			if (!pmic_pdev) {
-				pr_info("[name:mtk_lpm][P] - get pmic pdev fail!\n");
-				break;
-			}
-			chip = dev_get_drvdata(&(pmic_pdev->dev));
-			if (!chip) {
-				regulator_node = of_get_next_parent(regulator_node);
-				retry++;
-				/* FIXME */
-				if (retry == 1)
-					goto RETRY;
-				pr_info("[name:mtk_lpm][P] - get pmic chip fail!\n");
-				break;
-			}
-			regmap = chip->regmap;
-			if (IS_ERR(regmap)) {
-				pr_info("[name:mtk_lpm][P] - regmap get failed\n");
-				break;
-			}
-			of_node_put(regulator_node);
-			return regmap;
-		}
-		of_node_put(np);
-		idx++;
-	}
-	of_node_put(lpm);
-	return NULL;
-}
 static struct regmap *pmic_get_regmap(const char *name)
 {
 	struct device_node *np;

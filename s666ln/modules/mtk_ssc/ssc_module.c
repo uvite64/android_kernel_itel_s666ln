@@ -234,10 +234,6 @@ DEFINE_ATTR_RW(vlogic_bound);
 #endif
 
 static unsigned int safe_vlogic_uV = 0xFFFFFFFF;
-unsigned int ssc_get_safe_vlogic_uV(void)
-{
-	return safe_vlogic_uV;
-}
 
 #define SSC_TIMEOUT_NUM 6
 static const char * const ssc_timeout_name[] = {
