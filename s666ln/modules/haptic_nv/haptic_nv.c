@@ -3257,22 +3257,21 @@ static enum led_brightness brightness_get(struct led_classdev *cdev)
 	return aw_haptic->amplitude;
 }
 
-static void brightness_set(struct led_classdev *cdev, enum led_brightness level)
+static int brightness_set_blocking(struct led_classdev *cdev, enum led_brightness level)
 {
 	struct aw_haptic *aw_haptic = container_of(cdev, struct aw_haptic, vib_dev);
 
-	aw_info("enter");
-	if (!aw_haptic->ram_init) {
-		aw_err("ram init failed, not allow to play!");
-		return;
+	mutex_lock(&aw_haptic->lock);
+	if (level && !aw_haptic->ram_init) {
+		mutex_unlock(&aw_haptic->lock);
+		return -EAGAIN;
 	}
 	aw_haptic->amplitude = level;
-
-	mutex_lock(&aw_haptic->lock);
-	aw_haptic->state = aw_haptic->amplitude;
+	aw_haptic->state = level;
 	aw_haptic->activate_mode = AW_RAM_MODE;
 	mutex_unlock(&aw_haptic->lock);
 	queue_work(aw_haptic->work_queue, &aw_haptic->vibrator_work);
+	return 0;
 }
 #endif
 
@@ -3315,7 +3314,7 @@ static int vibrator_init(struct aw_haptic *aw_haptic)
 	aw_haptic->vib_dev.name = vib_name;
 #endif
 	aw_haptic->vib_dev.brightness_get = brightness_get;
-	aw_haptic->vib_dev.brightness_set = brightness_set;
+	aw_haptic->vib_dev.brightness_set_blocking = brightness_set_blocking;
 	ret = devm_led_classdev_register(&aw_haptic->i2c->dev, &aw_haptic->vib_dev);
 	if (ret < 0) {
 		aw_err("fail to create led dev");
