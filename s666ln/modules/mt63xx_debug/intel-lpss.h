@@ -1,0 +1,1 @@
+../mtk_spmi_pmic/intel-lpss.h

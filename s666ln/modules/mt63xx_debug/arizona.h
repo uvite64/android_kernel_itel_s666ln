@@ -1,0 +1,1 @@
+../mtk_spmi_pmic/arizona.h
