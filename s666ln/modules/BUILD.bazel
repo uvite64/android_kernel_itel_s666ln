@@ -585,7 +585,10 @@ ddk_module(
         "include/drivers/misc/mediatek/cam_cal/inc",
         "include",
     ],
-    deps = [":s666ln_headers"],
+    deps = [
+        ":s666ln_headers",
+        ":imgsensor_isp6s",
+    ],
 )
 
 ddk_module(

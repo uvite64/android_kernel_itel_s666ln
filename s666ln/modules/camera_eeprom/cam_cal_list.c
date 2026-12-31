@@ -8,6 +8,7 @@
 #include "eeprom_i2c_common_driver.h"
 #include "eeprom_i2c_custom_driver.h"
 #include "kd_imgsensor.h"
+#include "gc08a8_otp.h"
 
 struct stCAM_CAL_LIST_STRUCT g_camCalList[] = {
 	/*Below is commom sensor */
@@ -26,6 +27,7 @@ struct stCAM_CAL_LIST_STRUCT g_camCalList[] = {
 	{S5K2P7_SENSOR_ID, 0xA0, Common_read_region},
 	{HI5022Q_SENSOR_ID, 0xA0, Common_read_region, 0x4000},
 	{S5KJN1_SENSOR_ID, 0xA0, Common_read_region, 0x4000},
+	{GC08A8_SENSOR_ID, 0xA2, gc08a8_read_region, 0x8000},
 #ifdef SUPPORT_S5K4H7
 	{S5K4H7_SENSOR_ID, 0xA0, zte_s5k4h7_read_region},
 	{S5K4H7SUB_SENSOR_ID, 0xA0, zte_s5k4h7_sub_read_region},
