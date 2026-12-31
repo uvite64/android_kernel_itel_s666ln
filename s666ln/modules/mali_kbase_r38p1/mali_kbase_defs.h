@@ -652,6 +652,15 @@ struct job_status_qos {
 	phys_addr_t phyaddr;
 	size_t size;
 };
+
+/* Shared with the SSPM firmware */
+struct v1_data {
+	unsigned int version;
+	unsigned int ctx;
+	unsigned int frame;
+	unsigned int job;
+	unsigned int freq;
+};
 #endif /* CONFIG_MALI_MTK_GPU_BM_JM */
 
 /**
@@ -1304,12 +1313,7 @@ struct kbase_device {
 
 #if defined(CONFIG_MALI_MTK_GPU_BM_JM)
 	struct job_status_qos job_status_addr;
-	struct v1_data* v1;
-#endif /* CONFIG_MALI_MTK_GPU_BM_JM */
-
-#if defined(CONFIG_MALI_MTK_GPU_BM_JM)
-	struct job_status_qos job_status_addr;
-	struct v1_data* v1;
+	struct v1_data *v1;
 #endif /* CONFIG_MALI_MTK_GPU_BM_JM */
 
 #if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
