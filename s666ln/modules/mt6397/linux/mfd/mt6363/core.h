@@ -1,0 +1,1 @@
+../../../../mtk_spmi_pmic/linux/mfd/mt6363/core.h

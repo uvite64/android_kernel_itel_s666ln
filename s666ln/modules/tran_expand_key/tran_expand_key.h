@@ -1,0 +1,1 @@
+../mtk_spmi_pmic/tran_expand_key.h
