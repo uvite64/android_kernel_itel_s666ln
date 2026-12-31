@@ -2100,6 +2100,24 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_kpd",
+    srcs = [
+        "mtk_kpd/mtk_kpd.c",
+    ],
+    out = "mtk_kpd.ko",
+    hdrs = glob(["mtk_kpd/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_kpd",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_expand_key",
+    ],
+)
+
+ddk_module(
     name = "mtk_lpm",
     srcs = [
         "mtk_lpm/lpm_module.c",
@@ -3484,6 +3502,67 @@ ddk_module(
 )
 
 ddk_module(
+    name = "tran_touch",
+    srcs = [
+        "tran_touch/tran_touch.c",
+    ],
+    out = "tran_touch.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_touch",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_disp_notify",
+    ],
+)
+
+ddk_module(
+    name = "td4160",
+    srcs = [
+        "td4160/omnivision_tcm_core.c",
+        "td4160/omnivision_tcm_spi.c",
+        "td4160/omnivision_tcm_touch.c",
+        "td4160/omnivision_tcm_zeroflash.c",
+        "td4160/omnivision_transsion.c",
+    ],
+    out = "td4160.ko",
+    hdrs = glob(["td4160/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = ["td4160", "include"],
+    deps = [":s666ln_headers", ":tran_touch"],
+)
+
+ddk_module(
+    name = "focaltech_noflash_common",
+    srcs = [
+        "focaltech_noflash_common/fts_spi.c",
+        "focaltech_noflash_common/fts_core.c",
+        "focaltech_noflash_common/fts_flash.c",
+        "focaltech_noflash_common/fts_gesture.c",
+        "focaltech_noflash_common/fts_esdcheck.c",
+        "focaltech_noflash_common/fts_ex_mode.c",
+        "focaltech_noflash_common/fts_prc.c",
+        "focaltech_noflash_common/fts_sysfs.c",
+        "focaltech_noflash_common/fts_apk_node.c",
+        "focaltech_noflash_common/fts_test.c",
+        "focaltech_noflash_common/focaltech_transsion_glue.c",
+    ],
+    out = "focaltech_noflash_common.ko",
+    hdrs = glob(["focaltech_noflash_common/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "focaltech_noflash_common",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_touch",
+    ],
+)
+
+ddk_module(
     name = "prop_ta_class",
     srcs = [
         "prop_ta_class/prop_ta_class.c",
@@ -3598,6 +3677,30 @@ ddk_module(
 )
 
 ddk_module(
+    name = "tran_fp",
+    srcs = [
+        "tran_fp/tran_fp_core.c",
+        "tran_fp/tran_fp_chip.c",
+        "tran_fp/tran_fp_vendors.c",
+        "tran_fp/tran_fp_ioctl.c",
+    ],
+    out = "tran_fp.ko",
+    hdrs = glob(["tran_fp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_fp",
+        "tran_fp",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_disp_notify",
+        ":mcDrvModule",
+        ":spi_mt65xx",
+    ],
+)
+
+ddk_module(
     name = "sec",
     srcs = [
         "sec/sec/sec_boot_core.c",
@@ -3686,6 +3789,7 @@ kernel_module_group(
         ":tkv_recovery",
         ":industrialio_triggered_buffer",
         ":kfifo_buf",
+        ":tran_fp",
         ":tran_expand_key",
         ":monitor_hang",
         ":tnek",
@@ -3693,6 +3797,9 @@ kernel_module_group(
         ":regulator_vibrator",
         ":prop_ta_class",
         ":tran_drm_panel_i2c",
+        ":tran_touch",
+        ":td4160",
+        ":focaltech_noflash_common",
         ":adapter_class",
         ":aee_aed",
         ":aee_hangdet",
@@ -3788,6 +3895,7 @@ kernel_module_group(
         ":mtk_heap_debug",
         ":mtk_icc_core",
         ":mtk_iommu",
+        ":mtk_kpd",
         ":mtk_lpm",
         ":mtk_lpm_plat_v1",
         ":mtk_mbox",
