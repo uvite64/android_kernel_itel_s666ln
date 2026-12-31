@@ -121,7 +121,7 @@ int mml_buf_va_get(struct mml_file_buf *buf)
 		{
 			struct iosys_map map;
 
-			if (dma_buf_vmap(buf->dma[i].dmabuf, &map))
+			if (dma_buf_vmap_unlocked(buf->dma[i].dmabuf, &map))
 				return -ENOMEM;
 			buf->dma[i].va = map.vaddr;
 		}
@@ -146,8 +146,11 @@ void mml_buf_put(struct mml_file_buf *buf)
 	for (i = 0; i < buf->cnt; i++) {
 		if (!buf->dma[i].dmabuf)
 			continue;
-		if (buf->dma[i].va)
-			dma_buf_vunmap(buf->dma[i].dmabuf, buf->dma[i].va);
+		if (buf->dma[i].va) {
+			struct iosys_map map = IOSYS_MAP_INIT_VADDR(buf->dma[i].va);
+
+			dma_buf_vunmap_unlocked(buf->dma[i].dmabuf, &map);
+		}
 		if (buf->dma[i].attach)
 			dmabuf_iova_free(&buf->dma[i]);
 		dma_buf_put(buf->dma[i].dmabuf);
