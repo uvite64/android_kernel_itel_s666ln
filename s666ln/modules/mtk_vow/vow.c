@@ -2751,7 +2751,7 @@ static long VowDrv_ioctl(struct file *fp, unsigned int cmd, unsigned long arg)
 	return ret;
 }
 
-#if IS_ENABLED(CONFIG_COMPAT) && !defined(X6837_NO_COMPAT_IOCTL)
+#if IS_ENABLED(CONFIG_COMPAT) && !defined(S666LN_NO_COMPAT_IOCTL)
 static long VowDrv_compat_ioctl(struct file *fp,
 				unsigned int cmd,
 				unsigned long arg)
@@ -3153,7 +3153,7 @@ static const struct file_operations VOW_fops = {
 	.open    = VowDrv_open,
 	.release = VowDrv_release,
 	.unlocked_ioctl   = VowDrv_ioctl,
-#if IS_ENABLED(CONFIG_COMPAT) && !defined(X6837_NO_COMPAT_IOCTL)
+#if IS_ENABLED(CONFIG_COMPAT) && !defined(S666LN_NO_COMPAT_IOCTL)
 	.compat_ioctl = VowDrv_compat_ioctl,
 #endif
 	.write   = VowDrv_write,

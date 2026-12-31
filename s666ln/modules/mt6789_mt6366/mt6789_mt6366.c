@@ -1201,7 +1201,7 @@ struct snd_soc_dai_link_component awinic_codecs[] =
 };
 #endif
 //prize add by lipengpeng 20220615 end 
-static struct snd_soc_dai_link_component X6837_dummy_codec[] = {
+static struct snd_soc_dai_link_component s666ln_dummy_codec[] = {
 	{ .name = "snd-soc-dummy", .dai_name = "snd-soc-dummy-dai" },
 };
 
@@ -1256,9 +1256,9 @@ static int mt6789_mt6366_dev_probe(struct platform_device *pdev)
 				dev_err(&pdev->dev,
 					"Speaker Codec get_dai_link fail: %d\n", ret);
 				dev_notice(&pdev->dev,
-					"X6837: amplifier unavailable (%d), using stub\n", ret);
-				dai_link->codecs = X6837_dummy_codec;
-				dai_link->num_codecs = ARRAY_SIZE(X6837_dummy_codec);
+					"s666ln: amplifier unavailable (%d), using stub\n", ret);
+				dai_link->codecs = s666ln_dummy_codec;
+				dai_link->num_codecs = ARRAY_SIZE(s666ln_dummy_codec);
 			}
 #else
 			dai_link->codecs = awinic_codecs;
@@ -1281,9 +1281,9 @@ static int mt6789_mt6366_dev_probe(struct platform_device *pdev)
 				dev_err(&pdev->dev,
 					"Speaker Codec Ref get_dai_link fail: %d\n", ret);
 				dev_notice(&pdev->dev,
-					"X6837: amplifier unavailable (%d), using stub\n", ret);
-				dai_link->codecs = X6837_dummy_codec;
-				dai_link->num_codecs = ARRAY_SIZE(X6837_dummy_codec);
+					"s666ln: amplifier unavailable (%d), using stub\n", ret);
+				dai_link->codecs = s666ln_dummy_codec;
+				dai_link->num_codecs = ARRAY_SIZE(s666ln_dummy_codec);
 			}
 #endif
 //prize add by lipengpeng 20220615 end
@@ -1318,18 +1318,18 @@ static int mt6789_mt6366_dev_probe(struct platform_device *pdev)
 		struct snd_soc_dai_link *dl;
 		int li, ci;
 
-		pr_debug("X6837-LINK: total links %d\n", card->num_links);
+		pr_debug("s666ln-LINK: total links %d\n", card->num_links);
 		for_each_card_prelinks(card, li, dl) {
-			pr_debug("X6837-LINK[%d] \"%s\": cpus=%d codecs=%d platforms=%d\n",
+			pr_debug("s666ln-LINK[%d] \"%s\": cpus=%d codecs=%d platforms=%d\n",
 				li, dl->name ? dl->name : "?",
 				dl->num_cpus, dl->num_codecs, dl->num_platforms);
 			for (ci = 0; ci < dl->num_cpus; ci++)
-				pr_debug("X6837-LINK[%d]   cpu[%d] name=%s dai=%s of=%pOF\n",
+				pr_debug("s666ln-LINK[%d]   cpu[%d] name=%s dai=%s of=%pOF\n",
 					li, ci, dl->cpus[ci].name ? dl->cpus[ci].name : "-",
 					dl->cpus[ci].dai_name ? dl->cpus[ci].dai_name : "-",
 					dl->cpus[ci].of_node);
 			for (ci = 0; ci < dl->num_codecs; ci++)
-				pr_debug("X6837-LINK[%d]   codec[%d] name=%s dai=%s of=%pOF\n",
+				pr_debug("s666ln-LINK[%d]   codec[%d] name=%s dai=%s of=%pOF\n",
 					li, ci, dl->codecs[ci].name ? dl->codecs[ci].name : "-",
 					dl->codecs[ci].dai_name ? dl->codecs[ci].dai_name : "-",
 					dl->codecs[ci].of_node);

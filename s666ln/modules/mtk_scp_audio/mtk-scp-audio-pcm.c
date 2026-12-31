@@ -12,9 +12,9 @@ static int rv_standby_flag;//TODO
 static struct mtk_base_afe *audio_afe;
 static struct mbox_msg *mbox_msg_temp;
 static int mscpSpkProcessEnable;
-static int X6837_dl_sharemem_state;
-static int X6837_ul_sharemem_state;
-static int X6837_ref_sharemem_state;
+static int s666ln_dl_sharemem_state;
+static int s666ln_ul_sharemem_state;
+static int s666ln_ref_sharemem_state;
 //#define DEBUG_VERBOSE_IRQ
 //#define DEBUG_VERBOSE
 
@@ -514,7 +514,7 @@ static int is_scp_ready_get(struct snd_kcontrol *kcontrol,
 static int scp_dl_sharemem_get(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	ucontrol->value.integer.value[0] = X6837_dl_sharemem_state;
+	ucontrol->value.integer.value[0] = s666ln_dl_sharemem_state;
 
 	return 0;
 }
@@ -522,7 +522,7 @@ static int scp_dl_sharemem_get(struct snd_kcontrol *kcontrol,
 static int scp_dl_sharemem_set(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	X6837_dl_sharemem_state = ucontrol->value.integer.value[0];
+	s666ln_dl_sharemem_state = ucontrol->value.integer.value[0];
 
 	return 0;
 }
@@ -530,7 +530,7 @@ static int scp_dl_sharemem_set(struct snd_kcontrol *kcontrol,
 static int scp_ul_sharemem_get(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	ucontrol->value.integer.value[0] = X6837_ul_sharemem_state;
+	ucontrol->value.integer.value[0] = s666ln_ul_sharemem_state;
 
 	return 0;
 }
@@ -538,7 +538,7 @@ static int scp_ul_sharemem_get(struct snd_kcontrol *kcontrol,
 static int scp_ul_sharemem_set(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	X6837_ul_sharemem_state = ucontrol->value.integer.value[0];
+	s666ln_ul_sharemem_state = ucontrol->value.integer.value[0];
 
 	return 0;
 }
@@ -546,7 +546,7 @@ static int scp_ul_sharemem_set(struct snd_kcontrol *kcontrol,
 static int scp_ref_sharemem_get(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	ucontrol->value.integer.value[0] = X6837_ref_sharemem_state;
+	ucontrol->value.integer.value[0] = s666ln_ref_sharemem_state;
 
 	return 0;
 }
@@ -554,7 +554,7 @@ static int scp_ref_sharemem_get(struct snd_kcontrol *kcontrol,
 static int scp_ref_sharemem_set(struct snd_kcontrol *kcontrol,
 			       struct snd_ctl_elem_value *ucontrol)
 {
-	X6837_ref_sharemem_state = ucontrol->value.integer.value[0];
+	s666ln_ref_sharemem_state = ucontrol->value.integer.value[0];
 
 	return 0;
 }
