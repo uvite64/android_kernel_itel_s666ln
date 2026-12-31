@@ -209,6 +209,433 @@ ddk_module(
 )
 
 ddk_module(
+    name = "c2k_usb",
+    srcs = [
+        "c2k_usb/f_rawbulk.c",
+        "c2k_usb/rawbulk.c",
+        "c2k_usb/rawbulk_transfer.c",
+    ],
+    out = "c2k_usb.ko",
+    hdrs = glob(["c2k_usb/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "c2k_usb",
+        "include/drivers/usb/gadget",
+        "include/drivers/misc/mediatek/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_ECCCI_C2K_USB=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_md_all",
+    ],
+)
+
+ddk_module(
+    name = "c2k_usb_f_via_atc",
+    srcs = [
+        "c2k_usb_f_via_atc/f_via_atc.c",
+    ],
+    out = "c2k_usb_f_via_atc.ko",
+    hdrs = glob(["c2k_usb_f_via_atc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "c2k_usb_f_via_atc",
+        "include/drivers/usb/gadget",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":c2k_usb",
+    ],
+)
+
+ddk_module(
+    name = "c2k_usb_f_via_ets",
+    srcs = [
+        "c2k_usb_f_via_ets/f_via_ets.c",
+    ],
+    out = "c2k_usb_f_via_ets.ko",
+    hdrs = glob(["c2k_usb_f_via_ets/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "c2k_usb_f_via_ets",
+        "include/drivers/usb/gadget",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":c2k_usb",
+    ],
+)
+
+ddk_module(
+    name = "c2k_usb_f_via_gps",
+    srcs = [
+        "c2k_usb_f_via_gps/f_via_gps.c",
+    ],
+    out = "c2k_usb_f_via_gps.ko",
+    hdrs = glob(["c2k_usb_f_via_gps/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "c2k_usb_f_via_gps",
+        "include/drivers/usb/gadget",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":c2k_usb",
+    ],
+)
+
+ddk_module(
+    name = "c2k_usb_f_via_modem",
+    srcs = [
+        "c2k_usb_f_via_modem/f_via_modem.c",
+    ],
+    out = "c2k_usb_f_via_modem.ko",
+    hdrs = glob(["c2k_usb_f_via_modem/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "c2k_usb_f_via_modem",
+        "include/drivers/usb/gadget",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":c2k_usb",
+    ],
+)
+
+ddk_module(
+    name = "c2k_usb_f_via_pcv",
+    srcs = [
+        "c2k_usb_f_via_pcv/f_via_pcv.c",
+    ],
+    out = "c2k_usb_f_via_pcv.ko",
+    hdrs = glob(["c2k_usb_f_via_pcv/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "c2k_usb_f_via_pcv",
+        "include/drivers/usb/gadget",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":c2k_usb",
+    ],
+)
+
+ddk_module(
+    name = "ccci_ccif",
+    srcs = [
+        "ccci_ccif/ccci_ringbuf.c",
+        "ccci_ccif/ccci_hif_ccif.c",
+    ],
+    out = "ccci_ccif.ko",
+    hdrs = glob(["ccci_ccif/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_ccif",
+        "include/drivers/misc/mediatek/eccci/inc",
+        "include/drivers/misc/mediatek/eccci/platform",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/eccci/hif",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_md_all",
+        ":ccci_util_lib",
+    ],
+)
+
+ddk_module(
+    name = "ccci_cldma",
+    srcs = [
+        "ccci_md_all/hif/ccci_cldma_plat.c",
+        "ccci_md_all/hif/ccci_hif_cldma.c",
+    ],
+    out = "ccci_cldma.ko",
+    hdrs = glob(["ccci_md_all/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_md_all",
+        "ccci_md_all/inc",
+        "ccci_md_all/platform",
+        "ccci_md_all/hif",
+        "ccci_md_all/port",
+        "ccci_md_all/fsm",
+        "ccci_md_all/udc",
+        "ccci_md_all/udc/udc_lib_inc",
+        "include/drivers/misc/mediatek/ccmni",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/scp/rv",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/mdpm",
+        "include/drivers/misc/mediatek/pbm",
+        "include/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_ECCCI_C2K_USB=1",
+        "CCCI_KMODULE_ENABLE=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+        "CONFIG_MTK_EMI=1",
+        "CONFIG_MTK_TINYSYS_SCP_SUPPORT=1",
+        "CONFIG_MTK_PBM=1",
+        "CONFIG_MTK_IRQ_DBG=1",
+        "CONFIG_MTK_MD3_SUPPORT=1",
+    ],
+    copts = [
+        "-include",
+        "mtk_sip_svc_ext.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_ccif",
+        ":ccci_md_all",
+        ":ccci_util_lib",
+    ],
+)
+
+ddk_module(
+    name = "ccci_dpmaif",
+    srcs = [
+        "ccci_dpmaif/ccci_hif_dpmaif.c",
+        "ccci_dpmaif/dpmaif_drv.c",
+        "ccci_dpmaif/ccci_hif_dpmaif_comm.c",
+        "ccci_dpmaif/ccci_hif_dpmaif_v3.c",
+        "ccci_dpmaif/dpmaif_drv_v3.c",
+        "ccci_dpmaif/dpmaif_bat.c",
+        "ccci_dpmaif/dpmaif_bat_v3.c",
+        "ccci_dpmaif/dpmaif_debug.c",
+        "ccci_dpmaif/net_speed.c",
+        "ccci_dpmaif/ccci_hif_dpmaif_v1.c",
+        "ccci_dpmaif/dpmaif_drv_v1.c",
+        "ccci_dpmaif/net_pool.c",
+        "ccci_dpmaif/md_spd_dvfs_fn.c",
+        "ccci_dpmaif/md_spd_dvfs_method.c",
+    ],
+    out = "ccci_dpmaif.ko",
+    hdrs = glob(["ccci_dpmaif/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_dpmaif",
+        "include/drivers/misc/mediatek/eccci/inc",
+        "include/drivers/misc/mediatek/eccci/platform",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/eccci/hif",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_ccif",
+        ":ccci_md_all",
+        ":ccci_util_lib",
+        ":ccmni",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
+    name = "ccci_fsm_scp",
+    srcs = [
+        "ccci_fsm_scp/ccci_fsm_scp.c",
+    ],
+    out = "ccci_fsm_scp.ko",
+    hdrs = glob(["ccci_fsm_scp/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_fsm_scp",
+        "include/drivers/misc/mediatek/eccci/inc",
+        "include/drivers/misc/mediatek/eccci/platform",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/eccci/hif",
+        "include/drivers/misc/mediatek/eccci/port",
+        "include/drivers/misc/mediatek/eccci/fsm",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_md_all",
+        ":ccci_util_lib",
+    ],
+)
+
+ddk_module(
+    name = "ccci_md_all",
+    srcs = [
+        "ccci_md_all/ccci_auxadc.c",
+        "ccci_md_all/ccci_core.c",
+        "ccci_md_all/ccci_bm.c",
+        "ccci_md_all/ccci_modem.c",
+        "ccci_md_all/modem_sys1.c",
+        "ccci_md_all/udc/udc.c",
+        "ccci_md_all/hif/ccci_hif.c",
+        "ccci_md_all/port/port_cfg.c",
+        "ccci_md_all/port/port_char.c",
+        "ccci_md_all/port/port_ctlmsg.c",
+        "ccci_md_all/port/port_udc.c",
+        "ccci_md_all/port/port_ipc.c",
+        "ccci_md_all/port/port_net.c",
+        "ccci_md_all/port/port_poller.c",
+        "ccci_md_all/port/port_proxy.c",
+        "ccci_md_all/port/port_rpc.c",
+        "ccci_md_all/port/port_smem.c",
+        "ccci_md_all/port/port_sysmsg.c",
+        "ccci_md_all/port/ccci_swtp.c",
+        "ccci_md_all/fsm/ccci_fsm.c",
+        "ccci_md_all/fsm/ccci_fsm_ioctl.c",
+        "ccci_md_all/fsm/ccci_fsm_monitor.c",
+        "ccci_md_all/fsm/ccci_fsm_poller.c",
+        "ccci_md_all/fsm/ccci_fsm_ee.c",
+        "ccci_md_all/fsm/ccci_fsm_sys.c",
+        "ccci_md_all/fsm/mdee_dumper_v1.c",
+        "ccci_md_all/fsm/mdee_dumper_v2.c",
+        "ccci_md_all/fsm/mdee_dumper_v3.c",
+        "ccci_md_all/fsm/mdee_dumper_v5.c",
+        "ccci_md_all/platform/ccci_platform.c",
+        "ccci_md_all/platform/ap_md_reg_dump.c",
+        "ccci_md_all/platform/md_sys1_platform.c",
+    ],
+    out = "ccci_md_all.ko",
+    hdrs = glob(["ccci_md_all/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_md_all",
+        "ccci_md_all/inc",
+        "ccci_md_all/platform",
+        "ccci_md_all/hif",
+        "ccci_md_all/port",
+        "ccci_md_all/fsm",
+        "ccci_md_all/udc",
+        "ccci_md_all/udc/udc_lib_inc",
+        "include/drivers/misc/mediatek/ccmni",
+        "include/drivers/misc/mediatek/scp/include",
+        "include/drivers/misc/mediatek/scp/rv",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/mdpm",
+        "include/drivers/misc/mediatek/pbm",
+        "include/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_ECCCI_C2K_USB=1",
+        "CCCI_KMODULE_ENABLE=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+        "CONFIG_MTK_EMI=1",
+        "CONFIG_MTK_TINYSYS_SCP_SUPPORT=1",
+        "CONFIG_MTK_PBM=1",
+        "CONFIG_MTK_IRQ_DBG=1",
+        "CONFIG_MTK_MD3_SUPPORT=1",
+    ],
+    copts = [
+        "-include",
+        "mtk_sip_svc_ext.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_util_lib",
+        ":ccmni",
+        ":emi",
+        ":irq_dbg",
+        ":mtk_mdpm",
+        ":mtk_pbm",
+    ],
+)
+
+ddk_module(
+    name = "ccci_md_clk",
+    srcs = [
+        "ccci_md_clk/ccci_md_clk.c",
+    ],
+    out = "ccci_md_clk.ko",
+    hdrs = glob(["ccci_md_clk/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_md_clk",
+        "include/drivers/misc/mediatek/eccci/inc",
+        "include/drivers/misc/mediatek/eccci/platform",
+        "include/drivers/misc/mediatek/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_util_lib",
+    ],
+)
+
+ddk_module(
+    name = "ccci_rtc",
+    srcs = [
+        "ccci_rtc/ccci_rtc.c",
+    ],
+    out = "ccci_rtc.ko",
+    hdrs = glob(["ccci_rtc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_rtc",
+        "include/drivers/misc/mediatek/eccci/inc",
+        "include/drivers/misc/mediatek/eccci/platform",
+        "include/drivers/misc/mediatek/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ccci_md_all",
+        ":ccci_util_lib",
+    ],
+)
+
+ddk_module(
+    name = "ccci_util_lib",
+    srcs = [
+        "ccci_util_lib/ccci_util_lib_fo.c",
+        "ccci_util_lib/ccci_util_lib_load_img.c",
+        "ccci_util_lib/ccci_util_lib_sys.c",
+        "ccci_util_lib/ccci_private_log.c",
+        "ccci_util_lib/ccci_util_lib_time.c",
+        "ccci_util_lib/ccci_util_lib_main.c",
+        "ccci_util_lib/ccci_util_ld_md_errno.c",
+        "ccci_util_lib/ccci_util_broadcast.c",
+        "ccci_util_lib/ccci_util_pin_broadcast.c",
+        "ccci_util_lib/ccci_util_sib.c",
+        "ccci_util_lib/ccci_util_lib_reserved_mem.c",
+        "ccci_util_lib/ccci_util_md_rat.c",
+    ],
+    out = "ccci_util_lib.ko",
+    hdrs = glob(["ccci_util_lib/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ccci_util_lib",
+        "include/drivers/misc/mediatek/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_AEE_IPANIC=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "ccmni",
+    srcs = [
+        "ccmni/ccmni.c",
+    ],
+    out = "ccmni.ko",
+    hdrs = glob(["ccmni/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+        "ccmni",
+        "include/drivers/misc/mediatek/eccci/inc",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/rps",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":rps_perf",
+    ],
+)
+
+ddk_module(
     name = "charger_class",
     srcs = [
         "charger_class/charger_class.c",
@@ -1235,6 +1662,40 @@ ddk_module(
         ":s666ln_headers",
         ":mtk_mbox",
         ":mtk_tinysys_ipi",
+    ],
+)
+
+ddk_module(
+    name = "mddp",
+    srcs = [
+        "mddp/ctrl/mddp_if.c",
+        "mddp/ctrl/mddp_sm.c",
+        "mddp/ctrl/mddpwh_sm.c",
+        "mddp/ctrl/mddp_dev.c",
+        "mddp/ctrl/mddp_ipc.c",
+        "mddp/filter/mddp_filter.c",
+        "mddp/filter/mddp_f_dev.c",
+        "mddp/usage/mddp_usage.c",
+    ],
+    out = "mddp.ko",
+    hdrs = glob(["mddp/**/*.h"]) + [
+        "mddp/filter/mddp_filter_v4.c",
+        "mddp/filter/mddp_filter_v6.c",
+    ],
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+        "mddp/include",
+        "mddp/ctrl",
+        "mddp/filter",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/eccci/inc",
+    ],
+    deps = [
+        ":ccci_md_all",
+        ":ccmni",
+        ":s666ln_headers",
     ],
 )
 
@@ -3081,6 +3542,21 @@ ddk_module(
 )
 
 ddk_module(
+    name = "rps_perf",
+    srcs = [
+        "rps_perf/rps_perf.c",
+    ],
+    out = "rps_perf.ko",
+    hdrs = glob(["rps_perf/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rps_perf",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "rt4831a_drv",
     srcs = [
         "rt4831a_drv/rt4831a_drv.c",
@@ -3911,6 +4387,21 @@ kernel_module_group(
         ":backlight_cooling",
         ":blocktag",
         ":bootprof",
+        ":c2k_usb",
+        ":c2k_usb_f_via_atc",
+        ":c2k_usb_f_via_ets",
+        ":c2k_usb_f_via_gps",
+        ":c2k_usb_f_via_modem",
+        ":c2k_usb_f_via_pcv",
+        ":ccci_ccif",
+        ":ccci_cldma",
+        ":ccci_dpmaif",
+        ":ccci_fsm_scp",
+        ":ccci_md_all",
+        ":ccci_md_clk",
+        ":ccci_rtc",
+        ":ccci_util_lib",
+        ":ccmni",
         ":charger_class",
         ":clk-mt6789-disp_dsc",
         ":clk_bringup",
@@ -3964,6 +4455,7 @@ kernel_module_group(
         ":leds_mtk_disp",
         ":mcDrvModule",
         ":mcupm",
+        ":mddp",
         ":mediatek_drm",
         ":s666ln_ufs_screen",
         ":mmprofile",
@@ -4046,6 +4538,7 @@ kernel_module_group(
         ":reboot_mode",
         ":rpmb",
         ":rpmb_mtk",
+        ":rps_perf",
         ":rt4831a_drv",
         ":rt5133_regulator",
         ":rtc_mt6397",
