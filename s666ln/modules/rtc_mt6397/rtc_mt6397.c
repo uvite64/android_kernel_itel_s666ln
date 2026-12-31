@@ -321,7 +321,7 @@ exit:
 	return ret;
 }
 
-bool mtk_rtc_is_pwron_alarm(struct mt6397_rtc *rtc,
+static bool mtk_rtc_is_pwron_alarm(struct mt6397_rtc *rtc,
 	struct rtc_time *nowtm, struct rtc_time *tm)
 {
 	u32 pdn1 = 0, spar1 = 0, pdn2 = 0, spar0 = 0;
@@ -501,7 +501,7 @@ exit:
 }
 
 #ifndef USER_BUILD_KERNEL
-void mtk_rtc_lp_exception(struct mt6397_rtc *rtc)
+static void mtk_rtc_lp_exception(struct mt6397_rtc *rtc)
 {
 	u32 bbpu = 0, irqsta = 0, irqen = 0, osc32 = 0;
 	u32 pwrkey1 = 0, pwrkey2 = 0, prot = 0, con = 0, sec1 = 0, sec2 = 0;
@@ -716,7 +716,7 @@ exit:
 	dev_err(rtc->rtc_dev->dev.parent, "%s error\n", __func__);
 }
 
-void mtk_rtc_save_pwron_time(struct mt6397_rtc *rtc,
+static void mtk_rtc_save_pwron_time(struct mt6397_rtc *rtc,
 	bool enable, struct rtc_time *tm)
 {
 	u32 pdn1 = 0;
@@ -963,7 +963,7 @@ exit:
 	return ret;
 }
 
-int alarm_set_power_on(struct device *dev, struct rtc_wkalrm *alm)
+static int alarm_set_power_on(struct device *dev, struct rtc_wkalrm *alm)
 {
 	int err = 0;
 	struct rtc_time tm;
