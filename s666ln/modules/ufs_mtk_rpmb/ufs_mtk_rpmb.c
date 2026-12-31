@@ -108,7 +108,9 @@ static int ufs_mtk_rpmb_route_frames(struct device *dev, u8 *req, unsigned int r
 	if (ret)
 		return ret;
 	mutex_lock(&rpmb_lock);
-	scsi_autopm_get_device(sdev);		/* device resumed before RPMB access */
+	ret = scsi_autopm_get_device(sdev);	/* device resumed before RPMB access */
+	if (ret)
+		goto unlock;
 	ret = ufs_mtk_rpmb_sec(sdev, req, req_len, true);
 	if (!ret && req_len >= 512) {
 		u16 type = get_unaligned_be16(req + 510);
@@ -128,6 +130,7 @@ static int ufs_mtk_rpmb_route_frames(struct device *dev, u8 *req, unsigned int r
 	if (!ret)
 		ret = ufs_mtk_rpmb_sec(sdev, resp, resp_len, false);
 	scsi_autopm_put_device(sdev);
+unlock:
 	mutex_unlock(&rpmb_lock);
 	scsi_device_put(sdev);
 	return ret;
