@@ -411,6 +411,23 @@ ddk_module(
 )
 
 ddk_module(
+    name = "pinctrl_mtk_common_v2_debug",
+    srcs = [
+        "pinctrl_mtk_common_v2_debug/pinctrl-mtk-common-v2_debug.c",
+    ],
+    out = "pinctrl_mtk_common_v2_debug.ko",
+    hdrs = glob(["pinctrl_mtk_common_v2_debug/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pinctrl_mtk_common_v2_debug",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
     name = "tran_common_class",
     srcs = [
         "tran_common_class/tran_common_class.c",
@@ -710,6 +727,7 @@ kernel_module_group(
         ":clk_mt6789_mmsys",
         ":clk_mt6789_vcodec",
         ":clkbuf",
+        ":pinctrl_mtk_common_v2_debug",
         ":tran_common_class",
         ":transsion_tranlog",
         ":extdev_io_class",
