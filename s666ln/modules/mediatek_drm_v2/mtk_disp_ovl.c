@@ -4301,19 +4301,6 @@ static const struct mtk_ddp_comp_funcs mtk_disp_ovl_funcs = {
 	.first_cfg = mtk_ovl_first_cfg,
 };
 
-/* TODO: to be refactored */
-int drm_ovl_tf_cb(int port, unsigned long mva, void *data)
-{
-	struct mtk_disp_ovl *ovl = (struct mtk_disp_ovl *)data;
-
-	DDPPR_ERR("%s tf mva: 0x%lx\n", mtk_dump_comp_str(&ovl->ddp_comp), mva);
-
-	mtk_ovl_analysis(&ovl->ddp_comp);
-	mtk_ovl_dump(&ovl->ddp_comp);
-
-	return 0;
-}
-
 static int mtk_disp_ovl_bind(struct device *dev, struct device *master,
 			     void *data)
 {

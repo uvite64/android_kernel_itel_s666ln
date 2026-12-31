@@ -1353,11 +1353,6 @@ void mdrv_DPTx_CheckMaxLinkRate(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mdrv_DPTx_DisconnetInit(struct mtk_dp *mtk_dp)
-{
-	mdrv_DPTx_CheckMaxLinkRate(mtk_dp);
-}
-
 void mdrv_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, u8 ucSDPType,
 	u8 *pHB, u8 *pDB)
 {

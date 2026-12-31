@@ -53,12 +53,6 @@ static LIST_HEAD(info_pool_head);
 static DEFINE_MUTEX(_disp_fence_mutex);
 static DEFINE_MUTEX(fence_buffer_mutex);
 
-void mtk_fence_log_enable(bool enable)
-{
-	mtk_fence_on = enable;
-	MTK_FENCE_LOG_D("mtk_fence log %s\n", enable ? "enabled" : "disabled");
-}
-
 char *mtk_fence_session_mode_spy(unsigned int session_id)
 {
 	switch (MTK_SESSION_TYPE(session_id)) {

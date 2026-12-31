@@ -7654,23 +7654,6 @@ static char *ddp_get_mutex_module1_name_mt6855(unsigned int bit)
 	}
 }
 
-char *mtk_ddp_get_mutex_sof_name_mt6885(unsigned int regval)
-{
-	switch (regval) {
-	case MUTEX_SOF_SINGLE_MODE:
-		return "single";
-	case MUTEX_SOF_DSI0:
-		return "dsi0";
-	case MUTEX_SOF_DSI1:
-		return "dsi1";
-	case MUTEX_SOF_DPI0:
-		return "dpi";
-	default:
-		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
-		return "unknown";
-	}
-}
-
 char *mtk_ddp_get_mutex_sof_name_mt6983(unsigned int regval)
 {
 	switch (regval) {
@@ -7703,73 +7686,6 @@ char *mtk_ddp_get_mutex_sof_name_mt6895(unsigned int regval)
 		return "dpi0";
 	case MT6895_MUTEX_SOF_DPI1:
 		return "dpi1";
-	default:
-		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
-		return "unknown";
-	}
-}
-
-char *mtk_ddp_get_mutex_sof_name_mt6873(unsigned int regval)
-{
-	switch (regval) {
-	case MUTEX_SOF_SINGLE_MODE:
-		return "single";
-	case MUTEX_SOF_DSI0:
-		return "dsi0";
-	case MUTEX_SOF_DPI0:
-		return "dpi";
-	default:
-		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
-		return "unknown";
-	}
-}
-
-char *mtk_ddp_get_mutex_sof_name_mt6853(unsigned int regval)
-{
-	switch (regval) {
-	case MUTEX_SOF_SINGLE_MODE:
-		return "single";
-	case MUTEX_SOF_DSI0:
-		return "dsi0";
-	default:
-		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
-		return "unknown";
-	}
-}
-
-char *mtk_ddp_get_mutex_sof_name_mt6833(unsigned int regval)
-{
-	switch (regval) {
-	case MUTEX_SOF_SINGLE_MODE:
-		return "single";
-	case MUTEX_SOF_DSI0:
-		return "dsi0";
-	default:
-		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
-		return "unknown";
-	}
-}
-
-char *mtk_ddp_get_mutex_sof_name_mt6879(unsigned int regval)
-{
-	switch (regval) {
-	case MUTEX_SOF_SINGLE_MODE:
-		return "single";
-	case MUTEX_SOF_DSI0:
-		return "dsi0";
-	default:
-		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
-		return "unknown";
-	}
-}
-
-char *mtk_ddp_get_mutex_sof_name_mt6855(unsigned int regval)
-{
-	switch (regval) {
-	case MUTEX_SOF_SINGLE_MODE:
-		return "single";
-	case MUTEX_SOF_DSI0:
-		return "dsi0";
 	default:
 		DDPDUMP("%s, unknown reg=%d\n", __func__, regval);
 		return "unknown";

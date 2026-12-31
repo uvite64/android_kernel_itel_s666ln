@@ -4155,19 +4155,3 @@ void disp_dbg_deinit(void)
 #endif
 	mtk_dp_debugfs_deinit();
 }
-
-void get_disp_dbg_buffer(unsigned long *addr, unsigned long *size,
-	unsigned long *start)
-{
-	if (logger_enable)
-		init_log_buffer();
-	if (is_buffer_init) {
-		*addr = (unsigned long)err_buffer[0];
-		*size = (DEBUG_BUFFER_SIZE - 4096);
-		*start = 0;
-	} else {
-		*addr = 0;
-		*size = 0;
-		*start = 0;
-	}
-}

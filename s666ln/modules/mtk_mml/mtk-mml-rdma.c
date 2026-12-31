@@ -845,60 +845,6 @@ static void rdma_color_fmt(struct mml_frame_config *cfg,
 	}
 }
 
-s32 check_setting(struct mml_file_buf *src_buf, struct mml_frame_data *src)
-{
-	s32 plane = MML_FMT_PLANE(src->format);
-	/* block format error check */
-	if (MML_FMT_BLOCK(src->format)) {
-		if ((src->width & 0x0f) || (src->height & 0x1f)) {
-			mml_err("invalid blk, width %u, height %u",
-				src->width, src->height);
-			mml_err("alignment width 16x, height 32x");
-			return -1;
-		}
-
-		/* 16-byte error */
-		if ((src_buf->dma[0].iova & 0x0f) ||
-		    (plane > 1 && (src_buf->dma[1].iova & 0x0f)) ||
-		    (plane > 2 && (src_buf->dma[2].iova & 0x0f))) {
-			mml_err("invalid block format setting, buffer %#11llx %#11llx %#11llx",
-				src_buf->dma[0].iova, src_buf->dma[1].iova,
-				src_buf->dma[2].iova);
-			mml_err("buffer should be 16 align");
-			return -1;
-		}
-		/* 128-byte warning for performance */
-		if ((src_buf->dma[0].iova & 0x7f) ||
-		    (plane > 1 && (src_buf->dma[1].iova & 0x7f)) ||
-		    (plane > 2 && (src_buf->dma[2].iova & 0x7f))) {
-			mml_log("warning: block format setting, buffer %#11llx %#11llx %#11llx",
-				src_buf->dma[0].iova, src_buf->dma[1].iova,
-				src_buf->dma[2].iova);
-		}
-	}
-
-	if ((MML_FMT_PLANE(src->format) > 1) && src->uv_stride <= 0) {
-		src->uv_stride = mml_color_get_min_uv_stride(src->format,
-			src->width);
-	}
-	if ((plane == 1 && !src_buf->dma[0].iova) ||
-	    (plane == 2 && (!src_buf->dma[1].iova || !src_buf->dma[0].iova)) ||
-	    (plane == 3 && (!src_buf->dma[2].iova || !src_buf->dma[1].iova ||
-	    !src_buf->dma[0].iova))) {
-		mml_err("buffer plane number error, format = %#x, plane = %d",
-			src->format, plane);
-		return -1;
-	}
-
-	if (MML_FMT_H_SUBSAMPLE(src->format))
-		src->width &= ~1;
-
-	if (MML_FMT_V_SUBSAMPLE(src->format))
-		src->height &= ~1;
-
-	return 0;
-}
-
 static void calc_ufo(struct mml_file_buf *src_buf, struct mml_frame_data *src,
 		     u64 *ufo_dec_length_y, u64 *ufo_dec_length_c,
 		     u32 *u4pic_size_bs, u32 *u4pic_size_y_bs)

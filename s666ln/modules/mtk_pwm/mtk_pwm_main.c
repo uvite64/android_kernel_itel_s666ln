@@ -170,57 +170,6 @@ void mt_pwm_disable(u32 pwm_no, u8 pmic_pad)
 }
 EXPORT_SYMBOL(mt_pwm_disable);
 
-void mt_set_pwm_enable_seqmode(void)
-{
-	unsigned long flags;
-	struct pwm_device *dev = pwm_dev;
-
-	if (!dev) {
-		pr_debug(T "dev is not valid\n");
-		return;
-	}
-
-	spin_lock_irqsave(&dev->lock, flags);
-	mt_set_pwm_enable_seqmode_hal();
-	spin_unlock_irqrestore(&dev->lock, flags);
-}
-
-void mt_set_pwm_disable_seqmode(void)
-{
-	unsigned long flags;
-	struct pwm_device *dev = pwm_dev;
-
-	if (!dev) {
-		pr_debug(T "dev is not valid\n");
-		return;
-	}
-
-	spin_lock_irqsave(&dev->lock, flags);
-	mt_set_pwm_disable_seqmode_hal();
-	spin_unlock_irqrestore(&dev->lock, flags);
-}
-
-s32 mt_set_pwm_test_sel(u32 val)
-{
-	unsigned long flags;
-	struct pwm_device *dev = pwm_dev;
-
-	if (!dev) {
-		pr_debug(T "dev is not pwm_dev\n");
-		return -EINVALID;
-	}
-
-	spin_lock_irqsave(&dev->lock, flags);
-	if (mt_set_pwm_test_sel_hal(val))
-		goto err;
-	spin_unlock_irqrestore(&dev->lock, flags);
-	return RSUCCESS;
-
-err:
-	spin_unlock_irqrestore(&dev->lock, flags);
-	return -EPARMNOSUPPORT;
-}
-
 s32 mt_set_pwm_clk(u32 pwm_no, u32 clksrc, u32 div)
 {
 	unsigned long flags;
@@ -758,28 +707,6 @@ static s32 mt_set_pwm_thresh(u32 pwm_no, u16 thresh)
 	spin_unlock_irqrestore(&dev->lock, flags);
 
 	return RSUCCESS;
-}
-
-/*****************************************************
- * Set pwm_send_wavenum register
- * pwm_no: pwm1~pwm7 (0~6)
- *
- ******************************************************/
-s32 mt_get_pwm_send_wavenum(u32 pwm_no)
-{
-	struct pwm_device *dev = pwm_dev;
-
-	if (!dev) {
-		pr_debug(T "dev is not valid\n");
-		return -EBADADDR;
-	}
-
-	if (pwm_no >= PWM_MAX) {
-		pr_debug(T "pwm number excesses PWM_MAX\n");
-		return -EEXCESSPWMNO;
-	}
-
-	return mt_get_pwm_send_wavenum_hal(pwm_no);
 }
 
 

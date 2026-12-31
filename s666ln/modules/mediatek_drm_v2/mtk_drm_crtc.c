@@ -1085,68 +1085,6 @@ int mtk_drm_setbacklight(struct drm_crtc *crtc, unsigned int level)
 	return ret;
 }
 
-int mtk_drm_setbacklight_grp(struct drm_crtc *crtc, unsigned int level)
-{
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct cmdq_pkt *cmdq_handle;
-	struct mtk_ddp_comp *comp = mtk_ddp_comp_request_output(mtk_crtc);
-	bool is_frame_mode;
-	int index = drm_crtc_index(crtc);
-
-	CRTC_MMP_EVENT_START(index, backlight_grp, (unsigned long)crtc,
-			level);
-
-	DDP_MUTEX_LOCK(&mtk_crtc->lock, __func__, __LINE__);
-
-	if (!(mtk_crtc->enabled)) {
-		DDPINFO("%s:%d, crtc is slept\n", __func__,
-				__LINE__);
-		DDP_MUTEX_UNLOCK(&mtk_crtc->lock, __func__, __LINE__);
-		CRTC_MMP_EVENT_END(index, backlight_grp, 0, 0);
-
-		return -EINVAL;
-	}
-
-	mtk_drm_idlemgr_kick(__func__, crtc, 0);
-
-	is_frame_mode = mtk_crtc_is_frame_trigger_mode(crtc);
-	cmdq_handle = cmdq_pkt_create(mtk_crtc->gce_obj.client[CLIENT_CFG]);
-
-	if (is_frame_mode) {
-		cmdq_pkt_clear_event(cmdq_handle,
-				mtk_crtc->gce_obj.event[EVENT_STREAM_BLOCK]);
-		cmdq_pkt_wfe(cmdq_handle,
-				mtk_crtc->gce_obj.event[EVENT_CABC_EOF]);
-	}
-
-	if (mtk_crtc_with_sub_path(crtc, mtk_crtc->ddp_mode))
-		mtk_crtc_wait_frame_done(mtk_crtc, cmdq_handle,
-			DDP_SECOND_PATH, 0);
-	else
-		mtk_crtc_wait_frame_done(mtk_crtc, cmdq_handle,
-			DDP_FIRST_PATH, 0);
-
-	if (comp && comp->funcs && comp->funcs->io_cmd)
-		comp->funcs->io_cmd(comp, cmdq_handle, DSI_SET_BL_GRP, &level);
-
-	if (is_frame_mode) {
-		cmdq_pkt_set_event(cmdq_handle,
-			mtk_crtc->gce_obj.event[EVENT_CABC_EOF]);
-		cmdq_pkt_set_event(cmdq_handle,
-			mtk_crtc->gce_obj.event[EVENT_STREAM_BLOCK]);
-	}
-
-	cmdq_pkt_flush(cmdq_handle);
-	cmdq_pkt_destroy(cmdq_handle);
-
-	DDP_MUTEX_UNLOCK(&mtk_crtc->lock, __func__, __LINE__);
-
-	CRTC_MMP_EVENT_END(index, backlight_grp, (unsigned long)crtc,
-			level);
-
-	return 0;
-}
-
 static void mtk_drm_crtc_wk_lock(struct drm_crtc *crtc, bool get,
 	const char *func, int line);
 
@@ -5228,21 +5166,6 @@ static void mtk_crtc_comp_trigger(struct mtk_drm_crtc *mtk_crtc,
 		for_each_comp_in_dual_pipe(comp, mtk_crtc, i, j)
 			mtk_ddp_comp_config_trigger(comp, cmdq_handle, trig_flag);
 	}
-}
-
-int mtk_crtc_comp_is_busy(struct mtk_drm_crtc *mtk_crtc)
-{
-	int ret = 0;
-	int i, j;
-	struct mtk_ddp_comp *comp;
-
-	for_each_comp_in_cur_crtc_path(comp, mtk_crtc, i, j) {
-		ret = mtk_ddp_comp_is_busy(comp);
-		if (ret)
-			return ret;
-	}
-
-	return ret;
 }
 
 #ifndef DRM_CMDQ_DISABLE
@@ -12774,15 +12697,6 @@ void mtk_crtc_path_switch_prepare(struct drm_crtc *crtc, unsigned int ddp_mode,
 	 * so attach
 	 * the CRTC to them.
 	 */
-	mtk_crtc_attach_ddp_comp(crtc, ddp_mode, true);
-}
-
-void mtk_crtc_path_switch_update_ddp_status(struct drm_crtc *crtc,
-					    unsigned int ddp_mode)
-{
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-
-	mtk_crtc_attach_ddp_comp(crtc, mtk_crtc->ddp_mode, false);
 	mtk_crtc_attach_ddp_comp(crtc, ddp_mode, true);
 }
 

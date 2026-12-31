@@ -68,38 +68,6 @@ static u32 DAL_GetLayerSize(void)
 	return size;
 }
 
-int mtk_drm_dal_setscreencolor(enum DAL_COLOR color)
-{
-	u32 i, size, bg_color, offset;
-	struct MFC_CONTEXT *ctxt;
-	u32 *addr;
-
-	color = RGB888_To_RGB565(color);
-	bg_color = MAKE_TWO_RGB565_COLOR(color, color);
-
-	ctxt = (struct MFC_CONTEXT *)mfc_handle;
-	if (!ctxt)
-		return -1;
-	if (ctxt->screen_color == color)
-		return 0;
-
-	offset = MFC_Get_Cursor_Offset(mfc_handle);
-	addr = (u32 *)(ctxt->fb_addr + offset);
-
-	size = DAL_GetLayerSize();
-	if (!size) {
-		DDPPR_ERR("%s wrong fb size\n", __func__);
-		return 0;
-	}
-	size -= offset;
-
-	for (i = 0; i < size / sizeof(u32); ++i)
-		*addr++ = bg_color;
-	ctxt->screen_color = color;
-
-	return 0;
-}
-
 int DAL_SetScreenColor(enum DAL_COLOR color)
 {
 	uint32_t i;

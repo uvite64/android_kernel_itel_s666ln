@@ -806,32 +806,6 @@ void mhal_DPTx_PG_Frame(struct mtk_dp *mtk_dp, BYTE Location,
 	}
 }
 
-void mhal_DPTx_Audio_Setting(struct mtk_dp *mtk_dp, BYTE Channel, BYTE bEnable)
-{
-	if (bEnable) {
-		msWrite4Byte(mtk_dp, 0x112101FC, 0x110E10E4);
-
-		if (Channel == 2)//audio dptx config [1] : 0=2ch, 1=8ch
-			msWrite4Byte(mtk_dp, 0x11210558, 0x0000FF01);
-		else
-			msWrite4Byte(mtk_dp, 0x11210558, 0x0000FF03);
-
-		//channel status setting [13:12]:0=16bck, 1=24bck, 2=32bck
-		//[11:10]:0=2ch, 1=4ch, 2=8ch
-		//[9:8]:0=8bit, 1=16bit, 2=32bit [0]:enable
-		if (Channel == 2)
-			msWrite4Byte(mtk_dp, 0x11210548, 0x00002201);
-		else
-			msWrite4Byte(mtk_dp, 0x11210548, 0x00002A01);
-
-		msWrite4Byte(mtk_dp, 0x11210000, 0x60004000); //turn on clock
-		msWrite4Byte(mtk_dp, 0x11210010, 0x00000003); //turn on afe
-	} else {
-		msWrite4Byte(mtk_dp, 0x11210000, 0x00000000); //turn off clock
-		msWrite4Byte(mtk_dp, 0x11210010, 0x00000000); //turn off afe
-	}
-}
-
 void mhal_DPTx_audio_sample_arrange(struct mtk_dp *mtk_dp, BYTE bEnable)
 {
 	uint32_t value = 0;
@@ -977,57 +951,6 @@ void mhal_DPTx_Audio_PG_EN(struct mtk_dp *mtk_dp, BYTE Channel,
 	// enable audio sample arrange
 	mhal_DPTx_audio_sample_arrange(mtk_dp, TRUE);
 }
-
-#if (DPTX_AutoTest_ENABLE == 0x1) && (DPTX_PHY_TEST_PATTERN_EN == 0x1)
-void mhal_DPTx_AudioClock(struct mtk_dp *mtk_dp, BYTE Channel, BYTE Fs)
-{
-	int bck, mck;
-	int div4, divb;
-	int clk_source = 196608000, clk_value; //KHZ
-
-	switch (Fs) {
-	case FS_44K:
-		clk_value = 44100;
-		break;
-	case FS_48K:
-		clk_value = 48000;
-		break;
-	case FS_96K:
-		clk_value = 96000;
-		break;
-	case FS_192K:
-		clk_value = 192000;
-		break;
-	default:
-		clk_value = 44100;
-		break;
-	}
-
-	bck = clk_value * Channel * 32;
-	mck = clk_value * 256;
-	div4 = mck / bck - 1;
-	divb = clk_source / mck - 1;
-	DPTXMSG("bck = %d, mck = %d, div4 = %d, divb=%d\n",
-		bck, mck, div4, divb);
-
-	msWrite4Byte(mtk_dp, 0x1000c320, 0x6F28BD4C);
-	msWrite4Byte(mtk_dp, 0x1000c040, 0x6F28BD4D);
-	msWrite4Byte(mtk_dp, 0x1000c328, 0x00000001);
-	msWrite4Byte(mtk_dp, 0x1000c318, 0x000003e1);
-	msWrite4Byte(mtk_dp, 0x1000c31c, 0x84000000);
-	msWrite4Byte(mtk_dp, 0x1000c334, 0x78FD5264);
-	msWrite4Byte(mtk_dp, 0x1000c044, 0x78FD5265);
-	msWrite4Byte(mtk_dp, 0x1000c33C, 0x00000001);
-	msWrite4Byte(mtk_dp, 0x1000c32C, 0x000003E1);
-	msWrite4Byte(mtk_dp, 0x1000c330, 0x84000000);
-	msWrite4Byte(mtk_dp, 0x1000c00c, 0x0000003F);
-	msWrite4Byte(mtk_dp, 0x100000d4, 0x01000000);
-	msWrite4Byte(mtk_dp, 0x100000e4, 0x00000001);
-	msWrite4Byte(mtk_dp, 0x10000008, 0x00300000);
-	msWrite4Byte(mtk_dp, 0x10000328, div4 << 8 | divb);
-	msWrite4Byte(mtk_dp, 0x10000320, 0x00001000);
-}
-#endif
 
 void mhal_DPTx_Audio_Ch_Status_Set(struct mtk_dp *mtk_dp, BYTE Channel,
 	BYTE Fs, BYTE Wordlength)

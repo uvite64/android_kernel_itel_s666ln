@@ -2677,14 +2677,6 @@ phys_addr_t cmdq_mbox_get_spr_pa(void *chan, u8 spr)
 }
 EXPORT_SYMBOL(cmdq_mbox_get_spr_pa);
 
-struct device *cmdq_mbox_get_dev(void *chan)
-{
-	struct cmdq *cmdq = container_of(((struct mbox_chan *)chan)->mbox,
-		typeof(*cmdq), mbox);
-
-	return cmdq->mbox.dev;
-}
-
 s32 cmdq_mbox_set_hw_id(void *cmdq_mbox)
 {
 	struct cmdq *cmdq = cmdq_mbox;
