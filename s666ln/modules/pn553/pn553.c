@@ -357,8 +357,8 @@ static void svdd_sync_onoff(struct pn553_dev *pn, unsigned int origin)
 {
 	if (!have_service_pid(pn))
 		return;
+	sema_init(&pn->svdd_sync_onoff_sema, 0);
 	if (signal_handler(pn, origin) == 0) {
-		sema_init(&pn->svdd_sync_onoff_sema, 0);
 		if (down_timeout(&pn->svdd_sync_onoff_sema, msecs_to_jiffies(100)))
 			dev_dbg(&pn->client->dev, "svdd wait protection: timeout\n");
 		msleep(10);
@@ -369,8 +369,8 @@ static void dwp_onoff(struct pn553_dev *pn, unsigned int origin)
 {
 	if (!have_service_pid(pn))
 		return;
+	reinit_completion(&pn->dwp_onoff_sema);
 	if (signal_handler(pn, origin) == 0) {
-		init_completion(&pn->dwp_onoff_sema);
 		if (!wait_for_completion_timeout(&pn->dwp_onoff_sema, msecs_to_jiffies(100)))
 			dev_dbg(&pn->client->dev, "dwp on/off wait protection: timeout\n");
 	}
