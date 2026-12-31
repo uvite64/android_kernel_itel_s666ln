@@ -32,7 +32,7 @@ struct rs4_sensor {
 	unsigned int count;
 	const struct rs4_mode *mode;
 	u32 min_frame, frame, shutter;
-	bool opened;
+	bool opened, anti_flicker;
 };
 
 #define SENSOR_DATA(name, chip, reg, bus, bytes) { \
@@ -336,6 +336,7 @@ static u32 rs4_open(struct rs4_sensor *s)
 	s->mode = s->modes;
 	s->min_frame = s->frame = s->mode->frame;
 	s->shutter = 0;
+	s->anti_flicker = false;
 	s->opened = true;
 	if (s == &hi)
 		hi_apply_cal(s);
@@ -376,6 +377,7 @@ static u32 rs4_control(struct rs4_sensor *s, unsigned int index)
 		m->crop.w2_tg_size, m->crop.h2_tg_size);
 	s->min_frame = s->frame = m->frame;
 	s->shutter = 0;
+	s->anti_flicker = false;
 	return ERROR_NONE;
 }
 
@@ -428,6 +430,22 @@ static u32 rs4_resolution(struct rs4_sensor *s, MSDK_SENSOR_RESOLUTION_INFO_STRU
 	return ERROR_NONE;
 }
 
+/* Frame length for a rate in tenths of frames per second. */
+static u32 rs4_rate_frame(struct rs4_sensor *s, u32 fps)
+{
+	return div_u64((u64)s->mode->pclk * 10, fps) / s->mode->line;
+}
+
+/* Move off 30 and 15 fps, where mains lighting shows as standing bands. */
+static u32 rs4_anti_flicker_rate(u32 fps)
+{
+	if (fps >= 297 && fps <= 305)
+		return 296;
+	if (fps >= 147 && fps <= 150)
+		return 146;
+	return 0;
+}
+
 static int rs4_set_frame(struct rs4_sensor *s, u32 frame)
 {
 	u32 margin = s == &jn ? 4 : 16;
@@ -441,8 +459,20 @@ static int rs4_set_frame(struct rs4_sensor *s, u32 frame)
 
 static int rs4_expose(struct rs4_sensor *s, u64 lines, u32 frame)
 {
+	bool fixed = frame > 1;
+	u32 fps;
+
 	s->shutter = clamp_t(u64, lines, s == &hi ? 16 : 4, 65519);
-	if (rs4_set_frame(s, frame > 1 ? frame : s->min_frame))
+	if (!fixed)
+		frame = s->min_frame;
+	/* The stock S5KJN1 driver keeps a frame length set by the HAL. */
+	if (s->anti_flicker && !(fixed && s == &jn)) {
+		frame = max(frame, s->shutter + (s == &jn ? 4 : 16));
+		fps = rs4_anti_flicker_rate(rs4_rate_frame(s, frame));
+		if (fps)
+			frame = max(rs4_rate_frame(s, fps), s->min_frame);
+	}
+	if (rs4_set_frame(s, frame))
 		return -EIO;
 	if (s == &hi)
 		return rs4_write(s, 0x0512, 0, false) ||
@@ -615,12 +645,18 @@ static u32 rs4_feature(struct rs4_sensor *s, MSDK_SENSOR_FEATURE_ENUM feature,
 				fps *= 10;
 			else if (s == &gc)
 				break;
+			if (s->anti_flicker && (fps == 300 || fps == 150))
+				fps = rs4_anti_flicker_rate(fps);
 		}
 		if (fps && s->opened) {
-			s->min_frame = clamp_t(u32, div_u64((u64)m->pclk * 10, fps) /
-					       m->line, m->frame, 65535);
+			s->min_frame = clamp_t(u32, rs4_rate_frame(s, fps), m->frame, 65535);
 			ret = rs4_set_frame(s, s->min_frame);
 		}
+		break;
+	case SENSOR_FEATURE_SET_AUTO_FLICKER_MODE:
+		if (*len < sizeof(u16))
+			return ERROR_INVALID_PARA;
+		s->anti_flicker = *(u16 *)data;
 		break;
 	case SENSOR_FEATURE_SET_GAIN:
 		if (*len < sizeof(u16))
