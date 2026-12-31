@@ -1084,6 +1084,7 @@ static int pn553_probe(struct i2c_client *client)
 	return 0;
 
 err_irq:
+	irq_set_irq_wake(client->irq, 0);
 	device_init_wakeup(dev, false);
 	free_irq(client->irq, pn);
 err_wq:
@@ -1101,6 +1102,7 @@ static void pn553_remove(struct i2c_client *client)
 	guard(rwsem_write)(&pn->io);
 	timer_shutdown_sync(&pn->secure_timer);
 	cancel_work_sync(&pn->secure_timer_work);
+	irq_set_irq_wake(client->irq, 0);
 	free_irq(client->irq, pn);
 	device_init_wakeup(&client->dev, false);
 	destroy_workqueue(pn->secure_timer_wq);
