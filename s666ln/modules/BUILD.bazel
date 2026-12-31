@@ -411,6 +411,23 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_cqdma",
+    srcs = [
+        "mtk_cqdma/mtk-cqdma.c",
+    ],
+    out = "mtk_cqdma.ko",
+    hdrs = glob(["mtk_cqdma/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_cqdma",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
     name = "pinctrl_mtk_common_v2_debug",
     srcs = [
         "pinctrl_mtk_common_v2_debug/pinctrl-mtk-common-v2_debug.c",
@@ -470,6 +487,20 @@ ddk_module(
     includes = [
         "extdev_io_class",
         "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "i2c_mt65xx",
+    srcs = [
+        "i2c_mt65xx/i2c_mt65xx.c",
+    ],
+    out = "i2c_mt65xx.ko",
+    hdrs = glob(["i2c_mt65xx/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "i2c_mt65xx",
     ],
     deps = [":s666ln_headers"],
 )
@@ -661,6 +692,35 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_mbox",
+    srcs = [
+        "mtk_mbox/mtk_mbox.c",
+    ],
+    out = "mtk_mbox.ko",
+    hdrs = glob(["mtk_mbox/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mbox",
+        "include/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_mbox_mailbox",
+    srcs = [
+        "mtk_mbox_mailbox/mtk_mbox_mailbox.c",
+    ],
+    out = "mtk_mbox_mailbox.ko",
+    hdrs = glob(["mtk_mbox_mailbox/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mbox_mailbox",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_pmic_keys",
     srcs = [
         "mtk_pmic_keys/mtk_pmic_keys.c",
@@ -708,6 +768,24 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_rpmsg_mbox",
+    srcs = [
+        "mtk_rpmsg_mbox/mtk_rpmsg_mbox.c",
+    ],
+    out = "mtk_rpmsg_mbox.ko",
+    hdrs = glob(["mtk_rpmsg_mbox/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_rpmsg_mbox",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_mbox",
+    ],
+)
+
+ddk_module(
     name = "mtk_socinfo",
     srcs = [
         "mtk_socinfo/mtk_socinfo.c",
@@ -736,6 +814,38 @@ ddk_module(
         ":s666ln_headers",
         ":tran_expand_key",
     ],
+)
+
+ddk_module(
+    name = "mtk_tinysys_ipi",
+    srcs = [
+        "mtk_tinysys_ipi/mtk_tinysys_ipi.c",
+    ],
+    out = "mtk_tinysys_ipi.ko",
+    hdrs = glob(["mtk_tinysys_ipi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_tinysys_ipi",
+        "include/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_mbox",
+        ":mtk_rpmsg_mbox",
+    ],
+)
+
+ddk_module(
+    name = "mtk_uart_apdma",
+    srcs = [
+        "mtk_uart_apdma/mtk_uart_apdma.c",
+    ],
+    out = "mtk_uart_apdma.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_uart_apdma",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -883,6 +993,22 @@ ddk_module(
 )
 
 ddk_module(
+    name = "tinysys_scmi",
+    srcs = [
+        "tinysys_scmi/tinysys-scmi-drv.c",
+        "tinysys_scmi/tinysys.c",
+    ],
+    out = "tinysys_scmi.ko",
+    hdrs = glob(["tinysys_scmi/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tinysys_scmi",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "prop_ta_class",
     srcs = [
         "prop_ta_class/prop_ta_class.c",
@@ -1024,10 +1150,12 @@ kernel_module_group(
         ":clk_mt6789_mmsys",
         ":clk_mt6789_vcodec",
         ":clkbuf",
+        ":mtk_cqdma",
         ":pinctrl_mtk_common_v2_debug",
         ":tran_common_class",
         ":transsion_tranlog",
         ":extdev_io_class",
+        ":i2c_mt65xx",
         ":irq_dbg",
         ":mrdump",
         ":mt6358_regulator",
@@ -1038,11 +1166,16 @@ kernel_module_group(
         ":mt63xx_oc_debug",
         ":mt6577_auxadc",
         ":mtk_boot_common",
+        ":mtk_mbox",
+        ":mtk_mbox_mailbox",
         ":mtk_pmic_keys",
         ":mtk_pmic_wrap",
         ":mtk_printk_ctrl",
+        ":mtk_rpmsg_mbox",
         ":mtk_socinfo",
         ":mtk_spmi_pmic",
+        ":mtk_tinysys_ipi",
+        ":mtk_uart_apdma",
         ":nvmem_mt635x_efuse",
         ":nvmem_mtk_devinfo",
         ":pd_chk_mt6789",
@@ -1052,5 +1185,6 @@ kernel_module_group(
         ":rt5133_regulator",
         ":rtc_mt6397",
         ":spmi_mtk_pmif",
+        ":tinysys_scmi",
     ],
 )
