@@ -92,19 +92,6 @@ static int get_charger_exist(struct mtk_battery *gm)
 	return online.intval ? true : false;
 }
 
-int get_charger_status(struct mtk_battery *gm)
-{
-	int charger_status = 0;
-
-	if (gm->bs_data.bat_status ==
-				POWER_SUPPLY_STATUS_NOT_CHARGING)
-		charger_status = -1;
-	else
-		charger_status = 0;
-
-	return charger_status;
-}
-
 static int get_imix_r(struct mtk_battery *gm)
 {
 	int imix = READ_ONCE(gm->imix);
@@ -919,29 +906,6 @@ void fgr_update_uisoc_lt(struct mtk_battery *gm)
 		algo->uisoc_lt_en, algo->lt_gap);
 }
 
-void fg_enable_uisoc_ht(struct mtk_battery *gm, int en)
-{
-	struct mtk_battery_algo *algo;
-
-	algo = &gm->algo;
-	algo->uisoc_ht_en = en;
-	battery_set_property(BAT_PROP_ENABLE_UISOC_HT_INT, en);
-	bm_debug("[%s] ht_en:%d ht_gap:%d\n",
-		__func__,
-		algo->uisoc_ht_en, algo->ht_gap);
-}
-
-void fg_enable_uisoc_lt(struct mtk_battery *gm, int en)
-{
-	struct mtk_battery_algo *algo;
-
-	algo = &gm->algo;
-	algo->uisoc_lt_en = en;
-	battery_set_property(BAT_PROP_ENABLE_UISOC_LT_INT, en);
-	bm_debug("[%s] lt_en:%d lt_gap:%d\n",
-		__func__, algo->uisoc_lt_en, algo->lt_gap);
-}
-
 int SOC_to_OCV_c(struct mtk_battery *gm, int _soc)
 {
 	struct fuelgauge_profile_struct *profile_p;
@@ -988,55 +952,6 @@ int SOC_to_OCV_c(struct mtk_battery *gm, int _soc)
 	bm_debug("[%s]soc:%d dod:%d! voltage:%d highidx:%d\n",
 		__func__,
 		_soc, _dod, ret_vol, high);
-
-	return ret_vol;
-}
-
-int DOD_to_OCV_c(struct mtk_battery *gm, int _dod)
-{
-	struct fuelgauge_profile_struct *profile_p;
-	int ret_vol = 0;
-	int i = 0, size, high;
-	struct mtk_battery_algo *algo;
-	struct fuel_gauge_table_custom_data *ptable;
-	struct fuel_gauge_custom_data *pdata;
-
-	algo = &gm->algo;
-	ptable = &gm->fg_table_cust_data;
-	pdata = &gm->fg_cust_data;
-	profile_p = fg_get_profile(gm, ptable->temperature_tb1);
-	if (profile_p == NULL) {
-		bm_err("[%s] fgauge get c table fail !\n",
-			__func__);
-		return 0;
-	}
-
-	size = fg_get_saddles(gm);
-
-	for (i = 0; i < size; i++) {
-		if (profile_p[i].percentage >= _dod)
-			break;
-	}
-
-	if (i == 0) {
-		high = 1;
-		ret_vol = profile_p[0].voltage;
-	} else if (i >= size) {
-		high = size-1;
-		ret_vol = profile_p[high].voltage;
-	} else {
-		high = i;
-
-		ret_vol = interpolation(
-			profile_p[high-1].percentage,
-			profile_p[high-1].voltage,
-			profile_p[high].percentage,
-			profile_p[high].voltage,
-			_dod);
-	}
-	bm_debug("[%s]DOD_to_OCV: dod:%d vol:%d highidx:%d\n",
-		__func__,
-		_dod, ret_vol, high);
 
 	return ret_vol;
 }
@@ -1160,11 +1075,6 @@ void Set_fg_c_d0_by_ocv(struct mtk_battery *gm, int _ocv)
 void fgr_set_soc_by_vc_mode(struct mtk_battery *gm)
 {
 	gm->algo.soc = gm->algo.fg_c_soc;
-}
-
-void fgr_update_fg_bat_tmp_threshold_c(struct mtk_battery *gm)
-{
-	gm->algo.fg_bat_tmp_c_gap = 1;
 }
 
 void fgr_update_c_dod(struct mtk_battery *gm)
