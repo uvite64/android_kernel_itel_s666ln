@@ -333,11 +333,6 @@ void sram_log_save(const char *msg, int count)
 	}
 }
 
-void aee_disable_mboot_params_write(void)
-{
-	atomic_set(&mp_in_fiq, 1);
-}
-
 void aee_sram_fiq_log(const char *msg)
 {
 	unsigned int count = strlen(msg);
@@ -440,14 +435,6 @@ int aee_is_enable(void)
 	return ret;
 }
 EXPORT_SYMBOL(aee_is_enable);
-
-void mboot_params_enable_console(int enabled)
-{
-	if (enabled)
-		mboot_params.flags |= CON_ENABLED;
-	else
-		mboot_params.flags &= ~CON_ENABLED;
-}
 
 static int mboot_params_check_header(struct mboot_params_buffer *buffer)
 {
@@ -1028,25 +1015,6 @@ void aee_rr_rec_mcdi_val(int id, u32 val)
 		pr_notice("%s invalid id= %d\n", __func__, id);
 }
 
-void aee_rr_rec_mcdi_wfi_val(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(mcdi_wfi, val);
-}
-
-u32 aee_rr_curr_mcdi_wfi_val(void)
-{
-	return LAST_RR_VAL(mcdi_wfi);
-}
-
-void aee_rr_rec_mcdi_r15_val(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(mcdi_r15, val);
-}
-
 void aee_rr_rec_sodi3_val(u32 val)
 {
 	if (!mboot_params_init_done)
@@ -1073,18 +1041,6 @@ u32 aee_rr_curr_sodi_val(void)
 	return LAST_RR_VAL(sodi_data);
 }
 
-void aee_rr_rec_mcsodi_val(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(mcsodi_data, val);
-}
-
-u32 aee_rr_curr_mcsodi_val(void)
-{
-	return LAST_RR_VAL(mcsodi_data);
-}
-
 void aee_rr_rec_spm_suspend_val(u32 val)
 {
 	if (!mboot_params_init_done || !mboot_params_buffer)
@@ -1097,32 +1053,10 @@ u32 aee_rr_curr_spm_suspend_val(void)
 	return LAST_RR_VAL(spm_suspend_data);
 }
 
-void aee_rr_rec_spm_common_scenario_val(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(spm_common_scenario_data, val);
-}
-
-u32 aee_rr_curr_spm_common_scenario_val(void)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return 0;
-	return LAST_RR_VAL(spm_common_scenario_data);
-}
-
 unsigned long *aee_rr_rec_mtk_cpuidle_footprint_va(void)
 {
 	if (mboot_params_buffer)
 		return (unsigned long *)&RR_LINUX->mtk_cpuidle_footprint;
-	else
-		return NULL;
-}
-
-unsigned long *aee_rr_rec_fiq_cache_step_pa(void)
-{
-	if (mboot_params_buffer_pa)
-		return (unsigned long *)&RR_LINUX_PA->fiq_cache_step;
 	else
 		return NULL;
 }
@@ -1267,18 +1201,6 @@ u8 aee_rr_curr_cpu_dvfs_step(void)
 	return LAST_RR_VAL(cpu_dvfs_step);
 }
 
-void aee_rr_rec_cpu_dvfs_pbm_step(u8 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(cpu_dvfs_pbm_step, val);
-}
-
-u8 aee_rr_curr_cpu_dvfs_pbm_step(void)
-{
-	return LAST_RR_VAL(cpu_dvfs_pbm_step);
-}
-
 void aee_rr_rec_cpu_dvfs_cb(u8 val)
 {
 	if (!mboot_params_init_done || !mboot_params_buffer)
@@ -1346,34 +1268,6 @@ void aee_rr_rec_gpu_dvfs_power_count(int val)
 	LAST_RR_SET(gpu_dvfs_power_count, val);
 }
 EXPORT_SYMBOL(aee_rr_rec_gpu_dvfs_power_count);
-
-void aee_rr_rec_drcc_0(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(drcc_0, val);
-}
-
-void aee_rr_rec_drcc_1(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(drcc_1, val);
-}
-
-void aee_rr_rec_drcc_2(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(drcc_2, val);
-}
-
-void aee_rr_rec_drcc_3(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(drcc_3, val);
-}
 
 void aee_rr_rec_ptp_devinfo_0(u32 val)
 {
@@ -1690,20 +1584,6 @@ void aee_rr_rec_eem_pi_offset(u8 val)
 	LAST_RR_SET(eem_pi_offset, val);
 }
 
-void aee_rr_rec_etc_status(u8 val)
-{
-	if (!mboot_params_init_done)
-		return;
-	LAST_RR_SET(etc_status, val);
-}
-
-void aee_rr_rec_etc_mode(u8 val)
-{
-	if (!mboot_params_init_done)
-		return;
-	LAST_RR_SET(etc_mode, val);
-}
-
 int aee_rr_init_thermal_temp(int num)
 {
 	if (num < 0 || num >= THERMAL_RESERVED_TZS) {
@@ -1750,69 +1630,6 @@ void aee_rr_rec_thermal_ktime(u64 val)
 	LAST_RR_SET(thermal_ktime, val);
 }
 
-void aee_rr_rec_idvfs_ctrl_reg(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_ctrl_reg, val);
-}
-
-void aee_rr_rec_idvfs_enable_cnt(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_enable_cnt, val);
-}
-
-void aee_rr_rec_idvfs_swreq_cnt(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_swreq_cnt, val);
-}
-
-void aee_rr_rec_idvfs_curr_volt(u16 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_curr_volt, val);
-}
-
-void aee_rr_rec_idvfs_sram_ldo(u16 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_sram_ldo, val);
-}
-
-void aee_rr_rec_idvfs_swavg_curr_pct_x100(u16 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_swavg_curr_pct_x100, val);
-}
-
-void aee_rr_rec_idvfs_swreq_curr_pct_x100(u16 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_swreq_curr_pct_x100, val);
-}
-
-void aee_rr_rec_idvfs_swreq_next_pct_x100(u16 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_swreq_next_pct_x100, val);
-}
-
-void aee_rr_rec_idvfs_state_manchine(u8 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(idvfs_state_manchine, val);
-}
-
 void aee_rr_rec_ocp_target_limit(int id, u32 val)
 {
 	if (!mboot_params_init_done || !mboot_params_buffer)
@@ -1831,26 +1648,6 @@ void aee_rr_rec_ocp_enable(u8 val)
 	if (!mboot_params_init_done || !mboot_params_buffer)
 		return;
 	LAST_RR_SET(ocp_enable, val);
-}
-
-u32 aee_rr_curr_drcc_0(void)
-{
-	return LAST_RR_VAL(drcc_0);
-}
-
-u32 aee_rr_curr_drcc_1(void)
-{
-	return LAST_RR_VAL(drcc_1);
-}
-
-u32 aee_rr_curr_drcc_2(void)
-{
-	return LAST_RR_VAL(drcc_2);
-}
-
-u32 aee_rr_curr_drcc_3(void)
-{
-	return LAST_RR_VAL(drcc_3);
 }
 
 u32 aee_rr_curr_ptp_devinfo_0(void)
@@ -2074,21 +1871,6 @@ u8 aee_rr_curr_ptp_status(void)
 }
 EXPORT_SYMBOL(aee_rr_curr_ptp_status);
 
-u8 aee_rr_curr_eem_pi_offset(void)
-{
-	return LAST_RR_VAL(eem_pi_offset);
-}
-
-u8 aee_rr_curr_etc_status(void)
-{
-	return LAST_RR_VAL(etc_status);
-}
-
-u8 aee_rr_curr_etc_mode(void)
-{
-	return LAST_RR_VAL(etc_mode);
-}
-
 s8 aee_rr_curr_thermal_temp(int index)
 {
 	if (index < 0 || index >= thermal_num)
@@ -2110,51 +1892,6 @@ u8 aee_rr_curr_thermal_ATM_status(void)
 u64 aee_rr_curr_thermal_ktime(void)
 {
 	return LAST_RR_VAL(thermal_ktime);
-}
-
-u32 aee_rr_curr_idvfs_ctrl_reg(void)
-{
-	return LAST_RR_VAL(idvfs_ctrl_reg);
-}
-
-u32 aee_rr_curr_idvfs_enable_cnt(void)
-{
-	return LAST_RR_VAL(idvfs_enable_cnt);
-}
-
-u32 aee_rr_curr_idvfs_swreq_cnt(void)
-{
-	return LAST_RR_VAL(idvfs_swreq_cnt);
-}
-
-u16 aee_rr_curr_idvfs_curr_volt(void)
-{
-	return LAST_RR_VAL(idvfs_curr_volt);
-}
-
-u16 aee_rr_curr_idvfs_sram_ldo(void)
-{
-	return LAST_RR_VAL(idvfs_sram_ldo);
-}
-
-u16 aee_rr_curr_idvfs_swavg_curr_pct_x100(void)
-{
-	return LAST_RR_VAL(idvfs_swavg_curr_pct_x100);
-}
-
-u16 aee_rr_curr_idvfs_swreq_curr_pct_x100(void)
-{
-	return LAST_RR_VAL(idvfs_swreq_curr_pct_x100);
-}
-
-u16 aee_rr_curr_idvfs_swreq_next_pct_x100(void)
-{
-	return LAST_RR_VAL(idvfs_swreq_next_pct_x100);
-}
-
-u8 aee_rr_curr_idvfs_state_manchine(void)
-{
-	return LAST_RR_VAL(idvfs_state_manchine);
 }
 
 u32 aee_rr_curr_ocp_target_limit(int id)
@@ -2179,21 +1916,11 @@ void aee_rr_rec_scp_pc(u32 val)
 	LAST_RR_SET(scp_pc, val);
 }
 
-uint32_t aee_rr_curr_scp_pc(void)
-{
-	return LAST_RR_VAL(scp_pc);
-}
-
 void aee_rr_rec_scp_lr(u32 val)
 {
 	if (!mboot_params_init_done || !mboot_params_buffer)
 		return;
 	LAST_RR_SET(scp_lr, val);
-}
-
-uint32_t aee_rr_curr_scp_lr(void)
-{
-	return LAST_RR_VAL(scp_lr);
 }
 
 __weak uint32_t scp_dump_pc(void)
@@ -2275,22 +2002,6 @@ unsigned long *aee_rr_rec_gz_irq_pa(void)
 		return NULL;
 }
 
-void aee_rr_rec_drcc_dbg_info(uint32_t ret, uint32_t off, uint64_t ts)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(drcc_dbg_ret, ret);
-	LAST_RR_SET(drcc_dbg_off, off);
-	LAST_RR_SET(drcc_dbg_ts, ts);
-}
-
-
-void aee_rr_rec_suspend_debug_flag(u32 val)
-{
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	LAST_RR_SET(suspend_debug_flag, val);
-}
 
 /* aee sram flags print */
 int aee_rr_last_fiq_step(void)
@@ -2929,15 +2640,6 @@ void aee_rr_show_ptp_gpu_volt(struct seq_file *m)
 	for (i = 0; i < 8; i++)
 		seq_printf(m, "ptp_gpu_volt[%d] = %llx\n", i,
 			   (LAST_RRR_VAL(ptp_gpu_volt) >> (i * 8)) & 0xFF);
-}
-
-void aee_rr_show_ptp_gpu_volt_1(struct seq_file *m)
-{
-	int i;
-
-	for (i = 0; i < 8; i++)
-		seq_printf(m, "ptp_gpu_volt_1[%d] = %llx\n", i,
-			   (LAST_RRR_VAL(ptp_gpu_volt_1) >> (i * 8)) & 0xFF);
 }
 
 void aee_rr_show_ptp_gpu_volt_2(struct seq_file *m)

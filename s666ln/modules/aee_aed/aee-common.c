@@ -13,14 +13,6 @@ void aee_register_api(struct aee_kernel_api *aee_api)
 	g_aee_api = aee_api;
 }
 
-void aee_disable_api(void)
-{
-	if (g_aee_api) {
-		pr_info("disable aee kernel api");
-		g_aee_api = NULL;
-	}
-}
-
 void aee_kernel_exception_api_func(const char *file, const int line,
 		const int db_opt, const char *module, const char *msg, ...)
 {
