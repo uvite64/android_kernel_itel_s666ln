@@ -186,13 +186,3 @@ int tmem_carveout_init(void)
 
 	return TMEM_OK;
 }
-
-phys_addr_t get_mem_pool_pa(u32 mchunk_id)
-{
-	return tmem_carveout_heap[mchunk_id]->heap_base;
-}
-
-unsigned long get_mem_pool_size(u32 mchunk_id)
-{
-	return gen_pool_size(tmem_carveout_heap[mchunk_id]->pool);
-}

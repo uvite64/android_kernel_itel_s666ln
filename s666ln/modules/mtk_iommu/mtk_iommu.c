@@ -1176,29 +1176,6 @@ static void peri_iommu_read_data(void __iomem *base, enum peri_iommu iommu_id)
 	writel_relaxed(regval, base + REG_MMU_INT_CONTROL0);
 }
 
-void mtk_peri_iommu_isr(struct mtk_iommu_data *data, u32 bus_id)
-{
-	struct list_head *head = data->hw_list;
-	enum peri_iommu id = get_peri_iommu_id(bus_id);
-
-	if (id >= PERI_IOMMU_NUM) {
-		pr_info("%s, it is not iommu port:%d\n", __func__,  id);
-		return;
-	}
-	for_each_m4u(data, head) {
-		if (data->plat_data->iommu_type == PERI_IOMMU &&
-		    data->plat_data->iommu_id == id) {
-			peri_iommu_read_data(data->base, id);
-			break;
-		}
-	}
-
-	pr_info("%s done type:%d, id:%d\n", __func__,
-		data->plat_data->iommu_type, data->plat_data->iommu_id);
-	mtk_iommu_tlb_flush_all(data);
-	mtk_iommu_isr_record(data);
-}
-
 #if IS_ENABLED(CONFIG_MTK_IOMMU_MISC_SECURE)
 static void mtk_iommu_mau_init(struct mtk_iommu_data *data);
 
