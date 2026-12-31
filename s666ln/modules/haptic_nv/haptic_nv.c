@@ -3704,13 +3704,13 @@ static int aw_i2c_probe(struct i2c_client *i2c)
 		goto err_irq_config;
 	}
 #endif
-	vibrator_init(aw_haptic);
-	haptic_init(aw_haptic);
 	aw_haptic->work_queue = create_singlethread_workqueue("aw_haptic_vibrator_work_queue");
 	if (!aw_haptic->work_queue) {
 		aw_err("Error creating aw_haptic_vibrator_work_queue");
 		goto err_irq_config;
 	}
+	vibrator_init(aw_haptic);
+	haptic_init(aw_haptic);
 	aw_haptic->func->creat_node(aw_haptic);
 	ram_work_init(aw_haptic);
 	dev_set_drvdata(&i2c->dev, aw_haptic);
