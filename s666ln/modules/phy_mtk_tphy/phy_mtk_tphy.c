@@ -2484,10 +2484,10 @@ static int mtk_phy_jtag_exit(struct phy *phy)
 	return 0;
 }
 
-#define X6837_PHY_ARGS_CONST const
+#define S666LN_PHY_ARGS_CONST const
 
 static struct phy *mtk_phy_xlate(struct device *dev,
-				 X6837_PHY_ARGS_CONST struct of_phandle_args *args)
+				 S666LN_PHY_ARGS_CONST struct of_phandle_args *args)
 {
 	struct mtk_tphy *tphy = dev_get_drvdata(dev);
 	struct mtk_phy_instance *instance = NULL;

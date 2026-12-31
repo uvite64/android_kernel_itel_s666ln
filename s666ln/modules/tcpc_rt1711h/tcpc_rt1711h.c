@@ -1625,7 +1625,7 @@ if ((chip->chip_id >= RT1715_DID_D) || (chip->chip_id == SC2150A_DID || chip->ch
 //prize add by lipengpeng 20220530 start
 #define SC2150A_VID			0x311C
 #define SC2150A_PID			0x2150
-#define RT1715_X6837_VID		0x6dcf
+#define RT1715_S666LN_VID		0x6dcf
 //prize add by lipengpeng 20220530 end
 static inline int rt1711h_check_revision(struct i2c_client *client)
 {
@@ -1641,7 +1641,7 @@ static inline int rt1711h_check_revision(struct i2c_client *client)
 //prize add by lipengpeng 20220530 start
 //	if (vid != RICHTEK_1711_VID) {
 if ((vid != RICHTEK_1711_VID) && (vid != SC2150A_VID)
-			&& (vid != RT1715_X6837_VID)) {
+			&& (vid != RT1715_S666LN_VID)) {
 //prize add by lipengpeng 20220530 end
 		pr_info("%s failed, VID=0x%04x\n", __func__, vid);
 		return -ENODEV;

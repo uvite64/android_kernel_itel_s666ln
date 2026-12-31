@@ -579,14 +579,14 @@ static const struct proc_ops musb_speed_fops = {
 	.proc_release = single_release,
 };
 
-static struct proc_dir_entry *X6837_proc_dir;
-static struct proc_dir_entry *X6837_proc_file(const char *path, umode_t mode,
+static struct proc_dir_entry *s666ln_proc_dir;
+static struct proc_dir_entry *s666ln_proc_file(const char *path, umode_t mode,
 		const struct proc_ops *ops, void *data)
 {
 	struct proc_dir_entry *e = proc_create_data(path, mode, NULL, ops, data);
 
-	if (!e && !X6837_proc_dir) {
-		X6837_proc_dir = proc_mkdir(PROC_DIR_MTK_USB, NULL);
+	if (!e && !s666ln_proc_dir) {
+		s666ln_proc_dir = proc_mkdir(PROC_DIR_MTK_USB, NULL);
 		e = proc_create_data(path, mode, NULL, ops, data);
 	}
 	return e;
@@ -596,7 +596,7 @@ int musb_init_debugfs(struct musb *musb)
 {
 	int ret, idx = 0;
 
-	proc_files[idx] = X6837_proc_file(PROC_FILE_REGDUMP, 0444,
+	proc_files[idx] = s666ln_proc_file(PROC_FILE_REGDUMP, 0444,
 			&musb_regdump_fops, musb);
 	if (!proc_files[idx]) {
 		ret = -ENOMEM;
@@ -604,7 +604,7 @@ int musb_init_debugfs(struct musb *musb)
 	}
 	idx++;
 
-	proc_files[idx] = X6837_proc_file(PROC_FILE_TESTMODE, 0644,
+	proc_files[idx] = s666ln_proc_file(PROC_FILE_TESTMODE, 0644,
 			&musb_test_mode_fops, musb);
 	if (!proc_files[idx]) {
 		ret = -ENOMEM;
@@ -612,7 +612,7 @@ int musb_init_debugfs(struct musb *musb)
 	}
 	idx++;
 
-	proc_files[idx] = X6837_proc_file(PROC_FILE_REGW, 0644,
+	proc_files[idx] = s666ln_proc_file(PROC_FILE_REGW, 0644,
 			&musb_regw_fops, musb);
 	if (!proc_files[idx]) {
 		ret = -ENOMEM;
@@ -620,7 +620,7 @@ int musb_init_debugfs(struct musb *musb)
 	}
 	idx++;
 
-	proc_files[idx] = X6837_proc_file(PROC_FILE_REGR, 0644,
+	proc_files[idx] = s666ln_proc_file(PROC_FILE_REGR, 0644,
 			&musb_regr_fops, musb);
 	if (!proc_files[idx]) {
 		ret = -ENOMEM;
@@ -628,7 +628,7 @@ int musb_init_debugfs(struct musb *musb)
 	}
 	idx++;
 
-	proc_files[idx] = X6837_proc_file(PROC_FILE_SPEED, 0644,
+	proc_files[idx] = s666ln_proc_file(PROC_FILE_SPEED, 0644,
 			&musb_speed_fops, musb);
 	if (!proc_files[idx]) {
 		ret = -ENOMEM;
@@ -769,10 +769,10 @@ void musb_dr_debugfs_init(struct musb *musb)
 {
 	int idx = 0;
 
-	proc_dr_files[idx++] = X6837_proc_file(PROC_FILE_MODE, 0644,
+	proc_dr_files[idx++] = s666ln_proc_file(PROC_FILE_MODE, 0644,
 			&musb_mode_fops, musb);
 
-	proc_dr_files[idx++] = X6837_proc_file(PROC_FILE_VBUS, 0644,
+	proc_dr_files[idx++] = s666ln_proc_file(PROC_FILE_VBUS, 0644,
 			&musb_vbus_fops, musb);
 }
 #endif /* CONFIG_MTK_MUSB_DUAL_ROLE */
