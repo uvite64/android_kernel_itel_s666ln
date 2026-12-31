@@ -1180,6 +1180,24 @@ ddk_module(
 )
 
 ddk_module(
+    name = "sc8950",
+    srcs = [
+        "sc8950/sc8950.c",
+    ],
+    out = "sc8950.ko",
+    hdrs = glob(["sc8950/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "sc8950",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+    ],
+)
+
+ddk_module(
     name = "tran_common_class",
     srcs = [
         "tran_common_class/tran_common_class.c",
@@ -1193,6 +1211,47 @@ ddk_module(
     ],
     deps = [
         ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "tran_chg",
+    srcs = [
+        "tran_chg/tran_chg.c",
+    ],
+    out = "tran_chg.ko",
+    hdrs = glob(["tran_chg/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include/drivers/power/supply",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "tran_chg",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":mtk_charger_algorithm_class",
+        ":thermal_interface",
+        ":tran_common_class",
+    ],
+)
+
+ddk_module(
+    name = "tran_battery_aging",
+    srcs = [
+        "tran_battery_aging/tran_battery_aging.c",
+    ],
+    out = "tran_battery_aging.ko",
+    hdrs = glob(["tran_battery_aging/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_battery_aging",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_chg",
     ],
 )
 
@@ -2221,6 +2280,32 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mt6358_battery",
+    srcs = [
+        "mt6358_battery/mtk_battery_coulomb_service.c",
+        "mt6358_battery/mtk_battery.c",
+        "mt6358_battery/mtk_battery_algo.c",
+        "mt6358_battery/mt6358-gauge.c",
+        "mt6358_battery/mtk_battery_daemon.c",
+    ],
+    out = "mt6358_battery.ko",
+    hdrs = glob(["mt6358_battery/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6358_battery",
+        "include",
+        "include/drivers/misc/mediatek/power_throttling",
+    ],
+    local_defines = [
+        "CONFIG_PMIC_LBAT_SERVICE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":pmic_lbat_service",
+    ],
+)
+
+ddk_module(
     name = "mt6358_regulator",
     srcs = [
         "mt6358_regulator/mt6358_regulator.c",
@@ -2490,6 +2575,20 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_battery_oc_throttling",
+    srcs = [
+        "mtk_battery_oc_throttling/mtk_battery_oc_throttling.c",
+    ],
+    out = "mtk_battery_oc_throttling.ko",
+    hdrs = glob(["mtk_battery_oc_throttling/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_battery_oc_throttling",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_boot_common",
     srcs = [
         "mtk_boot_common/mtk_boot_common.c",
@@ -2500,6 +2599,83 @@ ddk_module(
         "include",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_bp_thl",
+    srcs = [
+        "mtk_bp_thl/mtk_bp_thl.c",
+    ],
+    out = "mtk_bp_thl.ko",
+    hdrs = glob(["mtk_bp_thl/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_bp_thl",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_charger_algorithm_class",
+    srcs = [
+        "mtk_charger_algorithm_class/mtk_charger_algorithm_class.c",
+    ],
+    out = "mtk_charger_algorithm_class.ko",
+    hdrs = glob(["mtk_charger_algorithm_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_charger_algorithm_class",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_charger_framework",
+    srcs = [
+        "mtk_charger_framework/mtk_charger.c",
+        "mtk_charger_framework/mtk_charger_intf.c",
+        "mtk_charger_framework/mtk_basic_charger.c",
+        "mtk_charger_framework/mtk_pulse_charger.c",
+        "mtk_charger_framework/tran_mtk_charger.c",
+    ],
+    out = "mtk_charger_framework.ko",
+    hdrs = glob(["mtk_charger_framework/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_charger_framework",
+        "include/drivers/misc/mediatek/usb20",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "include/drivers/misc/mediatek/power_throttling",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/gpu/drm/mediatek/mediatek_v2",
+        "include/drivers/power/supply",
+        "include/include/uapi",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_BATTERY_CW2217=1",
+        "CONFIG_DRM_MEDIATEK=1",
+        "CONFIG_MTK_DUAL_CHARGER_SUPPORT=1",
+        "CONFIG_PRIZE_CHARGE_CTRL_POLICY=1",
+        "CONFIG_PRIZE_GIGASET_CHARGE_RESTRICTION=1",
+        "CONFIG_PRIZE_HARDWARE_INFO=1",
+        "CONFIG_PRIZE_ONLY5W_DISPLAY_15W=1",
+        "CONFIG_PRIZE_REVERE_CHARGING_MODE=1",
+        "CONFIG_USBIF_COMPLIANCE=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":adapter_class",
+        ":charger_class",
+        ":mtk_charger_algorithm_class",
+        ":mtk_disp_notify",
+        ":tran_chg",
+        ":tran_common_class",
+        ":transsion_tranlog",
+    ],
 )
 
 ddk_module(
@@ -2994,6 +3170,27 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":tran_expand_key",
+    ],
+)
+
+ddk_module(
+    name = "mtk_low_battery_throttling",
+    srcs = [
+        "mtk_low_battery_throttling/mtk_low_battery_throttling.c",
+    ],
+    out = "mtk_low_battery_throttling.ko",
+    hdrs = glob(["mtk_low_battery_throttling/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_low_battery_throttling",
+    ],
+    local_defines = [
+        "CONFIG_PMIC_LBAT_SERVICE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":pmic_lbat_service",
+        ":pmic_lvsys_notify",
     ],
 )
 
@@ -4572,6 +4769,46 @@ ddk_module(
 )
 
 ddk_module(
+    name = "smart_charging",
+    srcs = [
+        "smart_charging/smart_charging.c",
+    ],
+    out = "smart_charging.ko",
+    hdrs = glob(["smart_charging/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "smart_charging",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":mtk_charger_algorithm_class",
+        ":tran_common_class",
+        ":mtk_charger_framework",
+    ],
+)
+
+ddk_module(
+    name = "tran_otg",
+    srcs = [
+        "tran_otg/tran_otg.c",
+    ],
+    out = "tran_otg.ko",
+    hdrs = glob(["tran_otg/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_otg",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+    ],
+)
+
+ddk_module(
     name = "regulator_vibrator",
     srcs = [
         "regulator_vibrator/regulator_vibrator.c",
@@ -4787,6 +5024,8 @@ kernel_module_group(
         ":tnek",
         ":sd_tray",
         ":regulator_vibrator",
+        ":tran_otg",
+        ":smart_charging",
         ":prop_ta_class",
         ":panel_s666ln",
         ":tran_drm_panel_i2c",
@@ -4848,7 +5087,10 @@ kernel_module_group(
         ":mtk_cqdma",
         ":mtk_irtx_pwm",
         ":pinctrl_mtk_common_v2_debug",
+        ":sc8950",
         ":tran_common_class",
+        ":tran_chg",
+        ":tran_battery_aging",
         ":transsion_tranlog",
         ":extdev_io_class",
         ":fhctl",
@@ -4880,6 +5122,7 @@ kernel_module_group(
         ":mmqos_common",
         ":mmqos_mt6789",
         ":mrdump",
+        ":mt6358_battery",
         ":mt6358_regulator",
         ":mt635x_auxadc",
         ":mt6397",
@@ -4892,7 +5135,11 @@ kernel_module_group(
         ":mtk-lpm-dbg-mt6789",
         ":mtk-ssc-dbg-v2",
         ":mtk_afe_external",
+        ":mtk_battery_oc_throttling",
         ":mtk_boot_common",
+        ":mtk_bp_thl",
+        ":mtk_charger_algorithm_class",
+        ":mtk_charger_framework",
         ":mtk_cmdq_drv_ext",
         ":mtk_cpu_power_throttling",
         ":mtk_dcm",
@@ -4915,6 +5162,7 @@ kernel_module_group(
         ":mtk_icc_core",
         ":mtk_iommu",
         ":mtk_kpd",
+        ":mtk_low_battery_throttling",
         ":mtk_lpm",
         ":mtk_lpm_plat_v1",
         ":mtk_mbox",
