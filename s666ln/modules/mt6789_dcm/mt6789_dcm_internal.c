@@ -84,57 +84,57 @@ int dcm_peri(int on)
 	return 0;
 }
 
-int dcm_mcusys_acp(int on)
+static int dcm_mcusys_acp(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_adb(int on)
+static int dcm_mcusys_adb(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_bus(int on)
+static int dcm_mcusys_bus(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_cbip(int on)
+static int dcm_mcusys_cbip(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_core(int on)
+static int dcm_mcusys_core(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_io(int on)
+static int dcm_mcusys_io(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_cpc_pbi(int on)
+static int dcm_mcusys_cpc_pbi(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_cpc_turbo(int on)
+static int dcm_mcusys_cpc_turbo(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_stall(int on)
+static int dcm_mcusys_stall(int on)
 {
 	return 0;
 }
 
-int dcm_mcusys_apb(int on)
+static int dcm_mcusys_apb(int on)
 {
 	return 0;
 }
 
-int dcm_vlp(int on)
+static int dcm_vlp(int on)
 {
 	return 0;
 }
@@ -213,7 +213,7 @@ int dcm_lpdma(int on)
 	return 0;
 }
 
-int dcm_mcsi(int on)
+static int dcm_mcsi(int on)
 {
 	return 0;
 }

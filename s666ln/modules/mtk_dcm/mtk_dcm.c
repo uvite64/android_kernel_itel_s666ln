@@ -39,7 +39,7 @@ unsigned int __attribute__((weak)) dcm_get_chip_sw_ver(void)
  * spsecified APIs for workaround:
  * 1. (definitely no workaround now)
  *****************************************/
-void dcm_set_default(unsigned int type)
+static void dcm_set_default(unsigned int type)
 {
 	int i;
 	struct DCM *dcm;
@@ -72,7 +72,7 @@ void dcm_set_default(unsigned int type)
 	mutex_unlock(&dcm_lock);
 }
 
-void dcm_set_state(unsigned int type, int state)
+static void dcm_set_state(unsigned int type, int state)
 {
 	int i;
 	struct DCM *dcm;
@@ -156,7 +156,7 @@ void dcm_disable(unsigned int type)
 }
 EXPORT_SYMBOL(dcm_disable);
 
-void dcm_restore(unsigned int type)
+static void dcm_restore(unsigned int type)
 {
 	int i;
 	struct DCM *dcm;
