@@ -13,8 +13,18 @@ package(default_visibility = ["//visibility:public"])
 _IN_TREE_MODULES = [
     "8250_mtk.ko",
     "cfg80211.ko",
+    "clk-mediatek.ko",
+    "clk-mt6789.ko",
+    "deferred-free-helper.ko",
+    "drm_display_helper.ko",
+    "drm_dma_helper.ko",
     "mac80211.ko",
+    "mtk-eint.ko",
+    "page_pool.ko",
     "phy-mtk-ufs.ko",
+    "pinctrl-mt6789.ko",
+    "pinctrl-mtk-common-v2.ko",
+    "pinctrl-paris.ko",
     "reset-ti-syscon.ko",
     "ufs-mediatek.ko",
 ]
@@ -22,6 +32,9 @@ _IN_TREE_MODULES = [
 kernel_build(
     name = "s666ln",
     srcs = ["//common:kernel_aarch64_sources"],
+    outs = [
+        "arch/arm64/boot/dts/mediatek/s666ln.dtb",
+    ],
     arch = "arm64",
     base_kernel = "//common:kernel_aarch64",
     ddk_module_headers = [
@@ -32,6 +45,7 @@ kernel_build(
     pre_defconfig_fragments = ["s666ln.fragment"],
     make_goals = [
         "modules",
+        "mediatek/s666ln.dtb",
     ],
     makefile = "//common:Makefile",
     module_outs = _IN_TREE_MODULES,
