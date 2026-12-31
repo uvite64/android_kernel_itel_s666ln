@@ -1047,7 +1047,7 @@ static unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
 		return 0;
 	}
 	bufinfo->attach = attach;
-	sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
+	sgt = dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
 	if (IS_ERR(sgt)) {
 		log_err("map failed, detach and return\n");
 		dma_buf_detach(my_dma_buf, attach);
@@ -1100,7 +1100,7 @@ static void fdvt_free_iova(struct imem_buf_info *bufinfo)
 {
 	if (bufinfo->iova) {
 		/*free iova*/
-		dma_buf_unmap_attachment(bufinfo->attach, bufinfo->sgt, DMA_BIDIRECTIONAL);
+		dma_buf_unmap_attachment_unlocked(bufinfo->attach, bufinfo->sgt, DMA_BIDIRECTIONAL);
 		dma_buf_detach(bufinfo->dmabuf, bufinfo->attach);
 		bufinfo->iova = 0;
 	}
@@ -1637,7 +1637,7 @@ static bool mmu_get_dma_buffer(struct tee_mmu *mmu, int va)
 	if (IS_ERR(mmu->attach))
 		goto err_attach;
 
-	mmu->sgt = dma_buf_map_attachment(mmu->attach, DMA_BIDIRECTIONAL);
+	mmu->sgt = dma_buf_map_attachment_unlocked(mmu->attach, DMA_BIDIRECTIONAL);
 	if (IS_ERR(mmu->sgt))
 		goto err_map;
 	return true;
@@ -1654,7 +1654,7 @@ err_attach:
 static void mmu_release(struct tee_mmu *mmu)
 {
 	if (mmu->dma_buf) {
-		dma_buf_unmap_attachment(mmu->attach, mmu->sgt, DMA_BIDIRECTIONAL);
+		dma_buf_unmap_attachment_unlocked(mmu->attach, mmu->sgt, DMA_BIDIRECTIONAL);
 		dma_buf_detach(mmu->dma_buf, mmu->attach);
 		dma_buf_put(mmu->dma_buf);
 	}
