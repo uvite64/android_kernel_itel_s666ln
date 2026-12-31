@@ -1139,6 +1139,34 @@ ddk_module(
 )
 
 ddk_module(
+    name = "sc8548",
+    srcs = ["sc8548/tc_sc8548_charger.c"],
+    out = "sc8548.ko",
+    hdrs = ["sc8548/tc_sc8548_reg.h", "charger_class/charger_class.h"],
+    kernel_build = "//common/s666ln:s666ln",
+    includes = ["sc8548", "include"],
+    deps = [":s666ln_headers", ":charger_class"],
+)
+
+ddk_module(
+    name = "hl7138",
+    srcs = [
+        "hl7138/hl7138.c",
+    ],
+    out = "hl7138.ko",
+    hdrs = glob(["hl7138/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "hl7138",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+    ],
+)
+
+ddk_module(
     name = "mtk_cqdma",
     srcs = [
         "mtk_cqdma/mtk-cqdma.c",
@@ -2733,6 +2761,43 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_chg_det",
+    srcs = [
+        "mtk_chg_det/mtk_chg_det.c",
+    ],
+    out = "mtk_chg_det.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_chg_det",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_chg_type_det",
+    srcs = [
+        "mtk_chg_type_det/mtk_chg_type_det.c",
+    ],
+    out = "mtk_chg_type_det.ko",
+    hdrs = glob(["mtk_chg_type_det/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_chg_type_det",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tcpc_class",
+        ":tran_common_class",
+    ],
+)
+
+ddk_module(
     name = "mtk_cmdq_drv_ext",
     srcs = [
         "mtk_cmdq_drv_ext/mtk-cmdq-mailbox-ext.c",
@@ -3611,6 +3676,59 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_pd_adapter",
+    srcs = [
+        "mtk_pd_adapter/mtk_pd_adapter.c",
+    ],
+    out = "mtk_pd_adapter.ko",
+    hdrs = glob(["mtk_pd_adapter/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pd_adapter",
+        "include/drivers/misc/mediatek/usb20",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "include/drivers/misc/mediatek/power_throttling",
+        "include/drivers/misc/mediatek/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":adapter_class",
+        ":tcpc_class",
+    ],
+)
+
+ddk_module(
+    name = "mtk_pd_charging",
+    srcs = [
+        "mtk_pd_charging/mtk_pd.c",
+        "mtk_pd_charging/mtk_pd_hal.c",
+    ],
+    out = "mtk_pd_charging.ko",
+    hdrs = glob(["mtk_pd_charging/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pd_charging",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":adapter_class",
+        ":charger_class",
+        ":mtk_charger_algorithm_class",
+        ":mtk_charger_framework",
+    ],
+)
+
+ddk_module(
     name = "mtk_pm_domain_disable_unused",
     srcs = [
         "mtk_pm_domain_disable_unused/mtk_pm_domain_disable_unused.c",
@@ -4422,6 +4540,31 @@ ddk_module(
 )
 
 ddk_module(
+    name = "rt_pd_manager",
+    srcs = [
+        "rt_pd_manager/rt_pd_manager.c",
+    ],
+    out = "rt_pd_manager.ko",
+    hdrs = glob(["rt_pd_manager/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rt_pd_manager",
+    ],
+    local_defines = [
+        "CONFIG_MTK_TYPEC_WATER_DETECT=1",
+        "CONFIG_PD_DBG_INFO=1",
+        "CONFIG_PRIZE_TYPEC_POSITIVE_NEGATIVE=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+        "CONFIG_WAIT_TX_RETRY_DONE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tcpc_class",
+    ],
+)
+
+ddk_module(
     name = "rtc_mt6397",
     srcs = [
         "rtc_mt6397/rtc_mt6397.c",
@@ -5170,6 +5313,286 @@ ddk_module(
 )
 
 ddk_module(
+    name = "rfc_ta",
+    srcs = [
+        "rfc_ta/rfc_ta.c",
+    ],
+    out = "rfc_ta.ko",
+    hdrs = glob(["rfc_ta/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rfc_ta",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":prop_ta_class",
+        ":tran_common_class",
+    ],
+)
+
+ddk_module(
+    name = "tran_usb_ctrl",
+    srcs = [
+        "tran_usb_ctrl/tran_usb_ctrl.c",
+    ],
+    out = "tran_usb_ctrl.ko",
+    hdrs = glob(["tran_usb_ctrl/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_usb_ctrl",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":prop_ta_class",
+        ":tran_common_class",
+    ],
+)
+
+ddk_module(
+    name = "tran_water_detect",
+    srcs = [
+        "tran_water_detect/tran_water_detect.c",
+    ],
+    out = "tran_water_detect.ko",
+    hdrs = glob(["tran_water_detect/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_water_detect",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_common_class",
+        ":transsion_tranlog",
+        ":charger_class",
+        ":mtk_chg_type_det",
+        ":bootprof",
+    ],
+)
+
+ddk_module(
+    name = "mtk_pep20",
+    srcs = [
+        "mtk_pep20/mtk_pe2.c",
+    ],
+    out = "mtk_pep20.ko",
+    hdrs = glob(["mtk_pep20/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pep20",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_common_class",
+        ":charger_class",
+        ":mtk_charger_framework",
+        ":mtk_charger_algorithm_class",
+    ],
+)
+
+ddk_module(
+    name = "mtk_tran_tc30",
+    srcs = [
+        "mtk_tran_tc30/mtk_tc30.c",
+    ],
+    out = "mtk_tran_tc30.ko",
+    hdrs = glob(["mtk_tran_tc30/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_tran_tc30",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_common_class",
+        ":charger_class",
+        ":mtk_charger_framework",
+        ":mtk_charger_algorithm_class",
+    ],
+)
+
+ddk_module(
+    name = "mtk_tran_hvdcp20",
+    srcs = [
+        "mtk_tran_hvdcp20/mtk_hvdcp20.c",
+    ],
+    out = "mtk_tran_hvdcp20.ko",
+    hdrs = glob(["mtk_tran_hvdcp20/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_tran_hvdcp20",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tran_common_class",
+        ":charger_class",
+        ":mtk_charger_framework",
+        ":mtk_charger_algorithm_class",
+    ],
+)
+
+ddk_module(
+    name = "mtk_pep",
+    srcs = [
+        "mtk_pep/mtk_pe.c",
+    ],
+    out = "mtk_pep.ko",
+    hdrs = glob(["mtk_pep/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pep",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":mtk_charger_framework",
+        ":mtk_charger_algorithm_class",
+    ],
+)
+
+ddk_module(
+    name = "mtk_pep40",
+    srcs = [
+        "mtk_pep40/mtk_pe40.c",
+    ],
+    out = "mtk_pep40.ko",
+    hdrs = glob(["mtk_pep40/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pep40",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":adapter_class",
+        ":mtk_charger_framework",
+        ":mtk_charger_algorithm_class",
+    ],
+)
+
+ddk_module(
+    name = "tran_auto_test",
+    srcs = [
+        "tran_auto_test/tran_auto_test.c",
+    ],
+    out = "tran_auto_test.ko",
+    hdrs = glob(["tran_auto_test/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tran_auto_test",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "include/drivers/power/supply",
+        "include/drivers/thermal/mediatek",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tcpc_class",
+        ":charger_class",
+        ":adapter_class",
+        ":mtk_charger_algorithm_class",
+        ":mtk_charger_framework",
+        ":thermal_interface",
+        ":tran_common_class",
+    ],
+)
+
+ddk_module(
+    name = "usb_switch_evo",
+    srcs = [
+        "usb_switch_evo/usb_switch_evo.c",
+    ],
+    out = "usb_switch_evo.ko",
+    hdrs = glob(["usb_switch_evo/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "usb_switch_evo",
+        "include/drivers/power/supply",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_charger_algorithm_class",
+        ":tran_auto_test",
+        ":tran_common_class",
+        ":mtk_charger_framework",
+        ":adapter_class",
+    ],
+)
+
+ddk_module(
+    name = "pca_rfc_ta",
+    srcs = [
+        "pca_rfc_ta/pca_rfc_ta.c",
+    ],
+    out = "pca_rfc_ta.ko",
+    hdrs = glob(["pca_rfc_ta/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pca_rfc_ta",
+        "include/drivers/misc/mediatek/typec/tcpc/inc",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":prop_ta_class",
+        ":tran_auto_test",
+        ":adapter_class",
+        ":tcpc_class",
+    ],
+)
+
+ddk_module(
+    name = "mtk_pep50",
+    srcs = [
+        "mtk_pep50/mtk_pe50.c",
+        "mtk_pep50/pe50_hal.c",
+    ],
+    out = "mtk_pep50.ko",
+    hdrs = glob(["mtk_pep50/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_pep50",
+        "include/drivers/power/supply",
+        "include/drivers/thermal/mediatek",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":charger_class",
+        ":adapter_class",
+        ":mtk_charger_framework",
+        ":tran_common_class",
+        ":mtk_disp_notify",
+        ":mtk_charger_algorithm_class",
+        ":thermal_interface",
+        ":tran_auto_test",
+        ":prop_ta_class",
+    ],
+)
+
+ddk_module(
     name = "regulator_vibrator",
     srcs = [
         "regulator_vibrator/regulator_vibrator.c",
@@ -5385,6 +5808,18 @@ kernel_module_group(
         ":tnek",
         ":sd_tray",
         ":regulator_vibrator",
+        ":mtk_pep50",
+        ":pca_rfc_ta",
+        ":usb_switch_evo",
+        ":tran_auto_test",
+        ":mtk_pep40",
+        ":mtk_pep",
+        ":mtk_tran_hvdcp20",
+        ":mtk_tran_tc30",
+        ":mtk_pep20",
+        ":tran_water_detect",
+        ":tran_usb_ctrl",
+        ":rfc_ta",
         ":tran_otg",
         ":smart_charging",
         ":prop_ta_class",
@@ -5446,6 +5881,8 @@ kernel_module_group(
         ":device_apc_mt6789",
         ":devmpu",
         ":emi",
+        ":hl7138",
+        ":sc8548",
         ":mtk_cqdma",
         ":mtk_irtx_pwm",
         ":pinctrl_mtk_common_v2_debug",
@@ -5504,6 +5941,8 @@ kernel_module_group(
         ":mtk_bp_thl",
         ":mtk_charger_algorithm_class",
         ":mtk_charger_framework",
+        ":mtk_chg_det",
+        ":mtk_chg_type_det",
         ":mtk_cmdq_drv_ext",
         ":mtk_cpu_power_throttling",
         ":mtk_dcm",
@@ -5542,6 +5981,8 @@ kernel_module_group(
         ":mtk_mml",
         ":mtk_panel_ext",
         ":mtk_pbm",
+        ":mtk_pd_adapter",
+        ":mtk_pd_charging",
         ":mtk_pm_domain_disable_unused",
         ":mtk_pmic_keys",
         ":mtk_pmic_wrap",
@@ -5584,6 +6025,7 @@ kernel_module_group(
         ":rps_perf",
         ":rt4831a_drv",
         ":rt5133_regulator",
+        ":rt_pd_manager",
         ":rtc_mt6397",
         ":scp",
         ":sec_rng",
