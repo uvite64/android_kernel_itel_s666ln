@@ -140,6 +140,19 @@ ddk_module(
 )
 
 ddk_module(
+    name = "ax88179_178a",
+    srcs = [
+        "ax88179_178a/ax88179_178a.c",
+    ],
+    out = "ax88179_178a.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ax88179_178a",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "backlight_cooling",
     srcs = [
         "backlight_cooling/backlight_cooling.c",
@@ -1271,6 +1284,31 @@ ddk_module(
 )
 
 ddk_module(
+    name = "extcon_mtk_usb",
+    srcs = [
+        "extcon_mtk_usb/extcon_mtk_usb.c",
+    ],
+    out = "extcon_mtk_usb.ko",
+    hdrs = glob(["extcon_mtk_usb/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "extcon_mtk_usb",
+        "extcon_mtk_usb/vendor-headers",
+        "extcon_mtk_usb/vendor-headers/drivers/power/supply",
+        "tran_otg",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_TCPC_CLASS=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tcpc_class",
+        ":tran_otg",
+    ],
+)
+
+ddk_module(
     name = "extdev_io_class",
     srcs = [
         "extdev_io_class/extdev_io_class.c",
@@ -2144,6 +2182,22 @@ ddk_module(
         ":mtk_smi_dbg",
         ":mtk_sync",
     ],
+)
+
+ddk_module(
+    name = "meta",
+    srcs = [
+        "meta/meta.c",
+    ],
+    out = "meta.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "meta",
+        "include/drivers/usb/gadget",
+        "include/drivers/usb/gadget/function",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
 )
 
 ddk_module(
@@ -3916,6 +3970,20 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_u_ether",
+    srcs = [
+        "mtk_u_ether/u_ether.c",
+    ],
+    out = "mtk_u_ether.ko",
+    hdrs = glob(["mtk_u_ether/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_u_ether",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_uart_apdma",
     srcs = [
         "mtk_uart_apdma/mtk_uart_apdma.c",
@@ -3926,6 +3994,27 @@ ddk_module(
         "mtk_uart_apdma",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_usb_f_rndis",
+    srcs = [
+        "mtk_usb_f_rndis/f_rndis.c",
+        "mtk_usb_f_rndis/rndis.c",
+    ],
+    out = "mtk_usb_f_rndis.ko",
+    hdrs = glob(["mtk_usb_f_rndis/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_usb_f_rndis",
+        "include/drivers/usb/gadget",
+        "include/drivers/usb/gadget/udc",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_u_ether",
+    ],
 )
 
 ddk_module(
@@ -3940,6 +4029,110 @@ ddk_module(
         "mtk_wdt",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "musb_boost",
+    srcs = [
+        "musb_boost/musb_boost_common.c",
+        "musb_boost/usb_boost_plat.c",
+    ],
+    out = "musb_boost.ko",
+    hdrs = glob(["musb_boost/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "musb_boost",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/usb/host",
+        "include/drivers/usb/mtu3",
+        "include/drivers/misc/mediatek/usb20",
+        "include/drivers/misc/mediatek/include/ppm_v3",
+        "include/drivers/misc/mediatek/performance/fpsgo_v3/fbt/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_DVFSRC=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dvfsrc",
+    ],
+)
+
+ddk_module(
+    name = "musb_hdrc",
+    srcs = [
+        "musb_hdrc_recon/musb_glue_mt6789.c",
+        "musb_hdrc_recon/musb_core.c",
+        "musb_hdrc_recon/musb_virthub.c",
+        "musb_hdrc_recon/musb_host.c",
+        "musb_hdrc_recon/musb_gadget_ep0.c",
+        "musb_hdrc_recon/musb_gadget.c",
+        "musb_hdrc_recon/musb_trace.c",
+        "musb_hdrc_recon/musb_dr.c",
+        "musb_hdrc_recon/musb_debugfs.c",
+        "musb_hdrc_recon/mtk_qmu.c",
+        "musb_hdrc_recon/musb_qmu.c",
+        "musb_hdrc_recon/musbhsdma.c",
+        "musb_hdrc_recon/usb20_host.c",
+    ],
+    out = "musb_hdrc.ko",
+    hdrs = glob(["musb_hdrc_recon/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "musb_hdrc_recon",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/spm",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_NOP_USB_XCEIV=1",
+        "CONFIG_64BIT=1",
+        "CONFIG_DEBUG_FS=1",
+        "CONFIG_FOR_BRING_UP=1",
+        "CONFIG_MEDIATEK_SOLUTION=1",
+        "CONFIG_MTK_AEE_FEATURE=1",
+        "CONFIG_MTK_BASE_POWER=1",
+        "CONFIG_MTK_CHARGER=1",
+        "CONFIG_MTK_MUSB_DRV_36BIT=1",
+        "CONFIG_MTK_MUSB_DUAL_ROLE=1",
+        "CONFIG_MTK_MUSB_QMU_PURE_ZLP_SUPPORT=1",
+        "CONFIG_MTK_MUSB_QMU_SUPPORT=1",
+        "CONFIG_MTK_USB_TYPEC=1",
+        "CONFIG_OF=1",
+        "CONFIG_PHY_MTK_TPHY=1",
+        "CONFIG_PM=1",
+        "CONFIG_PRIZE_TYPEC_SM_NKJ=1",
+        "CONFIG_PROC_FS=1",
+        "CONFIG_SYSFS=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_U3_COMPLIANCE=1",
+        "CONFIG_USB_G_ANDROID=1",
+        "CONFIG_USB_MTK_HDRC=1",
+        "CONFIG_USB_MTK_OTG=1",
+        "CONFIG_USB_ROLE_SWITCH=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":phy_generic",
+    ],
+)
+
+ddk_module(
+    name = "musb_main",
+    srcs = [
+        "musb_main/musb.c",
+    ],
+    out = "musb_main.ko",
+    hdrs = glob(["musb_main/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "musb_main",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":musb_hdrc",
+    ],
 )
 
 ddk_module(
@@ -3966,6 +4159,59 @@ ddk_module(
     includes = [
         "nvmem_mtk_devinfo",
         "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "pd_dbg_info",
+    srcs = [
+        "pd_dbg_info/pd_dbg_info.c",
+    ],
+    out = "pd_dbg_info.ko",
+    hdrs = glob(["pd_dbg_info/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "pd_dbg_info",
+    ],
+    local_defines = [
+        "CONFIG_MTK_TYPEC_WATER_DETECT=1",
+        "CONFIG_PD_DBG_INFO=1",
+        "CONFIG_PRIZE_TYPEC_POSITIVE_NEGATIVE=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+        "CONFIG_WAIT_TX_RETRY_DONE=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "phy_generic",
+    srcs = [
+        "phy_generic/phy_generic.c",
+    ],
+    out = "phy_generic.ko",
+    hdrs = glob(["phy_generic/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "phy_generic",
+    ],
+    local_defines = [
+        "CONFIG_NOP_USB_XCEIV=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "phy_mtk_tphy",
+    srcs = [
+        "phy_mtk_tphy/phy_mtk_tphy.c",
+    ],
+    out = "phy_mtk_tphy.ko",
+    hdrs = glob(["phy_mtk_tphy/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "phy_mtk_tphy",
     ],
     deps = [":s666ln_headers"],
 )
@@ -4376,6 +4622,121 @@ ddk_module(
         "dt-bindings/memory/mt6789-memory-port-full.h",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "tcpc_class",
+    srcs = [
+        "tcpc_class/tcpci_core.c",
+        "tcpc_class/tcpci_typec.c",
+        "tcpc_class/tcpci_timer.c",
+        "tcpc_class/tcpm.c",
+        "tcpc_class/tcpci.c",
+        "tcpc_class/tcpci_alert.c",
+        "tcpc_class/tcpci_event.c",
+        "tcpc_class/pd_core.c",
+        "tcpc_class/pd_policy_engine.c",
+        "tcpc_class/pd_process_evt.c",
+        "tcpc_class/pd_dpm_core.c",
+        "tcpc_class/pd_dpm_uvdm.c",
+        "tcpc_class/pd_dpm_alt_mode_dp.c",
+        "tcpc_class/pd_dpm_pdo_select.c",
+        "tcpc_class/pd_dpm_reaction.c",
+        "tcpc_class/pd_process_evt_snk.c",
+        "tcpc_class/pd_process_evt_src.c",
+        "tcpc_class/pd_process_evt_vdm.c",
+        "tcpc_class/pd_process_evt_drs.c",
+        "tcpc_class/pd_process_evt_prs.c",
+        "tcpc_class/pd_process_evt_vcs.c",
+        "tcpc_class/pd_process_evt_dbg.c",
+        "tcpc_class/pd_process_evt_tcp.c",
+        "tcpc_class/pd_process_evt_com.c",
+        "tcpc_class/pd_policy_engine_src.c",
+        "tcpc_class/pd_policy_engine_snk.c",
+        "tcpc_class/pd_policy_engine_ufp.c",
+        "tcpc_class/pd_policy_engine_vcs.c",
+        "tcpc_class/pd_policy_engine_dfp.c",
+        "tcpc_class/pd_policy_engine_dr.c",
+        "tcpc_class/pd_policy_engine_drs.c",
+        "tcpc_class/pd_policy_engine_prs.c",
+        "tcpc_class/pd_policy_engine_dbg.c",
+        "tcpc_class/pd_policy_engine_com.c",
+        "tcpc_class/pd_dpm_alt_mode_dc.c",
+        "tcpc_class/sm5602_gpio_stub.c",
+    ],
+    out = "tcpc_class.ko",
+    hdrs = glob(["tcpc_class/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tcpc_class",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_TYPEC_WATER_DETECT=1",
+        "CONFIG_PD_DBG_INFO=1",
+        "CONFIG_PRIZE_TYPEC_POSITIVE_NEGATIVE=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+        "CONFIG_WAIT_TX_RETRY_DONE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":pd_dbg_info",
+        ":mtk_charger_framework",
+        ":tran_otg",
+    ],
+)
+
+ddk_module(
+    name = "tcpc_rt1711h",
+    srcs = [
+        "tcpc_rt1711h/tcpc_rt1711h.c",
+    ],
+    out = "tcpc_rt1711h.ko",
+    hdrs = glob(["tcpc_rt1711h/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tcpc_rt1711h",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_TYPEC_WATER_DETECT=1",
+        "CONFIG_PD_DBG_INFO=1",
+        "CONFIG_PRIZE_TYPEC_POSITIVE_NEGATIVE=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+        "CONFIG_WAIT_TX_RETRY_DONE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":pd_dbg_info",
+        ":tcpc_class",
+    ],
+)
+
+ddk_module(
+    name = "tcpci_late_sync",
+    srcs = [
+        "tcpci_late_sync/tcpci_late_sync.c",
+    ],
+    out = "tcpci_late_sync.ko",
+    hdrs = glob(["tcpci_late_sync/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "tcpci_late_sync",
+    ],
+    local_defines = [
+        "CONFIG_MTK_TYPEC_WATER_DETECT=1",
+        "CONFIG_PD_DBG_INFO=1",
+        "CONFIG_PRIZE_TYPEC_POSITIVE_NEGATIVE=1",
+        "CONFIG_TCPC_CLASS=1",
+        "CONFIG_USB_POWER_DELIVERY=1",
+        "CONFIG_WAIT_TX_RETRY_DONE=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tcpc_class",
+    ],
 )
 
 ddk_module(
@@ -5038,6 +5399,7 @@ kernel_module_group(
         ":aee_rs",
         ":archcounter_timesync",
         ":atf_logger",
+        ":ax88179_178a",
         ":backlight_cooling",
         ":blocktag",
         ":bootprof",
@@ -5092,6 +5454,7 @@ kernel_module_group(
         ":tran_chg",
         ":tran_battery_aging",
         ":transsion_tranlog",
+        ":extcon_mtk_usb",
         ":extdev_io_class",
         ":fhctl",
         ":ged",
@@ -5117,6 +5480,7 @@ kernel_module_group(
         ":mcupm",
         ":mddp",
         ":mediatek_drm",
+        ":meta",
         ":s666ln_ufs_screen",
         ":mmprofile",
         ":mmqos_common",
@@ -5196,10 +5560,18 @@ kernel_module_group(
         ":mtk_ssc",
         ":mtk_sync",
         ":mtk_tinysys_ipi",
+        ":mtk_u_ether",
         ":mtk_uart_apdma",
+        ":mtk_usb_f_rndis",
         ":mtk_wdt",
+        ":musb_boost",
+        ":musb_hdrc",
+        ":musb_main",
         ":nvmem_mt635x_efuse",
         ":nvmem_mtk_devinfo",
+        ":pd_dbg_info",
+        ":phy_generic",
+        ":phy_mtk_tphy",
         ":pd_chk_mt6789",
         ":pidmap",
         ":pmic_lbat_service",
@@ -5221,6 +5593,9 @@ kernel_module_group(
         ":sspm_v3",
         ":syscon_reboot_mode",
         ":system_heap",
+        ":tcpc_class",
+        ":tcpc_rt1711h",
+        ":tcpci_late_sync",
         ":teeperf",
         ":thermal_interface",
         ":tinysys_scmi",
