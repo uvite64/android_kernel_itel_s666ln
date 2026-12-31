@@ -1257,7 +1257,7 @@ static int mtk_node_create(struct tran_ts *ts)
 	return ret;
 }
 
-void proximity_init(struct tran_ts *ts)
+static void proximity_init(struct tran_ts *ts)
 {
 	ts->ops->report_ps_event = mtk_report_proximity_event;
 	g_ps_data = &ts->ps_far;
