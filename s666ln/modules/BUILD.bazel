@@ -106,6 +106,43 @@ ddk_module(
 )
 
 ddk_module(
+    name = "blocktag",
+    srcs = [
+        "blocktag/blocktag-core.c",
+        "blocktag/blocktag-index.c",
+        "blocktag/blocktag-ufs.c",
+        "blocktag/blocktag-mmc.c",
+        "blocktag/blocktag-pm-trace.c",
+        "blocktag/fscmd-trace.c",
+        "blocktag/blocktag-fuse.c",
+    ],
+    out = "blocktag.ko",
+    hdrs = glob(["blocktag/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "blocktag",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/scsi/ufs",
+        "include/drivers/mmc/core",
+        "include/drivers/mmc/host",
+        "include/fs/fuse",
+        "include/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_CGROUP_SCHED=1",
+        "CONFIG_COMPAT=1",
+        "CONFIG_MTK_BLOCK_IO_PM_DEBUG=1",
+        "CONFIG_MTK_BLOCK_IO_TRACER=1",
+        "CONFIG_MTK_FSCMD_TRACER=1",
+        "CONFIG_MTK_FUSE_DEBUG=1",
+        "CONFIG_MTK_AEE_IPANIC=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "bootprof",
     srcs = [
         "bootprof/bootprof.c",
@@ -412,6 +449,21 @@ ddk_module(
     includes = [
         "clkbuf",
         "include/drivers/misc/mediatek/clkbuf/v1/inc",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "cqhci",
+    srcs = [
+        "cqhci/cqhci-core.c",
+        "cqhci/cqhci-crypto.c",
+    ],
+    out = "cqhci.ko",
+    hdrs = glob(["cqhci/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "cqhci",
     ],
     deps = [":s666ln_headers"],
 )
@@ -982,6 +1034,80 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_mmc",
+    srcs = [
+        "mtk_mmc/mtk_mmc.c",
+    ],
+    out = "mtk_mmc.ko",
+    hdrs = glob(["mtk_mmc/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mmc",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":cqhci",
+    ],
+)
+
+ddk_module(
+    name = "mtk_mmc_dbg",
+    srcs = [
+        "mtk_mmc_dbg/mtk-mmc-dbg.c",
+    ],
+    out = "mtk_mmc_dbg.ko",
+    hdrs = glob(["mtk_mmc_dbg/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mmc_dbg",
+        "mtk_mmc",
+        "include",
+        "aee_aed",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/scsi/ufs",
+        "include/drivers/mmc/core",
+        "include/drivers/mmc/host",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_MMC_DEBUG=1",
+        "CONFIG_MTK_BLOCK_IO_TRACER=1",
+    ],
+    deps = [
+        ":aee_aed",
+        ":blocktag",
+        ":cqhci",
+        ":s666ln_headers",
+        ":mtk_mmc",
+    ],
+)
+
+ddk_module(
+    name = "mtk_mmc_autok",
+    srcs = [
+        "mtk_mmc_autok/mtk_mmc_autok.c",
+    ],
+    out = "mtk_mmc_autok.ko",
+    hdrs = glob(["mtk_mmc_autok/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_mmc_autok",
+        "include/drivers/mmc/host",
+    ],
+    local_defines = [
+        "CONFIG_FPGA_EARLY_PORTING=1",
+        "CONFIG_LEDS_CLASS=1",
+        "CONFIG_MMC_DEBUG=1",
+        "CONFIG_MMC_MTK_SW_CQHCI=1",
+        "CONFIG_MMC_MTK_SW_CQHCI_DEBUG=1",
+        "CONFIG_MMC_SDHCI_EXTERNAL_DMA=1",
+        "CONFIG_MTK_SPM_V4=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "mtk_mmdvfs",
     srcs = [
         "mtk_mmdvfs/mtk_mmdvfs.c",
@@ -1358,6 +1484,45 @@ ddk_module(
 )
 
 ddk_module(
+    name = "rpmb",
+    srcs = [
+        "rpmb/rpmb.c",
+    ],
+    out = "rpmb.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rpmb",
+        "include/include",
+    ],
+    local_defines = [
+        "CONFIG_RPMB=1",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "rpmb_mtk",
+    srcs = [
+        "rpmb_mtk/rpmb_mtk.c",
+    ],
+    out = "rpmb_mtk.ko",
+    hdrs = glob(["rpmb_mtk/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "rpmb_mtk",
+        "include/drivers/scsi/ufs",
+        "include/drivers/scsi/ufs/vendor",
+        "include/drivers/mmc/host",
+        "include/drivers/mmc/core",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":ufs_mtk_rpmb",
+    ],
+)
+
+ddk_module(
     name = "rt5133_regulator",
     srcs = [
         "rt5133_regulator/rt5133_regulator.c",
@@ -1425,6 +1590,21 @@ ddk_module(
 )
 
 ddk_module(
+    name = "ufs_mtk_rpmb",
+    srcs = [
+        "ufs_mtk_rpmb/ufs_mtk_rpmb.c",
+    ],
+    out = "ufs_mtk_rpmb.ko",
+    hdrs = glob(["ufs_mtk_rpmb/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "ufs_mtk_rpmb",
+        "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "prop_ta_class",
     srcs = [
         "prop_ta_class/prop_ta_class.c",
@@ -1450,6 +1630,22 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "regulator_vibrator",
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+    ],
+)
+
+ddk_module(
+    name = "sd_tray",
+    srcs = [
+        "sd_tray/sd_tray.c",
+    ],
+    out = "sd_tray.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "sd_tray",
         "include",
     ],
     deps = [
@@ -1541,12 +1737,14 @@ kernel_module_group(
         ":kfifo_buf",
         ":tran_expand_key",
         ":monitor_hang",
+        ":sd_tray",
         ":regulator_vibrator",
         ":prop_ta_class",
         ":adapter_class",
         ":aee_aed",
         ":aee_hangdet",
         ":aee_rs",
+        ":blocktag",
         ":bootprof",
         ":charger_class",
         ":clk-mt6789-disp_dsc",
@@ -1566,6 +1764,7 @@ kernel_module_group(
         ":clk_mt6789_mmsys",
         ":clk_mt6789_vcodec",
         ":clkbuf",
+        ":cqhci",
         ":emi",
         ":mtk_cqdma",
         ":pinctrl_mtk_common_v2_debug",
@@ -1595,6 +1794,9 @@ kernel_module_group(
         ":mtk_icc_core",
         ":mtk_mbox",
         ":mtk_mbox_mailbox",
+        ":mtk_mmc",
+        ":mtk_mmc_dbg",
+        ":mtk_mmc_autok",
         ":mtk_mmdvfs",
         ":mtk_mmdvfs_debug",
         ":mtk_pm_domain_disable_unused",
@@ -1617,9 +1819,12 @@ kernel_module_group(
         ":pidmap",
         ":pmic_lbat_service",
         ":pmic_lvsys_notify",
+        ":rpmb",
+        ":rpmb_mtk",
         ":rt5133_regulator",
         ":rtc_mt6397",
         ":spmi_mtk_pmif",
         ":tinysys_scmi",
+        ":ufs_mtk_rpmb",
     ],
 )
