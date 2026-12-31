@@ -1930,6 +1930,59 @@ ddk_module(
 )
 
 ddk_module(
+    name = "fmradio_drv_mt6631_6635",
+    srcs = [
+        "fmradio/core/fm_cmd.c",
+        "fmradio/core/fm_config.c",
+        "fmradio/core/fm_eint.c",
+        "fmradio/core/fm_link.c",
+        "fmradio/core/fm_main.c",
+        "fmradio/core/fm_module.c",
+        "fmradio/core/fm_patch.c",
+        "fmradio/core/fm_rds_parser.c",
+        "fmradio/core/fm_reg_utils.c",
+        "fmradio/core/fm_utils.c",
+        "fmradio/chips/mt6631/pub/mt6631_fm_rds.c",
+        "fmradio/chips/mt6631/pub/mt6631_fm_lib.c",
+        "fmradio/chips/mt6631/pub/mt6631_op_fm_lib.c",
+        "fmradio/chips/mt6635/pub/mt6635_fm_rds.c",
+        "fmradio/chips/mt6635/pub/mt6635_fm_lib.c",
+        "fmradio/plat/legacy_wmt.c",
+        "fmradio/dummy.c",
+    ],
+    out = "fmradio_drv_mt6631_6635.ko",
+    hdrs = glob(["fmradio/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "fmradio/inc",
+        "fmradio/plat/inc",
+        "fmradio/chips/mt6631/inc",
+        "fmradio/chips/mt6635/inc",
+        "adsp",
+        "include/drivers/misc/mediatek/include",
+        "include/drivers/misc/mediatek/include/mt-plat",
+        "include/drivers/misc/mediatek/connectivity/common/common_main/include",
+        "include/drivers/misc/mediatek/connectivity/common/common_main/linux/include",
+        "include",
+    ],
+    local_defines = [
+        "CONFIG_MTK_WCN_ARM64",
+        "MTK_WCN_WMT_STP_EXP_SYMBOL_ABSTRACT",
+        "WMT_IDC_SUPPORT=0",
+        "CFG_FM_CONNAC2=0",
+    ],
+    copts = [
+        "-include",
+        "mtk_sip_svc_ext.h",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":wmt_drv",
+        ":adsp",
+    ],
+)
+
+ddk_module(
     name = "flashlights-aw36515",
     srcs = ["flashlight/aw36515.c"],
     out = "flashlights-aw36515.ko",
@@ -6068,6 +6121,22 @@ ddk_module(
 )
 
 ddk_module(
+    name = "pn553",
+    srcs = [
+        "pn553/pn553.c",
+    ],
+    out = "pn553.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":snd_soc_fs1599",
+    ],
+)
+
+ddk_module(
     name = "pwm_mtk_disp",
     srcs = [
         "pwm_mtk_disp/pwm_mtk_disp.c",
@@ -8591,6 +8660,7 @@ kernel_module_group(
         ":flashlight",
         ":flashlights-dummy-gpio",
         ":flashlights-aw36515",
+        ":fmradio_drv_mt6631_6635",
         ":ged",
         ":gps_drv_stp",
         ":gps_pwr",
@@ -8752,6 +8822,7 @@ kernel_module_group(
         ":pmic_lvsys_notify",
         ":pmic_temp",
         ":pmsr",
+        ":pn553",
         ":pwm_mtk_disp",
         ":reboot_mode",
         ":rpmb",
