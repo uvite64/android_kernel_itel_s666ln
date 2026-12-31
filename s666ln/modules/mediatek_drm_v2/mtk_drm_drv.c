@@ -6979,6 +6979,7 @@ static int mtk_drm_sys_suspend(struct device *dev)
 {
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm = private->drm;
+	struct drm_atomic_state *state;
 	struct drm_crtc *crtc;
 	struct mtk_drm_crtc *mtk_crtc;
 	int i;
@@ -6999,11 +7000,12 @@ static int mtk_drm_sys_suspend(struct device *dev)
 	DDPMSG("%s\n", __func__);
 	drm_kms_helper_poll_disable(drm);
 
-	private->suspend_state = drm_atomic_helper_suspend(drm);
-	if (IS_ERR(private->suspend_state)) {
+	state = drm_atomic_helper_suspend(drm);
+	if (IS_ERR(state)) {
 		drm_kms_helper_poll_enable(drm);
-		return PTR_ERR(private->suspend_state);
+		return PTR_ERR(state);
 	}
+	private->suspend_state = state;
 OUT:
 #ifdef MTK_DRM_FENCE_SUPPORT
 	mtk_drm_suspend_release_fence(dev);
