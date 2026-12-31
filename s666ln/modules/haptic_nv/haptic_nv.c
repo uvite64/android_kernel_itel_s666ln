@@ -1769,6 +1769,10 @@ static ssize_t loop_store(struct device *dev, struct device_attribute *attr, con
 	uint32_t databuf[2] = { 0, 0 };
 
 	if (sscanf(buf, "%x %x", &databuf[0], &databuf[1]) == 2) {
+		if (databuf[0] >= ARRAY_SIZE(aw_haptic->loop)) {
+			aw_err("input value out of range!");
+			return -EINVAL;
+		}
 		aw_info("seq%u loop=0x%02X", databuf[0], databuf[1]);
 
 		mutex_lock(&aw_haptic->lock);
@@ -2154,9 +2158,9 @@ static ssize_t awrw_store(struct device *dev, struct device_attribute *attr, con
 	struct aw_haptic *aw_haptic = container_of(cdev, struct aw_haptic, vib_dev);
 
 	if (sscanf(buf, "%x %x %x", &datatype[0], &datatype[1], &datatype[2]) == 3) {
-		if (!datatype[1]) {
+		if (!datatype[1] || datatype[1] > ARRAY_SIZE(aw_haptic->i2c_info.reg_data)) {
 			aw_err("awrw parameter error");
-			return count;
+			return -EINVAL;
 		}
 		aw_haptic->i2c_info.flag = (uint8_t)datatype[0];
 		aw_haptic->i2c_info.reg_num = (uint8_t)datatype[1];
@@ -2265,6 +2269,8 @@ static ssize_t haptic_audio_time_store(struct device *dev, struct device_attribu
 	uint32_t databuf[2] = { 0 };
 
 	if (sscanf(buf, "%u %u", &databuf[0], &databuf[1]) == 2) {
+		if (!databuf[1])
+			return -EINVAL;
 		aw_haptic->haptic_audio.delay_val = databuf[0];
 		aw_haptic->haptic_audio.timer_val = databuf[1];
 	}
