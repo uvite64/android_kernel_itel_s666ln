@@ -2092,86 +2092,6 @@ int VowDrv_ChangeStatus(void)
 	return 0;
 }
 
-void VowDrv_SetSmartDevice(bool enable)
-{
-	unsigned int eint_num;
-	unsigned int ints[2] = {0, 0};
-	unsigned int vow_ipi_buf[2];
-	bool ret;
-
-	if (!vow_check_scp_status()) {
-		VOWDRV_DEBUG("SCP is off, do not support VOW\n");
-		return;
-	}
-
-	VOWDRV_DEBUG("%s():%x\n", __func__, enable);
-	if (vowserv.node) {
-		/* query eint number from device tree */
-		ret = of_property_read_u32_array(vowserv.node,
-						 "debounce",
-						 ints,
-						 ARRAY_SIZE(ints));
-		if (ret != 0) {
-			VOWDRV_DEBUG("%s(), no debounce node, ret=%d\n",
-				     __func__, ret);
-			return;
-		}
-
-		eint_num = ints[0];
-
-		if (enable == false)
-			eint_num = 0xFF;
-#if IS_ENABLED(CONFIG_MTK_TINYSYS_SCP_SUPPORT)
-		vow_ipi_buf[0] = enable;
-		vow_ipi_buf[1] = eint_num;
-		ret = vow_IPICmd_Send(AUDIO_IPI_PAYLOAD,
-				      AUDIO_IPI_MSG_BYPASS_ACK,
-				      IPIMSG_VOW_SET_SMART_DEVICE,
-				      sizeof(unsigned int) * 2, 0,
-				      (char *)&vow_ipi_buf[0]);
-		if (ret == 0) {
-			VOWDRV_DEBUG(
-			    "IPIMSG_VOW_SET_SMART_DEVICE ipi send error\n\r");
-		}
-#else
-	VOWDRV_DEBUG("%s(), vow: SCP no support\n\r", __func__);
-#endif
-	} else {
-		/* no node here */
-		VOWDRV_DEBUG("there is no node\n");
-	}
-}
-
-void VowDrv_SetSmartDevice_GPIO(bool enable)
-{
-	int ret = 0;
-
-	if (vowserv.node) {
-		if (enable == false) {
-			VOWDRV_DEBUG("VowDrv_SetSmartDev_gpio:OFF\n");
-			ret = pinctrl_select_state(vowserv.pinctrl,
-						   vowserv.pins_eint_off);
-			if (ret) {
-				/* pinctrl setting error */
-				VOWDRV_DEBUG(
-				"error, can not set gpio vow pins_eint_off\n");
-			}
-		} else {
-			VOWDRV_DEBUG("VowDrv_SetSmartDev_gpio:ON\n");
-			ret = pinctrl_select_state(vowserv.pinctrl,
-						   vowserv.pins_eint_on);
-			if (ret) {
-				/* pinctrl setting error */
-				VOWDRV_DEBUG(
-				"error, can not set gpio vow pins_eint_on\n");
-			}
-		}
-	} else {
-		/* no node here */
-		VOWDRV_DEBUG("there is no node\n");
-	}
-}
-
 static bool VowDrv_SetFlag(int type, unsigned int set)
 {
 	bool ret = false;
@@ -2195,11 +2115,6 @@ static bool VowDrv_SetFlag(int type, unsigned int set)
 	return ret;
 }
 
-void VowDrv_SetDmicLowPower(bool enable)
-{
-	VowDrv_SetFlag(VOW_FLAG_DMIC_LOWPOWER, enable);
-}
-
 static bool VowDrv_SetMtkifType(unsigned int type)
 {
 	bool ret = false;
@@ -2210,11 +2125,6 @@ static bool VowDrv_SetMtkifType(unsigned int type)
 	ret = VowDrv_SetFlag(VOW_FLAG_MTKIF_TYPE, type);
 
 	return ret;
-}
-
-void VowDrv_SetPeriodicEnable(bool enable)
-{
-	VowDrv_SetFlag(VOW_FLAG_PERIODIC_ENABLE, enable);
 }
 
 static ssize_t VowDrv_GetPhase1Debug(struct device *kobj,

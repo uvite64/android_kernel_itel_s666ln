@@ -143,37 +143,6 @@ void RingBuf_copyFromLinear(struct RingBuf *RingBuf1, const char *buf,
 }
 
 /**
- * copy ring buffer from RingBufs(source) to RingBuft(target)
- * @param RingBuft ring buffer copy to
- * @param RingBufs copy from copy from
- */
-void RingBuf_copyFromRingBufAll(struct RingBuf *RingBuft,
-				struct RingBuf *RingBufs)
-{
-	/* if not enough, assert */
-	/* ASSERT(RingBuf_getFreeSpace(RingBuft) >= */
-	/* RingBuf_getDataCount(RingBufs)); */
-	if (RingBuf_getFreeSpace(RingBuft) < RingBuf_getDataCount(RingBufs))
-		AUD_LOG_D(
-			"RingBuf_getFreeSpace(RingBuft) %d < RingBuf_getDataCount(RingBufs) %d\n",
-			RingBuf_getFreeSpace(RingBuft),
-			RingBuf_getDataCount(RingBufs));
-
-	if (RingBufs->pRead <= RingBufs->pWrite) {
-		RingBuf_copyFromLinear(RingBuft, RingBufs->pRead,
-				       RingBufs->pWrite - RingBufs->pRead);
-	} else {
-		RingBuf_copyFromLinear(RingBuft, RingBufs->pRead,
-				       RingBufs->pBufEnd - RingBufs->pRead);
-		RingBuf_copyFromLinear(RingBuft, RingBufs->pBufBase,
-				       RingBufs->pWrite - RingBufs->pBufBase);
-	}
-	RingBufs->pRead = RingBufs->pWrite;
-	Ringbuf_Check(RingBuft);
-	Ringbuf_Check(RingBufs);
-}
-
-/**
  * copy ring buffer from RingBufs(source) to RingBuft(target) with count
  * @param RingBuft ring buffer copy to
  * @param RingBufs copy from copy from

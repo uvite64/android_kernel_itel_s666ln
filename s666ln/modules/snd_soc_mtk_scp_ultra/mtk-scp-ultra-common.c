@@ -47,24 +47,6 @@ void set_ipi_recv_private(void *priv)
 		pr_debug("%s ipi_recv_private has been set\n", __func__);
 }
 
-void *ultra_get_ipi_recv_private(void)
-{
-	if (!ipi_recv_private)
-		pr_info("%s(), ipi_recv_private is NULL", __func__);
-
-	return ipi_recv_private;
-}
-
-void ultra_set_ipi_recv_private(void *priv)
-{
-	pr_debug("%s()\n", __func__);
-
-	if (!ipi_recv_private)
-		ipi_recv_private = priv;
-	else
-		pr_info("%s() has been set\n", __func__);
-}
-
 void set_afe_dl_irq_target(int scp_enable)
 {
 	struct mtk_base_afe *afe = get_afe_base();
