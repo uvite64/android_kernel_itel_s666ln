@@ -241,7 +241,7 @@ static void probe_android_rvh_rtmutex_prepare_setprio(void *ignore, struct task_
 	}
 }
 
-static void X6837_set_user_nice_body(struct task_struct *p, long *nice, bool *allowed)
+static void s666ln_set_user_nice_body(struct task_struct *p, long *nice, bool *allowed)
 {
 	struct task_turbo_t *turbo_data;
 
@@ -274,7 +274,7 @@ static void probe_android_rvh_set_user_nice(void *ignore, struct task_struct *p,
 {
 	bool allowed_unused;
 
-	X6837_set_user_nice_body(p, nice, &allowed_unused);
+	s666ln_set_user_nice_body(p, nice, &allowed_unused);
 }
 
 static void probe_android_rvh_setscheduler(void *ignore, struct task_struct *p)
@@ -1186,7 +1186,7 @@ static void remove_turbo_list(struct task_struct *p)
 	spin_unlock(&TURBO_SPIN_LOCK);
 }
 
-static void X6837_cgroup_set_task_body(int ret, struct task_struct *p)
+static void s666ln_cgroup_set_task_body(int ret, struct task_struct *p)
 {
 	struct task_turbo_t *turbo_data;
 
@@ -1207,7 +1207,7 @@ static void X6837_cgroup_set_task_body(int ret, struct task_struct *p)
 static void probe_android_vh_cgroup_set_task(void *ignore, int ret, struct cgroup *cgrp,
 					     struct task_struct *p, bool threadgroup)
 {
-	X6837_cgroup_set_task_body(ret, p);
+	s666ln_cgroup_set_task_body(ret, p);
 }
 
 static void probe_android_vh_syscall_prctl_finished(void *ignore, int option, struct task_struct *p)
