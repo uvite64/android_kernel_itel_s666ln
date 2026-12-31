@@ -2797,6 +2797,7 @@ static void tiktap_work_routine(struct work_struct *work)
 	unsigned char glb_state_val = 0;
 	unsigned int write_start;
 	unsigned int buf_cnt = 0;
+	int length;
 
 	mutex_lock(&aw_haptic->lock);
 	aw_haptic->tiktap_stop_flag = false;
@@ -2846,12 +2847,18 @@ static void tiktap_work_routine(struct work_struct *work)
 			aw_info("buf_cnt = %u, bit = %u, length = %d!",
 				buf_cnt, tiktap_buf->bit, tiktap_buf->length);
 
-			aw_haptic->func->set_rtp_data(aw_haptic, tiktap_buf->data, tiktap_buf->length);
+			/* user space can change the slot at any time */
+			length = READ_ONCE(tiktap_buf->length);
+			if (length <= 0 || length > sizeof(tiktap_buf->data)) {
+				aw_err("invalid tiktap length %d", length);
+				break;
+			}
+			aw_haptic->func->set_rtp_data(aw_haptic, tiktap_buf->data, length);
 			tiktap_buf->status = MMAP_BUF_DATA_FINISHED;
 
-			tiktap_buf = tiktap_buf->kernel_next;
 			write_start = tiktap_get_sys_msecs();
 			buf_cnt++;
+			tiktap_buf = &aw_haptic->start_buf[buf_cnt % AW_TIKTAP_MMAP_BUF_SUM];
 		} else {
 			mdelay(1);
 		}
@@ -2866,10 +2873,8 @@ static void tiktap_clean_buf(struct aw_haptic *aw_haptic, int status)
 	struct mmap_buf_format *tiktap_buf = aw_haptic->start_buf;
 	int i = 0;
 
-	for (i = 0; i < AW_TIKTAP_MMAP_BUF_SUM; i++) {
-		tiktap_buf->status = status;
-		tiktap_buf = tiktap_buf->kernel_next;
-	}
+	for (i = 0; i < AW_TIKTAP_MMAP_BUF_SUM; i++)
+		tiktap_buf[i].status = status;
 }
 
 static long tiktap_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
