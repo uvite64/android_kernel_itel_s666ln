@@ -472,15 +472,6 @@ static ssize_t fastdvfs_mode_store(struct kobject *kobj,
 static KOBJ_ATTR_RW(fastdvfs_mode);
 
 //-----------------------------------------------------------------------------
-static struct notifier_block ged_fb_notifier;
-
-static int ged_fb_notifier_callback(struct notifier_block *self,
-	unsigned long event, void *data)
-{
-	/* fbdev no longer reports blank events; the display driver does. */
-	return 0;
-}
-
 struct ged_event_change_entry_t {
 	ged_event_change_fp callback;
 	void *private_data;
@@ -944,10 +935,6 @@ GED_ERROR ged_hal_init(void)
 		GED_LOGE("Failed to create dvfs_workload_mode entry!\n");
 		goto ERROR;
 	}
-
-	ged_fb_notifier.notifier_call = ged_fb_notifier_callback;
-	if (fb_register_client(&ged_fb_notifier))
-		GED_LOGE("Register fb_notifier fail!\n");
 
 	err = ged_sysfs_create_file(hal_kobj, &kobj_attr_fastdvfs_mode);
 	if (unlikely(err != GED_OK))
