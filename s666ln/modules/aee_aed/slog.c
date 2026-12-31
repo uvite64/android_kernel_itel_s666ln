@@ -208,7 +208,7 @@ static const struct proc_ops name ## _proc_fops = {             	 \
 
 PROC_FOPS_RW(slog_threshold);
 
-int slog_procfs_init(void)
+static int slog_procfs_init(void)
 {
 	int i = 0;
 

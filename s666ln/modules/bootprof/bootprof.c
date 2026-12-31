@@ -184,7 +184,7 @@ static void bootprof_bootloader(void)
 	}
 }
 
-void bootprof_initcall(initcall_t fn, unsigned long long ts)
+static void bootprof_initcall(initcall_t fn, unsigned long long ts)
 {
 	/* log more than threshold initcalls */
 	unsigned long msec_rem;

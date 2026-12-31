@@ -909,7 +909,7 @@ int __init mrdump_mini_init(const struct mrdump_params *mparams)
 	return 0;
 }
 
-int mini_rdump_reserve_memory(struct reserved_mem *rmem)
+static int mini_rdump_reserve_memory(struct reserved_mem *rmem)
 {
 	pr_info("[memblock]%s: 0x%llx - 0x%llx (0x%llx)\n",
 		"mediatek,minirdump",

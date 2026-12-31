@@ -148,7 +148,7 @@ static void reset_hang_info(void)
 	Hang_first_done = false;
 }
 
-int add_white_list(char *name)
+static int add_white_list(char *name)
 {
 	struct name_list *new_thread;
 	struct name_list *pList;
@@ -261,7 +261,7 @@ static int compare_cmdline(void)
 	return 0;
 }
 
-int del_white_list(char *name)
+static int del_white_list(char *name)
 {
 	struct name_list *pList;
 	struct name_list *pList_old;
@@ -795,7 +795,7 @@ static void dump_mem_info(void)
 }
 #endif
 
-void trigger_hang_db(void)
+static void trigger_hang_db(void)
 {
 	pr_notice("[Hang_Detect] we  triger DB.\n");
 
@@ -858,7 +858,7 @@ static unsigned long nsec_low(unsigned long long nsec)
 	return do_div(nsec, 1000000);
 }
 
-void store_task_info(struct task_struct *p)
+static void store_task_info(struct task_struct *p)
 {
 	log_hang_info("%-15.15s %c ", p->comm, task_state_to_char(p));
 	log_hang_info("%lld.%06ld %d %lu %lu 0x%x 0x%lx %d %d %d ",
@@ -874,7 +874,7 @@ void store_task_info(struct task_struct *p)
 	log_hang_info("\n");
 }
 
-void show_thread_info(struct task_struct *p, bool dump_bt)
+static void show_thread_info(struct task_struct *p, bool dump_bt)
 {
 	log_hang_info("%-15.15s %c ", p->comm, task_state_to_char(p));
 	hang_log("%-15.15s %c ", p->comm, task_state_to_char(p));
@@ -1677,7 +1677,7 @@ static int hang_detect_dump_thread(void *arg)
 	return 0;
 }
 
-void wake_up_dump(void)
+static void wake_up_dump(void)
 {
 	dump_bt_done = 0;
 	wake_up_interruptible(&dump_bt_start_wait);
@@ -1873,7 +1873,7 @@ void monitor_hang_kick(int lParam)
 	reset_hang_info();
 }
 
-int hang_detect_init(void)
+static int hang_detect_init(void)
 {
 
 	struct task_struct *hd_thread;

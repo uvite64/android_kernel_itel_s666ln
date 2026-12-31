@@ -39,7 +39,7 @@ static inline void set_logtoomuch_disable(void)
 {
 }
 
-bool get_logtoomuch_status(void)
+static inline bool get_logtoomuch_status(void)
 {
 	return false;
 }

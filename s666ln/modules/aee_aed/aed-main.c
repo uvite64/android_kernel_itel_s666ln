@@ -84,7 +84,7 @@ static int kernelapi_num;
  * DEBUG UTILITIES
  *****************************************************************************/
 
-void msg_show(const char *prefix, struct AE_Msg *msg)
+static void msg_show(const char *prefix, struct AE_Msg *msg)
 {
 	const char *cmd_type;
 	const char *cmd_id;
