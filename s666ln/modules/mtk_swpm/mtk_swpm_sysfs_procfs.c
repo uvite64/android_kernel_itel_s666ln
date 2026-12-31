@@ -147,15 +147,6 @@ int mtk_swpm_proc_root_get(void)
 	return ret;
 }
 
-int mtk_swpm_proc_root_put(void)
-{
-	if (!IS_MTK_SWPM_SYS_HANDLE_VALID(&mtk_swpm_proc_root)) {
-		proc_remove((struct proc_dir_entry *)
-			     mtk_swpm_proc_root._current);
-		mtk_swpm_proc_root._current = NULL;
-	}
-	return 0;
-}
 #endif
 
 int mtk_swpm_sysfs_entry_create_plat(const char *name,
