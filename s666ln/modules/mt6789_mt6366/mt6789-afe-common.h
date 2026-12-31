@@ -1,0 +1,1 @@
+../snd_soc_mt6789_afe/mt6789-afe-common.h
