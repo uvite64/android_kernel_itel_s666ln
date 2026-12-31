@@ -177,13 +177,13 @@ int mtk_ipi_device_register(struct mtk_ipi_device *ipidev,
 			return IPI_RPMSG_ERR;
 		}
 		ipi_chan_table[index].rpchan = mtk_rpchan;
-		pr_debug("X6837-IPI: idx=%d pre-ept rpdev=%p ops=%p mchan=%p\n",
+		pr_debug("s666ln-IPI: idx=%d pre-ept rpdev=%p ops=%p mchan=%p\n",
 			index, &mtk_rpdev->rpdev, mtk_rpdev->rpdev.ops,
 			mtk_rpchan);
 		ipi_chan_table[index].ept =
 			rpmsg_create_ept(&(mtk_rpdev->rpdev),
 					NULL, mtk_rpchan, mtk_rpchan->info);
-		pr_debug("X6837-IPI: idx=%d post-ept ept=%p\n",
+		pr_debug("s666ln-IPI: idx=%d post-ept ept=%p\n",
 			index, ipi_chan_table[index].ept);
 		if (!ipi_chan_table[index].ept)
 			return -EINVAL;
