@@ -1,0 +1,1 @@
+../../../../../mt6375/mtk_smartcharging.h

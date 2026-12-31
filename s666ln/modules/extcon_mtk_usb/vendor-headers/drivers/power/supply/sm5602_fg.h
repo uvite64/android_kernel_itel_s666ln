@@ -1,0 +1,1 @@
+../../../../../mtk_charger_algorithm_class/sm5602_fg.h
