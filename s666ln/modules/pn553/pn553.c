@@ -398,8 +398,9 @@ static void release_ese_lock(struct pn553_dev *pn)
 static void secure_timer_work_fn(struct work_struct *work)
 {
 	struct pn553_dev *pn = container_of(work, struct pn553_dev, secure_timer_work);
+	bool locked;
 
-	get_ese_lock(pn, MAX_ESE_ACCESS_TIME_OUT_MS);
+	locked = !get_ese_lock(pn, MAX_ESE_ACCESS_TIME_OUT_MS);
 	mutex_lock(&pn->p61_state_mutex);
 	p61_update_access_state(pn, P61_STATE_SECURE_MODE, false);
 	if ((pn->p61_state & (P61_STATE_SPI | P61_STATE_SPI_PRIO)) == 0) {
@@ -410,7 +411,8 @@ static void secure_timer_work_fn(struct work_struct *work)
 	}
 	pn->secure_timer_cnt = 0;
 	mutex_unlock(&pn->p61_state_mutex);
-	release_ese_lock(pn);
+	if (locked)
+		release_ese_lock(pn);
 }
 
 static void secure_timer_cb(struct timer_list *t)
