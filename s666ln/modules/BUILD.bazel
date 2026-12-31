@@ -106,6 +106,35 @@ ddk_module(
 )
 
 ddk_module(
+    name = "archcounter_timesync",
+    srcs = [
+        "archcounter_timesync/archcounter_timesync.c",
+    ],
+    out = "archcounter_timesync.ko",
+    hdrs = glob(["archcounter_timesync/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "archcounter_timesync",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "atf_logger",
+    srcs = [
+        "atf_logger/tfa_debug.c",
+        "atf_logger/atf_log.c",
+    ],
+    out = "atf_logger.ko",
+    hdrs = glob(["atf_logger/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "atf_logger",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "blocktag",
     srcs = [
         "blocktag/blocktag-core.c",
@@ -469,6 +498,67 @@ ddk_module(
 )
 
 ddk_module(
+    name = "dbgtop_drm",
+    srcs = [
+        "dbgtop_drm/dbgtop_drm.c",
+    ],
+    out = "dbgtop_drm.ko",
+    hdrs = glob(["dbgtop_drm/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "dbgtop_drm",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "device_apc_common",
+    srcs = [
+        "device_apc_common/devapc-mtk-multi-ao.c",
+    ],
+    out = "device_apc_common.ko",
+    hdrs = glob(["device_apc_common/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "device_apc_common",
+        "include/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "device_apc_mt6789",
+    srcs = [
+        "device_apc_mt6789/devapc-mt6789.c",
+    ],
+    out = "device_apc_mt6789.ko",
+    hdrs = glob(["device_apc_mt6789/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "device_apc_mt6789",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":device_apc_common",
+    ],
+)
+
+ddk_module(
+    name = "devmpu",
+    srcs = [
+        "devmpu/devmpu.c",
+    ],
+    out = "devmpu.ko",
+    hdrs = glob(["devmpu/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "devmpu",
+        "include/include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "emi",
     srcs = [
         "emi/emi-cen.c",
@@ -778,6 +868,25 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mt6789_dcm",
+    srcs = [
+        "mt6789_dcm/mt6789_dcm_internal.c",
+        "mt6789_dcm/mt6789_dcm_autogen.c",
+    ],
+    out = "mt6789_dcm.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mt6789_dcm",
+        "include/include/linux/soc/mediatek",
+        "include/drivers/misc/mediatek/dcm/include",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dcm",
+    ],
+)
+
+ddk_module(
     name = "mt6375",
     srcs = [
         "mt6375/mt6375_main.c",
@@ -825,6 +934,20 @@ ddk_module(
     kernel_build = "//common/s666ln:s666ln",
     includes = [
         "include",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "mtk_dcm",
+    srcs = [
+        "mtk_dcm/mtk_dcm.c",
+    ],
+    out = "mtk_dcm.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_dcm",
+        "include/drivers/misc/mediatek/dcm/include",
     ],
     deps = [":s666ln_headers"],
 )
@@ -1391,6 +1514,20 @@ ddk_module(
 )
 
 ddk_module(
+    name = "mtk_wdt",
+    srcs = [
+        "mtk_wdt/mtk_wdt.c",
+    ],
+    out = "mtk_wdt.ko",
+    hdrs = glob(["mtk_wdt/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "mtk_wdt",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "nvmem_mt635x_efuse",
     srcs = [
         "nvmem_mt635x_efuse/mt635x-efuse.c",
@@ -1484,6 +1621,19 @@ ddk_module(
 )
 
 ddk_module(
+    name = "reboot_mode",
+    srcs = [
+        "reboot_mode/reboot_mode.c",
+    ],
+    out = "reboot_mode.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "reboot_mode",
+    ],
+    deps = [":s666ln_headers"],
+)
+
+ddk_module(
     name = "rpmb",
     srcs = [
         "rpmb/rpmb.c",
@@ -1571,6 +1721,22 @@ ddk_module(
         "CONFIG_MTK_HANG_DETECT=1",
     ],
     deps = [":s666ln_headers"],
+)
+
+ddk_module(
+    name = "syscon_reboot_mode",
+    srcs = [
+        "syscon_reboot_mode/syscon_reboot_mode.c",
+    ],
+    out = "syscon_reboot_mode.ko",
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "syscon_reboot_mode",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":reboot_mode",
+    ],
 )
 
 ddk_module(
@@ -1744,6 +1910,8 @@ kernel_module_group(
         ":aee_aed",
         ":aee_hangdet",
         ":aee_rs",
+        ":archcounter_timesync",
+        ":atf_logger",
         ":blocktag",
         ":bootprof",
         ":charger_class",
@@ -1765,6 +1933,10 @@ kernel_module_group(
         ":clk_mt6789_vcodec",
         ":clkbuf",
         ":cqhci",
+        ":dbgtop_drm",
+        ":device_apc_common",
+        ":device_apc_mt6789",
+        ":devmpu",
         ":emi",
         ":mtk_cqdma",
         ":pinctrl_mtk_common_v2_debug",
@@ -1783,7 +1955,9 @@ kernel_module_group(
         ":mt63xx_debug",
         ":mt63xx_oc_debug",
         ":mt6577_auxadc",
+        ":mt6789_dcm",
         ":mtk_boot_common",
+        ":mtk_dcm",
         ":mtk_dramc",
         ":mtk_dvfsrc",
         ":mtk_dvfsrc_devfreq",
@@ -1813,17 +1987,20 @@ kernel_module_group(
         ":mtk_spmi_pmic",
         ":mtk_tinysys_ipi",
         ":mtk_uart_apdma",
+        ":mtk_wdt",
         ":nvmem_mt635x_efuse",
         ":nvmem_mtk_devinfo",
         ":pd_chk_mt6789",
         ":pidmap",
         ":pmic_lbat_service",
         ":pmic_lvsys_notify",
+        ":reboot_mode",
         ":rpmb",
         ":rpmb_mtk",
         ":rt5133_regulator",
         ":rtc_mt6397",
         ":spmi_mtk_pmif",
+        ":syscon_reboot_mode",
         ":tinysys_scmi",
         ":ufs_mtk_rpmb",
     ],
