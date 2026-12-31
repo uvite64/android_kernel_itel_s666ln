@@ -65,15 +65,6 @@ int dcm_topckg(int on)
 	return 0;
 }
 
-void dcm_infracfg_ao_emi_indiv(int on)
-{
-}
-
-int dcm_infra_preset(int on)
-{
-	return 0;
-}
-
 int dcm_infra(int on)
 {
 	dcm_infracfg_ao_aximem_bus_dcm(on);
@@ -169,16 +160,6 @@ int dcm_mcusys(int on)
 	return 0;
 }
 
-int dcm_mcusys_preset(int on)
-{
-	return 0;
-}
-
-int dcm_big_core_preset(void)
-{
-	return 0;
-}
-
 int dcm_big_core(int on)
 {
 	// TODO: Modify the value of BIG_CORE_DCM_TYPE
@@ -187,11 +168,6 @@ int dcm_big_core(int on)
 		dcm_smc_call_control(on, BIG_CORE_DCM_TYPE);
 	}
 
-	return 0;
-}
-
-int dcm_stall_preset(int on)
-{
 	return 0;
 }
 
@@ -233,16 +209,6 @@ int dcm_emi(int on)
 }
 
 int dcm_lpdma(int on)
-{
-	return 0;
-}
-
-int dcm_pwrap(int on)
-{
-	return 0;
-}
-
-int dcm_mcsi_preset(int on)
 {
 	return 0;
 }
@@ -582,11 +548,6 @@ int mt_dcm_dts_map(void)
 }
 #endif /* #if IS_ENABLED(CONFIG_PM) */
 
-
-void dcm_pre_init(void)
-{
-	dcm_pr_info("weak function of %s\n", __func__);
-}
 
 static int dcm_smc_call_control(int onoff, unsigned int mask)
 {
