@@ -165,7 +165,7 @@ static enum IMGSENSOR_RETURN mclk_set(
 
 		if (ppinctrl_state != NULL && !IS_ERR(ppinctrl_state)) {
 			pinctrl_select_state(pinst->ppinctrl, ppinctrl_state);
-			pr_debug("X6837-CAM-PWR: mclk_set OK sensor_idx=%d pin=%d state=%d drive_current=%d\n",
+			pr_debug("s666ln-CAM-PWR: mclk_set OK sensor_idx=%d pin=%d state=%d drive_current=%d\n",
 				sensor_idx_uint, pin, pin_state,
 				pinst->drive_current[sensor_idx_uint]);
 		} else {
@@ -175,7 +175,7 @@ static enum IMGSENSOR_RETURN mclk_set(
 				pin,
 				pin_state,
 				pinst->drive_current[sensor_idx_uint]);
-			pr_debug("X6837-CAM-PWR: mclk_set NULL-state sensor_idx=%d pin=%d state=%d\n",
+			pr_debug("s666ln-CAM-PWR: mclk_set NULL-state sensor_idx=%d pin=%d state=%d\n",
 				sensor_idx_uint, pin, pin_state);
 		}
 

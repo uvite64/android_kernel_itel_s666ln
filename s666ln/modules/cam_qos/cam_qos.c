@@ -812,7 +812,7 @@ void mtk_pmqos_clr(enum ISP_IRQ_TYPE_ENUM module)
 }
 
 
-static struct dev_pm_opp *X6837_opp_by_volt(struct device *dev, long u_volt)
+static struct dev_pm_opp *s666ln_opp_by_volt(struct device *dev, long u_volt)
 {
 	struct dev_pm_opp *opp;
 	unsigned long freq = 0, best = 0;
@@ -839,7 +839,7 @@ unsigned int mtk_dfs_get_cur_freq(void)
 	unsigned long freq = 0;
 	int volt = regulator_get_voltage(mmdvfsRegulator);
 	struct dev_pm_opp *opp =
-		X6837_opp_by_volt(mmdvfsDev, volt);
+		s666ln_opp_by_volt(mmdvfsDev, volt);
 
 	if (IS_ERR(opp))
 		LOG_NOTICE("Error get current freq fail\n");

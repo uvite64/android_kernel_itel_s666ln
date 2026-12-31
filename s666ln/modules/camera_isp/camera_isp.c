@@ -5746,7 +5746,7 @@ EXIT:
 	return Ret;
 }
 
-#if defined(CONFIG_COMPAT) && !defined(X6837_NO_COMPAT_IOCTL)
+#if defined(CONFIG_COMPAT) && !defined(S666LN_NO_COMPAT_IOCTL)
 
 /*******************************************************************************
  *
@@ -6461,7 +6461,7 @@ static const struct file_operations IspFileOper = {
 	/* .flush       = mt_isp_flush, */
 	.mmap = ISP_mmap,
 	.unlocked_ioctl = ISP_ioctl,
-#if defined(CONFIG_COMPAT) && !defined(X6837_NO_COMPAT_IOCTL)
+#if defined(CONFIG_COMPAT) && !defined(S666LN_NO_COMPAT_IOCTL)
 	.compat_ioctl = ISP_ioctl_compat,
 #endif
 };

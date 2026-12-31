@@ -171,12 +171,12 @@ static enum IMGSENSOR_RETURN gpio_set(
 			pinctrl_select_state(pgpio->ppinctrl, ppinctrl_state);
 		if (shared_avdd)
 			rs4_fs1599_camera_avdd_end();
-		pr_debug("X6837-CAM-PWR: gpio_set OK sensor_idx=%d pin=%d state=%d\n",
+		pr_debug("s666ln-CAM-PWR: gpio_set OK sensor_idx=%d pin=%d state=%d\n",
 			sensor_idx_uint, pin, pin_state);
 	} else {
 		PK_DBG("%s : pinctrl err, PinIdx %d, Val %d\n",
 			__func__, pin, pin_state);
-		pr_debug("X6837-CAM-PWR: gpio_set NULL-state sensor_idx=%d pin=%d state=%d (pinctrl_lookup_state failed in gpio_init -- no matching cam%%d_<name> pinctrl state)\n",
+		pr_debug("s666ln-CAM-PWR: gpio_set NULL-state sensor_idx=%d pin=%d state=%d (pinctrl_lookup_state failed in gpio_init -- no matching cam%%d_<name> pinctrl state)\n",
 			sensor_idx_uint, pin, pin_state);
 	}
 

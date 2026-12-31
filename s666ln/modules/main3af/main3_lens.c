@@ -613,16 +613,16 @@ static int AF_i2c_probe(struct i2c_client *client)
 	return 0;
 }
 
-static bool X6837_af_i2c_added;
+static bool s666ln_af_i2c_added;
 static int AF_probe(struct platform_device *pdev)
 {
 	int ret;
 
-	if (X6837_af_i2c_added)
+	if (s666ln_af_i2c_added)
 		return 0;
 	ret = i2c_add_driver(&AF_i2c_driver);
 	if (!ret)
-		X6837_af_i2c_added = true;
+		s666ln_af_i2c_added = true;
 	return ret;
 }
 
