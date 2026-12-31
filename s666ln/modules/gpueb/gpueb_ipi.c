@@ -249,7 +249,7 @@ static int gpueb_ipi_table_init(struct platform_device *pdev)
 	return true;
 }
 
-void gpueb_mbox_setup_pin_table(unsigned int mbox)
+static void gpueb_mbox_setup_pin_table(unsigned int mbox)
 {
 	unsigned int i;
 	int last_ofs = 0;
@@ -274,7 +274,7 @@ void gpueb_mbox_setup_pin_table(unsigned int mbox)
 	return;
 }
 
-void gpueb_plat_ipi_timeout_cb(int ipi_id)
+static void gpueb_plat_ipi_timeout_cb(int ipi_id)
 {
 	gpueb_pr_debug("Error: possible error IPI %d\n", ipi_id);
 

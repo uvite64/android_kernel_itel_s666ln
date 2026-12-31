@@ -747,7 +747,7 @@ static const struct proc_ops fastdvfs_proc_fops = {
 	.proc_write = fastdvfs_proc_write,
 };
 
-void ged_fastdvfs_systrace(void)
+static void ged_fastdvfs_systrace(void)
 {
 	DVFS_trace_counter("(FDVFS)Curr GPU freq",
 		(long long)mtk_gpueb_sysram_read(SYSRAM_GPU_CURR_FREQ));
@@ -790,7 +790,7 @@ void ged_fastdvfs_systrace(void)
 
 
 
-enum hrtimer_restart ged_fdvfs_debug_cb(struct hrtimer *timer)
+static enum hrtimer_restart ged_fdvfs_debug_cb(struct hrtimer *timer)
 {
 	if (g_is_fulltrace_enable == 1) {
 		ged_fastdvfs_systrace();

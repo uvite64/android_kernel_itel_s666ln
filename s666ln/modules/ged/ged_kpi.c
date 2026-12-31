@@ -354,7 +354,7 @@ EXPORT_SYMBOL(ged_kpi_trigger_fb_dvfs_fp);
 /* ------------------------------------------------------------------- */
 int (*ged_kpi_check_if_fallback_mode_fp)(void);
 
-int ged_kpi_check_if_fallback_mode(void)
+static int ged_kpi_check_if_fallback_mode(void)
 {
 	if (ged_kpi_check_if_fallback_mode_fp)
 		return ged_kpi_check_if_fallback_mode_fp();
@@ -2005,7 +2005,7 @@ unsigned int ged_kpi_get_fw_idle(void)
 	return g_is_idle_fw_enable;
 }
 /* ------------------------------------------------------------------- */
-void ged_dfrc_fps_limit_cb(unsigned int target_fps)
+static void ged_dfrc_fps_limit_cb(unsigned int target_fps)
 {
 	g_target_fps_default =
 		(target_fps > 0 && target_fps <= GED_KPI_FPS_LIMIT) ?

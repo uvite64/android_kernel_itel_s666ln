@@ -159,7 +159,7 @@ unsigned int pre_freq, cur_freq;
 static int is_fb_dvfs_triggered;
 static int is_fallback_mode_triggered;
 
-void ged_dvfs_last_and_target_cb(int t_gpu_target, int boost_accum_gpu)
+static void ged_dvfs_last_and_target_cb(int t_gpu_target, int boost_accum_gpu)
 {
 	g_ui32TargetPeriod_us = t_gpu_target;
 	g_ui32BoostValue = boost_accum_gpu;
@@ -361,7 +361,7 @@ unsigned long ged_dvfs_get_last_commit_idx(void)
 }
 EXPORT_SYMBOL(ged_dvfs_get_last_commit_idx);
 
-bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
+static bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
 	unsigned long ui32NewFreq, GED_DVFS_COMMIT_TYPE eCommitType)
 {
 	int bCommited = false;
@@ -466,7 +466,7 @@ bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
 	return bCommited;
 }
 
-unsigned long get_ns_period_from_fps(unsigned int ui32Fps)
+static unsigned long get_ns_period_from_fps(unsigned int ui32Fps)
 {
 	return 1000000/ui32Fps;
 }
@@ -1880,7 +1880,7 @@ static unsigned int ged_get_fastdvfs_mode(void)
 }
 
 /* Need spinlocked */
-void ged_dvfs_save_loading_page(void)
+static void ged_dvfs_save_loading_page(void)
 {
 	gL_ulCalResetTS_us = g_ulCalResetTS_us;
 	gL_ulPreCalResetTS_us = g_ulPreCalResetTS_us;

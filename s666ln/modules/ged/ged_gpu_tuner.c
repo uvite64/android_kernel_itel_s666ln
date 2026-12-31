@@ -58,7 +58,7 @@ static GED_ERROR _translateCmdToFeature(
 	return ret;
 }
 
-int _tokenizer(
+static int _tokenizer(
 		char *src,
 		int len,
 		int *index,

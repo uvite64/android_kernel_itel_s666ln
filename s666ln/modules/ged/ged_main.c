@@ -536,7 +536,7 @@ unsigned int ged_is_fdvfs_support(void)
 EXPORT_SYMBOL(ged_is_fdvfs_support);
 
 
-GED_ERROR check_eb_config(void)
+static GED_ERROR check_eb_config(void)
 {
 	struct device_node *gpueb_node, *fdvfs_node;
 	int ret = GED_OK, ret_temp;
@@ -580,7 +580,7 @@ GED_ERROR check_eb_config(void)
 	return ret;
 }
 
-GED_ERROR check_afs_config(void)
+static GED_ERROR check_afs_config(void)
 {
 	struct device_node *gpu_afs_node;
 	int ret = GED_OK;
