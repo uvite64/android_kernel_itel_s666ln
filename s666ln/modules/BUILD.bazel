@@ -2267,6 +2267,27 @@ ddk_module(
 )
 
 ddk_module(
+    name = "spi_mt65xx",
+    srcs = [
+        "spi_mt65xx/spi_mt65xx.c",
+    ],
+    out = "spi_mt65xx.ko",
+    hdrs = glob(["spi_mt65xx/**/*.h"]),
+    kernel_build = "//common/s666ln:s666ln",
+    includes = [
+        "include",
+        "spi_mt65xx",
+    ],
+    local_defines = [
+        "CONFIG_SPI_FSL_SPI=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":tkcore",
+    ],
+)
+
+ddk_module(
     name = "spmi_mtk_pmif",
     srcs = [
         "spmi_mtk_pmif/spmi-mtk-pmif-core.c",
@@ -2824,6 +2845,7 @@ kernel_module_group(
         ":rtc_mt6397",
         ":scp",
         ":sec_rng",
+        ":spi_mt65xx",
         ":spmi_mtk_pmif",
         ":spmtwam",
         ":sspm_v3",
