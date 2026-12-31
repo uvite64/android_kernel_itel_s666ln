@@ -2066,12 +2066,15 @@ static void scp_recovery_init(void)
 	/* init reset by cmd flag */
 	scp_reset_by_cmd = 0;
 
-	scp_regdump_virt = ioremap(
+	/* only the non-secure dump reads the registers through this mapping */
+	if (!scpreg.secure_dump) {
+		scp_regdump_virt = ioremap(
+				scp_region_info_copy.regdump_start,
+				scp_region_info_copy.regdump_size);
+		pr_debug("[SCP] scp_regdump_virt map: 0x%x + 0x%x\n",
 			scp_region_info_copy.regdump_start,
 			scp_region_info_copy.regdump_size);
-	pr_debug("[SCP] scp_regdump_virt map: 0x%x + 0x%x\n",
-		scp_region_info_copy.regdump_start,
-		scp_region_info_copy.regdump_size);
+	}
 
 	if ((int)(scp_region_info_copy.ap_dram_size) > 0) {
 		/*if l1c enable, map it (include backup) */
