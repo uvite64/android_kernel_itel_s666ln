@@ -2578,12 +2578,12 @@ static int rpmb_open(struct inode *pinode, struct file *pfile)
 }
 
 #if IS_ENABLED(CONFIG_SCSI_UFS_MEDIATEK)
-#define X6837_TK_RPMB_IOCTL_WRITE_DATA 10
-#define X6837_TK_RPMB_IOCTL_READ_DATA  11
-#define X6837_TK_RPMB_IOCTL_GET_WC     12
-#define X6837_TK_RPMB_MAX_BLKS         64
+#define S666LN_TK_RPMB_IOCTL_WRITE_DATA 10
+#define S666LN_TK_RPMB_IOCTL_READ_DATA  11
+#define S666LN_TK_RPMB_IOCTL_GET_WC     12
+#define S666LN_TK_RPMB_MAX_BLKS         64
 
-struct X6837_tk_rpmb_arg {
+struct s666ln_tk_rpmb_arg {
 	u32 blk_cnt;
 	u32 pad;
 	u64 buf;	/* u8 __user * */
@@ -2591,7 +2591,7 @@ struct X6837_tk_rpmb_arg {
 
 static long rpmb_ioctl_tk_frames(unsigned int cmd, unsigned long arg)
 {
-	struct X6837_tk_rpmb_arg a;
+	struct s666ln_tk_rpmb_arg a;
 	u8 *frames;
 	u32 n;
 	size_t sz;
@@ -2601,9 +2601,9 @@ static long rpmb_ioctl_tk_frames(unsigned int cmd, unsigned long arg)
 	if (copy_from_user(&a, (void __user *)arg, sizeof(a)))
 		return -EFAULT;
 	n = a.blk_cnt;
-	if (n == 0 || n > X6837_TK_RPMB_MAX_BLKS || !a.buf)
+	if (n == 0 || n > S666LN_TK_RPMB_MAX_BLKS || !a.buf)
 		return -EINVAL;
-	if (cmd != X6837_TK_RPMB_IOCTL_READ_DATA && n != 1)
+	if (cmd != S666LN_TK_RPMB_IOCTL_READ_DATA && n != 1)
 		return -EINVAL;
 	sz = (size_t)n * RPMB_SZ_FRAME;
 	frames = kzalloc(sz, GFP_KERNEL);
@@ -2625,19 +2625,19 @@ static long rpmb_ioctl_tk_frames(unsigned int cmd, unsigned long arg)
 	 * is read.
 	 */
 	switch (cmd) {
-	case X6837_TK_RPMB_IOCTL_GET_WC:
+	case S666LN_TK_RPMB_IOCTL_GET_WC:
 		if (type != RPMB_GET_WRITE_COUNTER)
 			MSG(ERR, "%s: ioctl 12 with req_resp 0x%x\n", __func__, type);
 		ret = ufs_mtk_rpmb_xfer(frames, RPMB_SZ_FRAME, frames, RPMB_SZ_FRAME);
 		break;
-	case X6837_TK_RPMB_IOCTL_READ_DATA:
+	case S666LN_TK_RPMB_IOCTL_READ_DATA:
 		if (type != RPMB_READ_DATA)
 			MSG(ERR, "%s: ioctl 11 with req_resp 0x%x\n", __func__, type);
 		/* UFS requires block_count in a read request; the TEE (as for eMMC) leaves it 0 */
 		((struct rpmb_frame *)frames)->block_count = cpu_to_be16((u16)n);
 		ret = ufs_mtk_rpmb_xfer(frames, RPMB_SZ_FRAME, frames, sz);
 		break;
-	case X6837_TK_RPMB_IOCTL_WRITE_DATA:
+	case S666LN_TK_RPMB_IOCTL_WRITE_DATA:
 		if (type != RPMB_WRITE_DATA)
 			MSG(ERR, "%s: ioctl 10 with req_resp 0x%x\n", __func__, type);
 		ret = ufs_mtk_rpmb_xfer(frames, RPMB_SZ_FRAME, frames, RPMB_SZ_FRAME);
@@ -2666,8 +2666,8 @@ static long rpmb_ioctl_ufs(struct file *pfile, unsigned int cmd, unsigned long a
 		return rpmb_ioctl_get_reliable_wr_count(arg);
 	if (cmd == MTK_RPMB_MMC_IOC_CMD)
 		return rpmb_ioctl_mmc_send_ext_csd(arg);
-	if (cmd == X6837_TK_RPMB_IOCTL_WRITE_DATA || cmd == X6837_TK_RPMB_IOCTL_READ_DATA ||
-	    cmd == X6837_TK_RPMB_IOCTL_GET_WC)
+	if (cmd == S666LN_TK_RPMB_IOCTL_WRITE_DATA || cmd == S666LN_TK_RPMB_IOCTL_READ_DATA ||
+	    cmd == S666LN_TK_RPMB_IOCTL_GET_WC)
 		return rpmb_ioctl_tk_frames(cmd, arg);
 
 	n = copy_from_user(&param, (void *)arg, sizeof(param));

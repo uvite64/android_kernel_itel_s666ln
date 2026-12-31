@@ -209,4 +209,4 @@ static void __exit ufs_mtk_rpmb_exit(void)
 module_init(ufs_mtk_rpmb_init);
 module_exit(ufs_mtk_rpmb_exit);
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("X6837 UFS RPMB glue for MediaTek (kernel 6.1)");
+MODULE_DESCRIPTION("s666ln UFS RPMB glue for MediaTek (kernel 6.1)");
