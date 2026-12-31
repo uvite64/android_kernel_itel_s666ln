@@ -160,12 +160,12 @@ static void pmic_irq_sync_unlock(struct irq_data *data)
 	mutex_unlock(&chip->irqlock);
 }
 
-static struct mt6397_chip *X6837_resync_chip;
+static struct mt6397_chip *s666ln_resync_chip;
 
-static int X6837_pmic_irq_pm_event(struct notifier_block *nb,
+static int s666ln_pmic_irq_pm_event(struct notifier_block *nb,
 				     unsigned long event, void *unused)
 {
-	struct mt6397_chip *chip = READ_ONCE(X6837_resync_chip);
+	struct mt6397_chip *chip = READ_ONCE(s666ln_resync_chip);
 	struct pmic_irq_data *irqd;
 	unsigned int top_gp, j, bit, hw, base, lim, en_reg, val;
 	int ret, healed = 0, failed = 0;
@@ -223,8 +223,8 @@ static int X6837_pmic_irq_pm_event(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
-static struct notifier_block X6837_resync_nb = {
-	.notifier_call = X6837_pmic_irq_pm_event,
+static struct notifier_block s666ln_resync_nb = {
+	.notifier_call = s666ln_pmic_irq_pm_event,
 };
 
 static struct irq_chip mt6358_irq_chip = {
@@ -405,8 +405,8 @@ int mt6358_irq_init(struct mt6397_chip *chip)
 
 	enable_irq_wake(chip->irq);
 
-	WRITE_ONCE(X6837_resync_chip, chip);
-	register_pm_notifier(&X6837_resync_nb);
+	WRITE_ONCE(s666ln_resync_chip, chip);
+	register_pm_notifier(&s666ln_resync_nb);
 
 	return ret;
 }
