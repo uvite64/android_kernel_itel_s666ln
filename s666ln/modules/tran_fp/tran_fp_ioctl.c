@@ -95,13 +95,13 @@ static int gf_init(struct tran_fp_data *d, void __user *arg)
 		return ret;
 	}
 	fp_info(" irq thread request success!\n\n");
-	g_tran_fp_req_irq_times = 1;
 	ret = irq_set_irq_wake(d->irq, 1);
 	if (ret < 0) {
 		fp_err(" enable_irq_wake failed , retval = %d \n\n", ret);
 		free_irq(d->irq, d);
 		return ret;
 	}
+	g_tran_fp_req_irq_times = 1;
 	fp_info(" enable_irq_wake successful======\n\n");
 	d->irq_enabled = true;
 	d->ops.disable_irq(d);
@@ -123,6 +123,7 @@ static int gf_exit(struct tran_fp_data *d)
 	fp_info(" GF_IOC_EXIT ======\n\n");
 	d->ops.disable_irq(d);
 	if (d->irq && g_tran_fp_req_irq_times == 1) {
+		irq_set_irq_wake(d->irq, 0);
 		free_irq(d->irq, d);
 		g_tran_fp_req_irq_times = 0;
 		d->irq_enabled = false;

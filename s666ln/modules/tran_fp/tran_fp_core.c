@@ -1152,6 +1152,8 @@ static void tran_fp_remove(struct spi_device *spi)
 	d->ops.disable_irq(d);
 	tran_netlink_destroy(d);
 	if (d->irq && g_tran_fp_req_irq_times == 1) {
+		if (d->gf_inited)
+			irq_set_irq_wake(d->irq, 0);
 		free_irq(d->irq, d);
 		d->irq_enabled = false;
 		g_tran_fp_req_irq_times = 0;
