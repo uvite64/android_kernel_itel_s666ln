@@ -170,7 +170,7 @@ static void esd_cmdq_timeout_cb(struct cmdq_cb_data data)
 }
 
 
-int _mtk_esd_check_read(struct drm_crtc *crtc)
+static int _mtk_esd_check_read(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *output_comp = NULL;

@@ -422,7 +422,7 @@ static void disp_c3d_sram_init(struct mtk_ddp_comp *comp)
 	//mutex_unlock(&c3d_lut_lock);
 }
 
-void disp_c3d_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static void disp_c3d_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	const char *caller)
 {
 	u32 sram_apb = 0, sram_int = 0, sram_cfg;

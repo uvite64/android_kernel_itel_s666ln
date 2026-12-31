@@ -692,7 +692,7 @@ void mtk_crtc_change_output_mode(struct drm_crtc *crtc, int aod_en)
 	}
 }
 
-bool mtk_crtc_is_connector_enable(struct mtk_drm_crtc *mtk_crtc)
+static bool mtk_crtc_is_connector_enable(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct mtk_ddp_comp *comp = mtk_ddp_comp_request_output(mtk_crtc);
 	bool enable = 0;
@@ -834,7 +834,7 @@ static int mtk_drm_crtc_get_property(struct drm_crtc *crtc,
 	return -EINVAL;
 }
 
-struct mtk_ddp_comp *mtk_crtc_get_comp(struct drm_crtc *crtc,
+static struct mtk_ddp_comp *mtk_crtc_get_comp(struct drm_crtc *crtc,
 				       unsigned int path_id,
 				       unsigned int comp_idx)
 {
@@ -1367,7 +1367,7 @@ bool mtk_crtc_is_dual_pipe(struct drm_crtc *crtc)
 	return false;
 }
 
-void mtk_crtc_prepare_dual_pipe(struct mtk_drm_crtc *mtk_crtc)
+static void mtk_crtc_prepare_dual_pipe(struct mtk_drm_crtc *mtk_crtc)
 {
 	int i, j;
 	enum mtk_ddp_comp_id comp_id;
@@ -1462,7 +1462,7 @@ static void user_cmd_cmdq_cb(struct cmdq_cb_data data)
 	kfree(cb_data);
 }
 
-bool mtk_crtc_in_dual_pipe(struct mtk_drm_crtc *mtk_crtc, struct mtk_ddp_comp *comp)
+static bool mtk_crtc_in_dual_pipe(struct mtk_drm_crtc *mtk_crtc, struct mtk_ddp_comp *comp)
 {
 	int i = 0, j = 0;
 	struct mtk_ddp_comp *comp_dual;
@@ -2023,7 +2023,7 @@ static void mml_addon_module_disconnect(struct drm_crtc *crtc,
 	}
 }
 
-void _mtk_crtc_wb_addon_module_disconnect(
+static void _mtk_crtc_wb_addon_module_disconnect(
 	struct drm_crtc *crtc, unsigned int ddp_mode,
 	struct cmdq_pkt *cmdq_handle)
 {
@@ -2242,7 +2242,7 @@ static void _mtk_crtc_atmoic_addon_module_disconnect(
 			crtc, ddp_mode, lye_state, cmdq_handle);
 }
 
-void
+static void
 _mtk_crtc_wb_addon_module_connect(
 				      struct drm_crtc *crtc,
 				      unsigned int ddp_mode,
@@ -2705,7 +2705,7 @@ _mtk_crtc_atmoic_addon_module_connect(
 			crtc, ddp_mode, lye_state, cmdq_handle);
 }
 
-void
+static void
 _mtk_crtc_atmoic_addon_module_config(
 				      struct drm_crtc *crtc,
 				      unsigned int ddp_mode,
@@ -3365,7 +3365,7 @@ __get_golden_setting_context(struct mtk_drm_crtc *mtk_crtc)
 	return &gs_ctx[idx];
 }
 
-unsigned int mtk_crtc_get_idle_interval(struct drm_crtc *crtc, unsigned int fps)
+static unsigned int mtk_crtc_get_idle_interval(struct drm_crtc *crtc, unsigned int fps)
 {
 
 	unsigned int idle_interval = mtk_drm_get_idle_check_interval(crtc);
@@ -3442,7 +3442,7 @@ void mtk_drm_crtc_mode_check(struct drm_crtc *crtc,
 void mtk_crtc_load_round_corner_pattern(struct drm_crtc *crtc,
 					struct cmdq_pkt *handle);
 
-void mtk_crtc_mode_switch_config(struct mtk_drm_crtc *mtk_crtc,
+static void mtk_crtc_mode_switch_config(struct mtk_drm_crtc *mtk_crtc,
 	struct drm_crtc_state *old_state)
 {
 	int i, j;
@@ -4104,7 +4104,7 @@ bool mtk_crtc_is_dc_mode(struct drm_crtc *crtc)
 	return mtk_crtc_target_is_dc_mode(crtc, mtk_crtc->ddp_mode);
 }
 
-bool mtk_crtc_is_mem_mode(struct drm_crtc *crtc)
+static bool mtk_crtc_is_mem_mode(struct drm_crtc *crtc)
 {
 	/* for find memory session */
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -4120,7 +4120,7 @@ bool mtk_crtc_is_mem_mode(struct drm_crtc *crtc)
 	return false;
 }
 
-int get_path_wait_event(struct mtk_drm_crtc *mtk_crtc,
+static int get_path_wait_event(struct mtk_drm_crtc *mtk_crtc,
 			enum CRTC_DDP_PATH ddp_path)
 {
 	struct mtk_ddp_comp *comp = NULL;
@@ -4306,7 +4306,7 @@ static void sub_cmdq_cb(struct cmdq_cb_data data)
 	kfree(cb_data);
 }
 
-void mtk_crtc_release_output_buffer_fence_by_idx(
+static void mtk_crtc_release_output_buffer_fence_by_idx(
 	struct drm_crtc *crtc, int session_id, unsigned int fence_idx)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -4323,7 +4323,7 @@ void mtk_crtc_release_output_buffer_fence_by_idx(
 	}
 }
 
-void mtk_crtc_release_output_buffer_fence(
+static void mtk_crtc_release_output_buffer_fence(
 	struct drm_crtc *crtc, int session_id)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -4420,7 +4420,7 @@ static void mtk_crtc_dc_config_color_matrix(struct drm_crtc *crtc,
 }
 #endif
 
-void mtk_crtc_dc_prim_path_update(struct drm_crtc *crtc)
+static void mtk_crtc_dc_prim_path_update(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct cmdq_pkt *cmdq_handle;
@@ -4602,7 +4602,7 @@ static void mtk_crtc_update_hrt_qos(struct drm_crtc *crtc,
 }
 #endif
 
-int mtk_crtc_fill_fb_para(struct mtk_drm_crtc *mtk_crtc)
+static int mtk_crtc_fill_fb_para(struct mtk_drm_crtc *mtk_crtc)
 {
 	unsigned int vramsize = 0, fps = 0;
 	phys_addr_t fb_base = 0;
@@ -4664,7 +4664,7 @@ static void mtk_crtc_exec_atf_prebuilt_instr(struct mtk_drm_crtc *mtk_crtc,
 }
 #endif
 
-void mtk_crtc_enable_iommu_runtime(struct mtk_drm_crtc *mtk_crtc,
+static void mtk_crtc_enable_iommu_runtime(struct mtk_drm_crtc *mtk_crtc,
 			   struct cmdq_pkt *handle)
 {
 	int i, j;
@@ -5848,7 +5848,7 @@ int mtk_crtc_attach_ddp_comp(struct drm_crtc *crtc, int ddp_mode,
 	return 0;
 }
 
-int mtk_crtc_update_ddp_sw_status(struct drm_crtc *crtc, int enable)
+static int mtk_crtc_update_ddp_sw_status(struct drm_crtc *crtc, int enable)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
@@ -6124,7 +6124,7 @@ void mtk_crtc_connect_default_path(struct mtk_drm_crtc *mtk_crtc)
 		mtk_disp_mutex_enable(mtk_crtc->mutex[0]);
 }
 
-void mtk_crtc_init_plane_setting(struct mtk_drm_crtc *mtk_crtc)
+static void mtk_crtc_init_plane_setting(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct mtk_plane_state *plane_state;
 	struct mtk_plane_pending_state *pending;
@@ -7183,7 +7183,7 @@ static void mtk_drm_crtc_update_interface(struct drm_crtc *crtc,
 	}
 }
 
-void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
+static void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
 				struct drm_atomic_state *astate)
 {
 	struct drm_crtc_state *old_crtc_state =
@@ -7238,7 +7238,7 @@ void mtk_drm_crtc_atomic_resume(struct drm_crtc *crtc,
 
 bool mtk_crtc_with_sub_path(struct drm_crtc *crtc, unsigned int ddp_mode);
 
-void mtk_crtc_config_round_corner(struct drm_crtc *crtc,
+static void mtk_crtc_config_round_corner(struct drm_crtc *crtc,
 				  struct cmdq_pkt *handle)
 {
 
@@ -7304,7 +7304,7 @@ __load_rc_pattern(struct drm_crtc *crtc, size_t size, void *addr)
 	return gem;
 }
 
-void __load_rc_memory_free(struct drm_crtc *crtc)
+static void __load_rc_memory_free(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
@@ -7470,7 +7470,7 @@ void mtk_drm_crtc_init_para(struct drm_crtc *crtc)
 	mtk_crtc->mml_cfg_pq = NULL;
 }
 
-void mtk_crtc_first_enable_ddp_config(struct mtk_drm_crtc *mtk_crtc)
+static void mtk_crtc_first_enable_ddp_config(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct cmdq_pkt *cmdq_handle;
@@ -7788,7 +7788,7 @@ static void mtk_drm_crtc_release_fence(struct drm_crtc *crtc)
 }
 #endif
 
-void mtk_drm_crtc_suspend(struct drm_crtc *crtc)
+static void mtk_drm_crtc_suspend(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	int index = drm_crtc_index(crtc);
@@ -7845,7 +7845,7 @@ int mtk_crtc_check_out_sec(struct drm_crtc *crtc)
 
 /*====for MTEE SVP=====*/
 static int is_tzmp2_enabled = -1;
-bool is_tzmp2_enable(void)
+static bool is_tzmp2_enable(void)
 {
 	if (is_tzmp2_enabled == -1) {
 		struct device_node *dt_node;
@@ -7928,7 +7928,7 @@ static bool msync_is_on(struct mtk_drm_private *priv,
 	return false;
 }
 
-void mml_cmdq_pkt_init(struct drm_crtc *crtc, struct cmdq_pkt *cmdq_handle)
+static void mml_cmdq_pkt_init(struct drm_crtc *crtc, struct cmdq_pkt *cmdq_handle)
 {
 	u8 i = 0;
 	struct mtk_drm_crtc *mtk_crtc;
@@ -8305,7 +8305,7 @@ int (*mtk_sync_slow_descent_fp)(unsigned int fps_level, unsigned int fps_level_o
 EXPORT_SYMBOL(mtk_sync_te_level_decision_fp);
 EXPORT_SYMBOL(mtk_sync_slow_descent_fp);
 
-void mtk_drm_sort_msync_level_table(void)
+static void mtk_drm_sort_msync_level_table(void)
 {
 	struct msync_level_table tmp = {0};
 	int i = 0;
@@ -8409,7 +8409,7 @@ void mtk_drm_get_msync_cmd_level_table(void)
 	DDPMSG("========msync_level_tb_get end========\n");
 }
 
-int mtk_drm_get_atomic_fps(void)
+static int mtk_drm_get_atomic_fps(void)
 {
 	struct timespec64 tval;
 	static unsigned long sec;
@@ -9409,7 +9409,7 @@ static void mtk_crtc_wb_backup_to_slot(struct drm_crtc *crtc,
 		addr, state->prop_val[CRTC_PROP_INTF_FENCE_IDX], ~0);
 }
 
-int mtk_crtc_gec_flush_check(struct drm_crtc *crtc)
+static int mtk_crtc_gec_flush_check(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
@@ -11176,7 +11176,7 @@ static int mtk_drm_fake_vsync_kthread(void *data)
 	return 0;
 }
 
-void mtk_drm_fake_vsync_init(struct drm_crtc *crtc)
+static void mtk_drm_fake_vsync_init(struct drm_crtc *crtc)
 {
 #define LEN 50
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -11706,7 +11706,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	return 0;
 }
 
-int mtk_drm_set_msync_cmd_table(struct drm_device *dev,
+static int mtk_drm_set_msync_cmd_table(struct drm_device *dev,
 		struct msync_parameter_table *config_dst)
 {
 	struct msync_parameter_table *config_src = &msync_params_tb;
@@ -11753,7 +11753,7 @@ int mtk_drm_set_msync_cmd_table(struct drm_device *dev,
 	return 0;
 }
 
-int check_msync_config_info(struct msync_parameter_table *config)
+static int check_msync_config_info(struct msync_parameter_table *config)
 {
 	unsigned int msync_level_num = config->msync_level_num;
 	struct msync_level_table *level_tb = config->level_tb;
@@ -12674,7 +12674,7 @@ static void mtk_crtc_dc_fb_control(struct drm_crtc *crtc,
 #endif
 }
 
-void mtk_crtc_path_switch_prepare(struct drm_crtc *crtc, unsigned int ddp_mode,
+static void mtk_crtc_path_switch_prepare(struct drm_crtc *crtc, unsigned int ddp_mode,
 				  struct mtk_ddp_config *cfg)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);

@@ -134,7 +134,7 @@ static void mtk_dmdp_aal_config(struct mtk_ddp_comp *comp,
 			comp->regs_pa + DMDP_AAL_R2Y_00, 0, ~0);
 }
 
-void mtk_dmdp_aal_first_cfg(struct mtk_ddp_comp *comp,
+static void mtk_dmdp_aal_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	DDPINFO("%s\n", __func__);

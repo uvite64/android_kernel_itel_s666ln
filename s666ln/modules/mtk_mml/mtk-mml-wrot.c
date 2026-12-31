@@ -1958,14 +1958,14 @@ static const struct mml_comp_config_ops wrot_cfg_ops = {
 	.reframe = wrot_reconfig_frame,
 };
 
-u32 wrot_datasize_get(struct mml_task *task, struct mml_comp_config *ccfg)
+static u32 wrot_datasize_get(struct mml_task *task, struct mml_comp_config *ccfg)
 {
 	struct wrot_frame_data *wrot_frm = wrot_frm_data(ccfg);
 
 	return wrot_frm->datasize;
 }
 
-u32 wrot_format_get(struct mml_task *task, struct mml_comp_config *ccfg)
+static u32 wrot_format_get(struct mml_task *task, struct mml_comp_config *ccfg)
 {
 	return task->config->info.dest[ccfg->node->out_idx].data.format;
 }
@@ -2169,7 +2169,7 @@ static const struct component_ops mml_comp_ops = {
 static const struct mtk_ddp_comp_funcs ddp_comp_funcs = {
 };
 
-phys_addr_t mml_get_node_base_pa(struct platform_device *pdev, const char *name,
+static phys_addr_t mml_get_node_base_pa(struct platform_device *pdev, const char *name,
 	u32 idx, void __iomem **base)
 {
 	struct device *dev = &pdev->dev;

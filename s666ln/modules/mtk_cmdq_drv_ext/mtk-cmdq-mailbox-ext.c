@@ -570,7 +570,7 @@ static void cmdq_thread_resume(struct cmdq_thread *thread)
 #endif
 }
 
-int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
+static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
 	u32 warm_reset;
 
@@ -2249,7 +2249,7 @@ static void cmdq_config_init_buf(struct device *dev, struct cmdq *cmdq)
 		va[cmdq->tokens[i] * 2] = 0x80010000;
 }
 
-int cmdq_iommu_fault_callback(int port, dma_addr_t mva, void *cb_data)
+static int cmdq_iommu_fault_callback(int port, dma_addr_t mva, void *cb_data)
 {
 	struct cmdq *cmdq = (struct cmdq *)cb_data;
 	struct iommu_domain *domain = iommu_get_domain_for_dev(cmdq->mbox.dev);

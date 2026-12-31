@@ -54,7 +54,7 @@ unsigned int use_wrot_sram(void)
 	return is_wrot_sram;
 }
 
-void mtk_drm_update_rdma_golden_setting(struct cmdq_pkt *cmdq_handle,
+static void mtk_drm_update_rdma_golden_setting(struct cmdq_pkt *cmdq_handle,
 	struct drm_crtc *crtc)
 {
 	/* Update RDMA golden setting */
@@ -162,7 +162,7 @@ static int32_t _release_wrot_resource(enum CMDQ_EVENT_ENUM resourceEvent)
 	return 0;
 }
 
-void mtk_drm_register_share_sram_callback(struct drm_crtc *crtc)
+static void mtk_drm_register_share_sram_callback(struct drm_crtc *crtc)
 {
 	if (!register_share_sram) {
 		/* 1. register call back first */

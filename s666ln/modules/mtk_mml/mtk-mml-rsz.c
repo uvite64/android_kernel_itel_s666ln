@@ -473,7 +473,7 @@ static const struct mml_comp_hw_ops rsz_hw_ops = {
 	.task_done = rsz_task_done_callback,
 };
 
-const char *get_rsz_state(const u32 state)
+static const char *get_rsz_state(const u32 state)
 {
 	switch (state) {
 	case 0x5:

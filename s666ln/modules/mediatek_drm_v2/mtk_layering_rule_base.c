@@ -1281,7 +1281,7 @@ static int get_layer_weight(int disp_idx,
 	return weight * bpp;
 }
 
-void calc_mml_ir_layer_weight(struct drm_mtk_layering_info *disp_info,
+static void calc_mml_ir_layer_weight(struct drm_mtk_layering_info *disp_info,
 	int disp, int layer_idx, int *overlap_w)
 {
 	struct mml_frame_info *mml_info = NULL;
@@ -1616,7 +1616,7 @@ static int ext_layer_grouping(struct drm_device *dev,
 	return available_layers;
 }
 
-void lye_add_lye_priv_blob(struct mtk_plane_comp_state *comp_state,
+static void lye_add_lye_priv_blob(struct mtk_plane_comp_state *comp_state,
 			   struct mtk_drm_lyeblob_ids *lyeblob_ids,
 			   int plane_idx, int disp_idx,
 			   struct drm_device *drm_dev)
@@ -2316,7 +2316,7 @@ void mtk_register_layering_rule_ops(struct layering_rule_ops *ops,
 	l_rule_info = info;
 }
 
-void lye_add_blob_ids(struct drm_mtk_layering_info *l_info,
+static void lye_add_blob_ids(struct drm_mtk_layering_info *l_info,
 		      struct mtk_drm_lyeblob_ids *lyeblob_ids,
 		      struct drm_device *drm_dev,
 		      int crtc_num,

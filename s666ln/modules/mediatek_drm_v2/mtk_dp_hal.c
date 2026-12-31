@@ -74,7 +74,7 @@ void mtk_dp_write_byte(struct mtk_dp *mtk_dp,
 	mtk_dp_write(mtk_dp, DP_TX_TOP_APB_WSTRB, 0x00);
 }
 
-unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para)
+static unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para)
 {
 #ifndef CONFIG_FPGA_EARLY_PORTING
 	struct arm_smccc_res res;
@@ -806,7 +806,7 @@ void mhal_DPTx_PG_Frame(struct mtk_dp *mtk_dp, BYTE Location,
 	}
 }
 
-void mhal_DPTx_audio_sample_arrange(struct mtk_dp *mtk_dp, BYTE bEnable)
+static void mhal_DPTx_audio_sample_arrange(struct mtk_dp *mtk_dp, BYTE bEnable)
 {
 	uint32_t value = 0;
 

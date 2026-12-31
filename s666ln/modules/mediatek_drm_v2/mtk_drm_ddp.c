@@ -7654,7 +7654,7 @@ static char *ddp_get_mutex_module1_name_mt6855(unsigned int bit)
 	}
 }
 
-char *mtk_ddp_get_mutex_sof_name_mt6983(unsigned int regval)
+static char *mtk_ddp_get_mutex_sof_name_mt6983(unsigned int regval)
 {
 	switch (regval) {
 	case MT6983_MUTEX_SOF_SINGLE_MODE:
@@ -7673,7 +7673,7 @@ char *mtk_ddp_get_mutex_sof_name_mt6983(unsigned int regval)
 	}
 }
 
-char *mtk_ddp_get_mutex_sof_name_mt6895(unsigned int regval)
+static char *mtk_ddp_get_mutex_sof_name_mt6895(unsigned int regval)
 {
 	switch (regval) {
 	case MT6895_MUTEX_SOF_SINGLE_MODE:
@@ -10751,7 +10751,7 @@ static int mtk_ddp_ovl_bg_blend_en_MT6879(const struct mtk_mmsys_reg_data *data,
 }
 
 
-int mtk_ddp_mout_en_mt6739(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_mout_en_mt6739(const struct mtk_mmsys_reg_data *data,
 			   enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			   unsigned int *addr)
 {
@@ -10789,7 +10789,7 @@ int mtk_ddp_mout_en_mt6739(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sel_in_mt6739(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sel_in_mt6739(const struct mtk_mmsys_reg_data *data,
 			  enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			  unsigned int *addr)
 {
@@ -10825,7 +10825,7 @@ int mtk_ddp_sel_in_mt6739(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sout_sel_mt6739(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sout_sel_mt6739(const struct mtk_mmsys_reg_data *data,
 			    enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			    unsigned int *addr)
 {
@@ -10855,7 +10855,7 @@ int mtk_ddp_sout_sel_mt6739(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_mout_en_MT6765(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_mout_en_MT6765(const struct mtk_mmsys_reg_data *data,
 			   enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			   unsigned int *addr)
 {
@@ -10928,7 +10928,7 @@ int mtk_ddp_mout_en_MT6765(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sel_in_MT6765(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sel_in_MT6765(const struct mtk_mmsys_reg_data *data,
 			  enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			  unsigned int *addr)
 {
@@ -11012,7 +11012,7 @@ int mtk_ddp_sel_in_MT6765(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sout_sel_MT6765(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sout_sel_MT6765(const struct mtk_mmsys_reg_data *data,
 			    enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			    unsigned int *addr)
 {
@@ -11048,7 +11048,7 @@ int mtk_ddp_sout_sel_MT6765(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_mout_en_MT6761(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_mout_en_MT6761(const struct mtk_mmsys_reg_data *data,
 			   enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			   unsigned int *addr)
 {
@@ -11121,7 +11121,7 @@ int mtk_ddp_mout_en_MT6761(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sel_in_MT6761(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sel_in_MT6761(const struct mtk_mmsys_reg_data *data,
 			  enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			  unsigned int *addr)
 {
@@ -11205,7 +11205,7 @@ int mtk_ddp_sel_in_MT6761(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sout_sel_MT6761(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sout_sel_MT6761(const struct mtk_mmsys_reg_data *data,
 			    enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			    unsigned int *addr)
 {
@@ -11241,7 +11241,7 @@ int mtk_ddp_sout_sel_MT6761(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_mout_en_MT6768(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_mout_en_MT6768(const struct mtk_mmsys_reg_data *data,
 			   enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			   unsigned int *addr)
 {
@@ -11314,7 +11314,7 @@ int mtk_ddp_mout_en_MT6768(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sel_in_MT6768(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sel_in_MT6768(const struct mtk_mmsys_reg_data *data,
 			  enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			  unsigned int *addr)
 {
@@ -11398,7 +11398,7 @@ int mtk_ddp_sel_in_MT6768(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-int mtk_ddp_sout_sel_MT6768(const struct mtk_mmsys_reg_data *data,
+static int mtk_ddp_sout_sel_MT6768(const struct mtk_mmsys_reg_data *data,
 			    enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next,
 			    unsigned int *addr)
 {
@@ -14502,7 +14502,7 @@ void mtk_disp_mutex_trigger(struct mtk_disp_mutex *mutex, void *handle)
 		       ddp->side_regs_pa + DISP_REG_MUTEX_EN(mutex->id), 1, ~0);
 }
 
-void mtk_disp_mutex_inten_enable(struct mtk_disp_mutex *mutex)
+static void mtk_disp_mutex_inten_enable(struct mtk_disp_mutex *mutex)
 {
 	struct mtk_ddp *ddp =
 		container_of(mutex, struct mtk_ddp, mutex[mutex->id]);

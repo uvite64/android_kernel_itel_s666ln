@@ -296,7 +296,7 @@ static inline struct mtk_disp_wdma *comp_to_wdma(struct mtk_ddp_comp *comp)
 	return container_of(comp, struct mtk_disp_wdma, ddp_comp);
 }
 
-resource_size_t mtk_wdma_check_sec_reg_MT6983(struct mtk_ddp_comp *comp)
+static resource_size_t mtk_wdma_check_sec_reg_MT6983(struct mtk_ddp_comp *comp)
 {
 	switch (comp->id) {
 	case DDP_COMPONENT_WDMA0:
@@ -326,7 +326,7 @@ resource_size_t mtk_wdma_check_sec_reg_MT6895(struct mtk_ddp_comp *comp)
 	}
 }
 
-resource_size_t mtk_wdma_check_sec_reg_MT6879(struct mtk_ddp_comp *comp)
+static resource_size_t mtk_wdma_check_sec_reg_MT6879(struct mtk_ddp_comp *comp)
 {
 	switch (comp->id) {
 	case DDP_COMPONENT_WDMA0:
@@ -1196,7 +1196,7 @@ static void mtk_wdma_addon_config(struct mtk_ddp_comp *comp,
 	cfg_info->fmt = comp->fb->format->format;
 }
 
-void mtk_wdma_dump_golden_setting(struct mtk_ddp_comp *comp)
+static void mtk_wdma_dump_golden_setting(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;
 	unsigned int value;

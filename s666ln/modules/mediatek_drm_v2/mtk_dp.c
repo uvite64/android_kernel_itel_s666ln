@@ -145,7 +145,7 @@ static int create_switch_class(void)
 	return 0;
 }
 
-int dptx_uevent_dev_register(struct notify_dev *sdev)
+static int dptx_uevent_dev_register(struct notify_dev *sdev)
 {
 	int ret;
 
@@ -192,7 +192,7 @@ int dptx_uevent_dev_register(struct notify_dev *sdev)
 	return ret;
 }
 
-int notify_uevent_user(struct notify_dev *sdev, int state)
+static int notify_uevent_user(struct notify_dev *sdev, int state)
 {
 	char *envp[3];
 	char name_buf[120];
@@ -247,7 +247,7 @@ bool mdrv_DPTx_AuxWrite_Bytes(struct mtk_dp *mtk_dp, u8 ubCmd,
 	return false;
 }
 
-bool mdrv_DPTx_AuxWrite_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
+static bool mdrv_DPTx_AuxWrite_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 	u32 usDPCDADDR, size_t ubLength, BYTE *pData)
 {
 	bool bRet = true;
@@ -289,7 +289,7 @@ bool mdrv_DPTx_AuxWrite_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 	return bRet;
 }
 
-bool mdrv_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, u8 ubCmd,
+static bool mdrv_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, u8 ubCmd,
 	u32 usDPCDADDR, size_t ubLength, BYTE *pData)
 {
 	UINT8 bReplyStatus = false;
@@ -321,7 +321,7 @@ bool mdrv_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, u8 ubCmd,
 	return false;
 }
 
-bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
+static bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 	u32 usDPCDADDR, size_t ubLength, BYTE *pRxBuf)
 {
 	bool bRet = true;
@@ -365,7 +365,7 @@ bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 	return bRet;
 }
 
-void mdrv_DPTx_deinit(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_deinit(struct mtk_dp *mtk_dp)
 {
 	mdrv_DPTx_VideoMute(mtk_dp, true);
 	mdrv_DPTx_AudioMute(mtk_dp, true);
@@ -387,7 +387,7 @@ void mdrv_DPTx_deinit(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mdrv_DPTx_InitVariable(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_InitVariable(struct mtk_dp *mtk_dp)
 {
 	DPTXFUNC();
 	mtk_dp->training_info.ubDPSysVersion = DP_VERSION_14;
@@ -425,7 +425,7 @@ void mdrv_DPTx_InitVariable(struct mtk_dp *mtk_dp)
 		mdrv_DPTx_CheckMaxLinkRate(mtk_dp);
 }
 
-void mdrv_DPTx_SetSDP_DownCntinit(struct mtk_dp *mtk_dp,
+static void mdrv_DPTx_SetSDP_DownCntinit(struct mtk_dp *mtk_dp,
 	u16 Sram_Read_Start)
 {
 	u32 SDP_Down_Cnt_Init = 0;
@@ -496,7 +496,7 @@ void mdrv_DPTx_SetSDP_DownCntinitInHblanking(struct mtk_dp *mtk_dp)
 
 }
 
-void mdrv_DPTx_SetTU(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_SetTU(struct mtk_dp *mtk_dp)
 {
 	int TU_size = 0;
 	int NValue = 0;
@@ -529,7 +529,7 @@ void mdrv_DPTx_SetTU(struct mtk_dp *mtk_dp)
 	mdrv_DPTx_SetSDP_DownCntinit(mtk_dp, Sram_Read_Start);
 }
 
-void mdrv_DPTx_CalculateMN(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_CalculateMN(struct mtk_dp *mtk_dp)
 {
 	int ubTargetFrameRate = 60;
 	int ulTargetPixelclk = 148500000; // default set FHD
@@ -549,7 +549,7 @@ void mdrv_DPTx_CalculateMN(struct mtk_dp *mtk_dp)
 		mtk_dp->info.DPTX_OUTBL.PixRateKhz = ulTargetPixelclk / 1000;
 }
 
-void mdrv_DPTx_Set_MISC(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_Set_MISC(struct mtk_dp *mtk_dp)
 {
 	u8 format, depth;
 	union MISC_T DPTX_MISC;
@@ -602,7 +602,7 @@ void mdrv_DPTx_Set_MISC(struct mtk_dp *mtk_dp)
 	mhal_DPTx_SetMISC(mtk_dp, DPTX_MISC.ucMISC);
 }
 
-void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_EnableBypassMSA(mtk_dp, false);
 	mdrv_DPTx_CalculateMN(mtk_dp);
@@ -628,7 +628,7 @@ void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp)
 	mdrv_DPTx_SetTU(mtk_dp);
 }
 
-bool mdrv_DPTx_CheckSinkLock(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD200C)
+static bool mdrv_DPTx_CheckSinkLock(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD200C)
 {
 	bool bLocked = true;
 
@@ -697,7 +697,7 @@ bool mdrv_DPTx_CheckSinkLock(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD200C)
 	return bLocked;
 }
 
-void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002)
+static void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002)
 {
 	u8 ubTempValue;
 
@@ -730,7 +730,7 @@ void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002)
 
 
 #if (DPTX_AutoTest_ENABLE == 1)
-bool mdrv_DPTx_CheckSSC(struct mtk_dp *mtk_dp)
+static bool mdrv_DPTx_CheckSSC(struct mtk_dp *mtk_dp)
 {
 #if (ENABLE_DPTX_SSC_OUTPUT == 0x1)
 	BYTE ubTempBuffer[0x2];
@@ -755,7 +755,7 @@ bool mdrv_DPTx_CheckSSC(struct mtk_dp *mtk_dp)
 #endif
 
 #if (DPTX_AutoTest_ENABLE == 0x1) && (DPTX_PHY_TEST_PATTERN_EN == 0x1)
-bool mdrv_DPTx_PHY_AdjustSwingPre(struct mtk_dp *mtk_dp, BYTE ubLaneCount)
+static bool mdrv_DPTx_PHY_AdjustSwingPre(struct mtk_dp *mtk_dp, BYTE ubLaneCount)
 {
 	BYTE ubSwingValue;
 	BYTE ubPreemphasis;
@@ -850,7 +850,7 @@ bool mdrv_DPTx_PHY_AdjustSwingPre(struct mtk_dp *mtk_dp, BYTE ubLaneCount)
 	return true;
 }
 
-bool mdrv_DPTx_PHY_PatternSetting(struct mtk_dp *mtk_dp, BYTE ubPatternType,
+static bool mdrv_DPTx_PHY_PatternSetting(struct mtk_dp *mtk_dp, BYTE ubPatternType,
 	BYTE ubTEST_LANE_COUNT)
 {
 	BYTE i;
@@ -892,7 +892,7 @@ bool mdrv_DPTx_PHY_PatternSetting(struct mtk_dp *mtk_dp, BYTE ubPatternType,
 }
 
 struct DP_CTS_AUTO_REQ cts_req;
-bool mdrv_DPTx_Video_PG_AutoTest(struct mtk_dp *mtk_dp)//, BYTE ubDPCD_201)
+static bool mdrv_DPTx_Video_PG_AutoTest(struct mtk_dp *mtk_dp)//, BYTE ubDPCD_201)
 {
 	BYTE i;
 	BYTE dpcd22x[16];  //220~22F
@@ -1004,7 +1004,7 @@ bool mdrv_DPTx_Video_PG_AutoTest(struct mtk_dp *mtk_dp)//, BYTE ubDPCD_201)
 	return 0;
 }
 
-void mdrv_DPTx_Audio_PG_AutoTest(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_Audio_PG_AutoTest(struct mtk_dp *mtk_dp)
 {
 	BYTE SDP_DB[32] = {0};
 	BYTE SDP_HB[4] = {0};
@@ -1260,7 +1260,7 @@ DPTX_TEST_PHY80B_EN)
 }
 #endif
 
-uint8_t mdrv_DPTx_getSinkCount(struct mtk_dp *mtk_dp)
+static uint8_t mdrv_DPTx_getSinkCount(struct mtk_dp *mtk_dp)
 {
 	uint8_t temp;
 
@@ -1273,7 +1273,7 @@ uint8_t mdrv_DPTx_getSinkCount(struct mtk_dp *mtk_dp)
 	return DP_GET_SINK_COUNT(temp);
 }
 
-void mdrv_DPTx_CheckSinkHPDEvent(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_CheckSinkHPDEvent(struct mtk_dp *mtk_dp)
 {
 	u8 ubDPCD20x[6];
 	u8 ubDPCD2002[2];
@@ -1380,7 +1380,7 @@ void mdrv_DPTx_set_maxlinkrate(bool enable, int maxlinkrate)
 	g_mtk_dp->training_info.ubSysMaxLinkRate = maxlinkrate;
 }
 
-void mdrv_DPTx_PatternGenTypeSel(struct mtk_dp *mtk_dp, int patternType,
+static void mdrv_DPTx_PatternGenTypeSel(struct mtk_dp *mtk_dp, int patternType,
 	BYTE BGR, DWORD ColorDepth, BYTE Location)
 {
 	WORD Hde, Vde;
@@ -1427,7 +1427,7 @@ void mdrv_DPTx_PatternGenTypeSel(struct mtk_dp *mtk_dp, int patternType,
 	}
 }
 
-void mdrv_DPTx_StopSentSDP(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_StopSentSDP(struct mtk_dp *mtk_dp)
 {
 	u8 ubPkgType;
 
@@ -1527,7 +1527,7 @@ void mdrv_DPTx_AudioMute(struct mtk_dp *mtk_dp, bool bENABLE)
 	mhal_DPTx_AudioMute(mtk_dp, mtk_dp->info.bAudioMute);
 }
 
-bool mdrv_DPTx_TrainingCheckSwingPre(struct mtk_dp *mtk_dp,
+static bool mdrv_DPTx_TrainingCheckSwingPre(struct mtk_dp *mtk_dp,
 	u8 ubTargetLaneCount, u8 *ubDPCP202_x, u8 *ubDPCP_Buffer1)
 {
 	u8 ubSwingValue;
@@ -1606,7 +1606,7 @@ bool mdrv_DPTx_TrainingCheckSwingPre(struct mtk_dp *mtk_dp,
 	return true;
 }
 
-void mdrv_DPTx_Print_TrainingState(u8 state)
+static void mdrv_DPTx_Print_TrainingState(u8 state)
 {
 	switch (state) {
 	case DPTX_NTSTATE_STARTUP:
@@ -1639,7 +1639,7 @@ void mdrv_DPTx_Print_TrainingState(u8 state)
 	}
 }
 
-int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLaneCount)
+static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLaneCount)
 {
 	u8  ubTempValue[0x6];
 	u8  ubDPCD200C[0x3];
@@ -1856,7 +1856,7 @@ int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLaneCount)
 	return DPTX_TRANING_FAIL;
 }
 
-bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
+static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 {
 	u8 bTempBuffer[0x10];
 
@@ -1966,7 +1966,7 @@ bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 }
 
 unsigned int force_ch, force_fs, force_len;
-unsigned int mdrv_DPTx_getAudioCaps(struct mtk_dp *mtk_dp)
+static unsigned int mdrv_DPTx_getAudioCaps(struct mtk_dp *mtk_dp)
 {
 	struct cea_sad *sads;
 	int sad_count, i, j;
@@ -2004,7 +2004,7 @@ unsigned int mdrv_DPTx_getAudioCaps(struct mtk_dp *mtk_dp)
 	return caps;
 }
 
-bool mdrv_DPTx_TrainingChangeMode(struct mtk_dp *mtk_dp)
+static bool mdrv_DPTx_TrainingChangeMode(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_PHYD_Reset(mtk_dp);
 	mhal_DPTx_ResetSwingtPreEmphasis(mtk_dp);
@@ -2136,7 +2136,7 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 	return DPTX_TRANING_FAIL;
 }
 
-int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
+static int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
 {
 	int ret = DPTX_NOERR;
 
@@ -2320,7 +2320,7 @@ static void mdrv_DPTx_hdcp_handle(struct work_struct *data)
 }
 #endif
 
-bool mdrv_DPTx_done(struct mtk_dp *mtk_dp)
+static bool mdrv_DPTx_done(struct mtk_dp *mtk_dp)
 {
 	if (mtk_dp->state != DPTXSTATE_NORMAL)
 		return false;
@@ -2331,7 +2331,7 @@ bool mdrv_DPTx_done(struct mtk_dp *mtk_dp)
 	return true;
 }
 
-int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
+static int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
 {
 	int ret = DPTX_NOERR;
 
@@ -2392,7 +2392,7 @@ int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
 	return ret;
 }
 
-void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
 {
 	bool ubCurrentHPD = mhal_DPTx_GetHPDPinLevel(mtk_dp);
 
@@ -2438,7 +2438,7 @@ void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mdrv_DPTx_USBC_HPD_Event(u16 ubSWStatus)
+static void mdrv_DPTx_USBC_HPD_Event(u16 ubSWStatus)
 {
 	struct mtk_dp *mtk_dp = g_mtk_dp;
 
@@ -2478,12 +2478,12 @@ void mdrv_DPTx_HPD_ISREvent(struct mtk_dp *mtk_dp)
 		queue_work(mtk_dp->dptx_wq, &mtk_dp->dptx_work);
 }
 
-void mdrv_DPTx_ISR(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_ISR(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_ISR(mtk_dp);
 }
 
-void mdrv_DPTx_InitPort(struct mtk_dp *mtk_dp)
+static void mdrv_DPTx_InitPort(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_PHY_SetIdlePattern(mtk_dp, true);
 	mdrv_DPTx_InitVariable(mtk_dp);
@@ -2512,7 +2512,7 @@ void mdrv_DPTx_Video_Enable(struct mtk_dp *mtk_dp, bool bEnable)
 		mdrv_DPTx_VideoMute(mtk_dp, true);
 }
 
-void mdrv_DPTx_Set_Color_Format(struct mtk_dp *mtk_dp, u8 ucColorFormat)
+static void mdrv_DPTx_Set_Color_Format(struct mtk_dp *mtk_dp, u8 ucColorFormat)
 {
 	DPTXMSG("Set Color Format = 0x%x\n", ucColorFormat);
 
@@ -2520,7 +2520,7 @@ void mdrv_DPTx_Set_Color_Format(struct mtk_dp *mtk_dp, u8 ucColorFormat)
 	mhal_DPTx_SetColorFormat(mtk_dp, ucColorFormat);
 }
 
-void mdrv_DPTx_Set_Color_Depth(struct mtk_dp *mtk_dp, u8 ucColorDepth)
+static void mdrv_DPTx_Set_Color_Depth(struct mtk_dp *mtk_dp, u8 ucColorDepth)
 {
 	DPTXMSG("Set Color Depth = %d (1~4=6/8/10/12bpp)\n", ucColorDepth + 1);
 
@@ -2539,7 +2539,7 @@ void mdrv_DPTx_I2S_Audio_Enable(struct mtk_dp *mtk_dp, bool bEnable)
 	}
 }
 
-void mdrv_DPTx_I2S_Audio_Set_MDiv(struct mtk_dp *mtk_dp, u8 ucDiv)
+static void mdrv_DPTx_I2S_Audio_Set_MDiv(struct mtk_dp *mtk_dp, u8 ucDiv)
 {
 	char bTable[7][5] = {"X2", "X4", "X8", "/2", "/4", "N/A", "/8"};
 
@@ -2657,7 +2657,7 @@ void mdrv_DPTx_I2S_Audio_Ch_Status_Set(struct mtk_dp *mtk_dp, u8 ucChannel,
 	mhal_DPTx_Audio_Ch_Status_Set(mtk_dp, ucChannel, ucFs, ucWordlength);
 }
 
-void mdrv_DPTx_DSC_SetParam(struct mtk_dp *mtk_dp, u8 slice_num, u16 chunk_num)
+static void mdrv_DPTx_DSC_SetParam(struct mtk_dp *mtk_dp, u8 slice_num, u16 chunk_num)
 {
 	u8 r8, r16;
 	u8 q16[16] = {0x6, 0x01, 0x01, 0x03, 0x03, 0x05, 0x05, 0x07,
@@ -2689,7 +2689,7 @@ void mdrv_DPTx_DSC_SetParam(struct mtk_dp *mtk_dp, u8 slice_num, u16 chunk_num)
 
 }
 
-void mdrv_DPTx_DSC_SetPPS(struct mtk_dp *mtk_dp, u8 *PPS, bool enable)
+static void mdrv_DPTx_DSC_SetPPS(struct mtk_dp *mtk_dp, u8 *PPS, bool enable)
 {
 	u8 HB[4] = {0x0, 0x10, 0x7F, 0x0};
 
@@ -3298,7 +3298,7 @@ struct edid *mtk_dp_handle_edid(struct mtk_dp *mtk_dp)
 	return drm_get_edid(connector, &mtk_dp->aux.ddc);
 }
 
-irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
+static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
 
@@ -3307,7 +3307,7 @@ irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 	return IRQ_HANDLED;
 }
 
-void mtk_dp_phy_param_init(struct mtk_dp *mtk_dp, uint32_t *buffer, int size)
+static void mtk_dp_phy_param_init(struct mtk_dp *mtk_dp, uint32_t *buffer, int size)
 {
 	int i = 0;
 	uint8_t mask = 0x3F;
@@ -3820,7 +3820,7 @@ void mtk_dp_fake_plugin(unsigned int status, unsigned int bpc)
 	mtk_dp_hotplug_uevent(1);
 }
 
-void mtk_dp_HPDInterruptSet(int bstatus)
+static void mtk_dp_HPDInterruptSet(int bstatus)
 {
 	if (g_mtk_dp == NULL) {
 		DPTXERR("%s: dp not initial\n", __func__);

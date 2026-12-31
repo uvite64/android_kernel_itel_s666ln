@@ -641,7 +641,7 @@ static void mtk_rdma_stop(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 }
 
 /* TODO RDMA1, wrot sram */
-void mtk_rdma_cal_golden_setting(struct mtk_ddp_comp *comp,
+static void mtk_rdma_cal_golden_setting(struct mtk_ddp_comp *comp,
 	struct mtk_ddp_config *cfg, unsigned int *gs)
 {
 	/* fixed variable */
@@ -1282,7 +1282,7 @@ static int mtk_rdma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	return ret;
 }
 
-void mtk_rdma_dump_golden_setting(struct mtk_ddp_comp *comp)
+static void mtk_rdma_dump_golden_setting(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;
 	unsigned int value;

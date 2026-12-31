@@ -125,7 +125,7 @@ static void mtk_rsz_stop(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 		       comp->regs_pa + DISP_REG_RSZ_ENABLE, 0x0, ~0);
 }
 
-int mtk_rsz_calc_tile_params(u32 frm_in_len, u32 frm_out_len, bool tile_mode,
+static int mtk_rsz_calc_tile_params(u32 frm_in_len, u32 frm_out_len, bool tile_mode,
 			     struct rsz_tile_params t[])
 {
 	u32 tile_loss = 0;

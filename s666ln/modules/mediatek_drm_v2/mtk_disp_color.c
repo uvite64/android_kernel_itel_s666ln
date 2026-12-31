@@ -1216,7 +1216,7 @@ struct DISPLAY_PQ_T *get_Color_index(void)
 	return &g_Color_Index;
 }
 
-void DpEngine_COLORonInit(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
+static void DpEngine_COLORonInit(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
 	unsigned int split_window_x, split_window_y;
 	struct mtk_disp_color *color = comp_to_color(comp);
@@ -1244,7 +1244,7 @@ void DpEngine_COLORonInit(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 		comp->regs_pa + DISP_COLOR_OUT_SEL(color), 0x333, 0x00000333);
 }
 
-void DpEngine_COLORonConfig(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
+static void DpEngine_COLORonConfig(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
 	int index = 0;
 	unsigned int u4Temp = 0;
@@ -3191,7 +3191,7 @@ static void mtk_color_bypass(struct mtk_ddp_comp *comp, int bypass,
 	 */
 }
 
-void disp_color_write_pos_main_for_dual_pipe(struct mtk_ddp_comp *comp,
+static void disp_color_write_pos_main_for_dual_pipe(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle, struct DISP_WRITE_REG *wParams,
 	unsigned int pa, unsigned int pa1)
 {
@@ -3433,7 +3433,7 @@ static void mtk_color_unprepare(struct mtk_ddp_comp *comp)
 	mtk_ddp_comp_clk_unprepare(comp);
 }
 
-void mtk_color_first_cfg(struct mtk_ddp_comp *comp,
+static void mtk_color_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	mtk_color_config(comp, cfg, handle);

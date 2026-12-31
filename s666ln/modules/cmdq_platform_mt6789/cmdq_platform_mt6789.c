@@ -62,7 +62,7 @@ u32 cmdq_util_hw_id(u32 pa)
 	return 0;
 }
 
-u32 cmdq_test_get_subsys_list(u32 **regs_out)
+static u32 cmdq_test_get_subsys_list(u32 **regs_out)
 {
 	static u32 regs[] = {
 		0x14000100,	/* mmsys MMSYS_CG_CON0 */

@@ -234,7 +234,7 @@ int mtk_spi_mask_write(u32 addr, u32 msk, u32 value)
 #endif
 }
 
-int mtk_spi_mask_field_write(u32 addr, u32 msk, u32 value)
+static int mtk_spi_mask_field_write(u32 addr, u32 msk, u32 value)
 {
 	unsigned int i = 0;
 	unsigned int temp;
@@ -358,7 +358,7 @@ void bdg_tx_set_test_pattern(void)
 	BDG_OUTREG32(NULL, TX_REG[0]->DSI_TX_INTSTA, 0x0);
 }
 
-void set_LDO_on(void *cmdq)
+static void set_LDO_on(void *cmdq)
 {
 	unsigned int reg1, reg2, reg3;
 	unsigned int timeout = 100;
@@ -405,7 +405,7 @@ void set_LDO_on(void *cmdq)
 
 }
 
-void set_LDO_off(void *cmdq)
+static void set_LDO_off(void *cmdq)
 {
 	BDG_OUTREGBIT(cmdq, struct SYSREG_LDO_CTRL1_REG,
 			SYS_REG->SYSREG_LDO_CTRL1, RG_PHYLDO2_EN, 0);
@@ -413,7 +413,7 @@ void set_LDO_off(void *cmdq)
 			SYS_REG->SYSREG_LDO_CTRL1, RG_PHYLDO1_LP_EN, 1);
 }
 
-void set_mtcmos_on(void *cmdq)
+static void set_mtcmos_on(void *cmdq)
 {
 	unsigned int reg = 0;
 
@@ -438,7 +438,7 @@ void set_mtcmos_on(void *cmdq)
 	BDG_OUTREG32(cmdq, SYS_REG->SYSREG_PWR_CTRL, reg);
 }
 
-void set_mtcmos_off(void *cmdq)
+static void set_mtcmos_off(void *cmdq)
 {
 	unsigned int reg = 0;
 
@@ -463,7 +463,7 @@ void set_mtcmos_off(void *cmdq)
 			SYS_REG->SYSREG_PWR_CTRL, REG_PWR_ON, 0);
 }
 
-void set_pll_off(void *cmdq)
+static void set_pll_off(void *cmdq)
 {
 	unsigned int reg = 0;
 
@@ -516,7 +516,7 @@ void set_pll_off(void *cmdq)
 	BDG_OUTREG32(cmdq, APMIXEDSYS->MAINPLL_CON3, reg);
 }
 
-void ana_macro_on(void *cmdq)
+static void ana_macro_on(void *cmdq)
 {
 	unsigned int reg = 0;
 
@@ -570,7 +570,7 @@ void ana_macro_on(void *cmdq)
 
 }
 
-void ana_macro_off(void *cmdq)
+static void ana_macro_off(void *cmdq)
 {
 	unsigned int reg = 0;
 
@@ -592,7 +592,7 @@ void ana_macro_off(void *cmdq)
 	set_pll_off(cmdq);
 }
 
-void set_subsys_on(void *cmdq)
+static void set_subsys_on(void *cmdq)
 {
 	unsigned int reg = 0;
 
@@ -618,7 +618,7 @@ void set_subsys_on(void *cmdq)
 	BDG_OUTREG32(cmdq, SYS_REG->DISP_MISC1, 1);
 }
 
-void set_ana_mipi_dsi_off(void *cmdq)
+static void set_ana_mipi_dsi_off(void *cmdq)
 {
 	unsigned int timeout = 5000;
 
@@ -770,7 +770,7 @@ int dsi_get_pcw(int data_rate, int pcw_ratio)
 	return tmp;
 }
 
-int bdg_mipi_tx_dphy_clk_setting(enum DISP_BDG_ENUM module,
+static int bdg_mipi_tx_dphy_clk_setting(enum DISP_BDG_ENUM module,
 				 void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int i = 0;
@@ -1120,7 +1120,7 @@ int bdg_tx_data_phy_cycle_calc(struct mtk_dsi *dsi)
 	return 0;
 }
 
-int bdg_tx_phy_config(enum DISP_BDG_ENUM module,
+static int bdg_tx_phy_config(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int i;
@@ -1270,7 +1270,7 @@ int bdg_tx_phy_config(enum DISP_BDG_ENUM module,
 	return 0;
 }
 
-int bdg_tx_txrx_ctrl(enum DISP_BDG_ENUM module,
+static int bdg_tx_txrx_ctrl(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int i;
@@ -1317,7 +1317,7 @@ int bdg_tx_txrx_ctrl(enum DISP_BDG_ENUM module,
 	return 0;
 }
 
-int bdg_tx_ps_ctrl(enum DISP_BDG_ENUM module,
+static int bdg_tx_ps_ctrl(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int i;
@@ -1379,7 +1379,7 @@ int bdg_tx_ps_ctrl(enum DISP_BDG_ENUM module,
 	return 0;
 }
 
-int bdg_tx_vdo_timing_set(enum DISP_BDG_ENUM module,
+static int bdg_tx_vdo_timing_set(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int i;
@@ -1464,7 +1464,7 @@ int bdg_tx_vdo_timing_set(enum DISP_BDG_ENUM module,
 	return 0;
 }
 
-int bdg_tx_buf_rw_set(enum DISP_BDG_ENUM module,
+static int bdg_tx_buf_rw_set(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int i;
@@ -1505,7 +1505,7 @@ int bdg_tx_buf_rw_set(enum DISP_BDG_ENUM module,
 	return 0;
 }
 
-int bdg_tx_enable_hs_clk(enum DISP_BDG_ENUM module,
+static int bdg_tx_enable_hs_clk(enum DISP_BDG_ENUM module,
 				void *cmdq, bool enable)
 {
 	unsigned int i;
@@ -1787,7 +1787,7 @@ int bdg_tx_wait_for_idle(enum DISP_BDG_ENUM module)
 	return 0;
 }
 
-int bdg_dsi_line_timing_dphy_setting(enum DISP_BDG_ENUM module,
+static int bdg_dsi_line_timing_dphy_setting(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int width, height, lanes, ps_wc, new_hfp_byte;
@@ -1983,7 +1983,7 @@ unsigned int get_bdg_tx_mode(void)
 
 #define DELAY_US 1
 
-void dbg_set_cmdq_V2(enum DISP_BDG_ENUM module, void *cmdq,
+static void dbg_set_cmdq_V2(enum DISP_BDG_ENUM module, void *cmdq,
 			unsigned int cmd, unsigned char count,
 		     unsigned char *para_list, unsigned char force_update)
 {
@@ -2110,7 +2110,7 @@ int bdg_tx_deinit(enum DISP_BDG_ENUM module, void *cmdq)
 	return 0;
 }
 
-void calculate_datarate_cfgs_rx(unsigned int data_rate)
+static void calculate_datarate_cfgs_rx(unsigned int data_rate)
 {
 	unsigned int timebase = 1000, itminrx = 4; // 1us
 	unsigned int des_div_en_dly_deass_th = 1;
@@ -2248,7 +2248,7 @@ void mipi_rx_enable(void *cmdq)
 	BDG_OUTREG32(cmdq, OCLA_REG->OCLA_LANE3_CON, 0);
 }
 
-void mipi_rx_unset_forcerxmode(void *cmdq)
+static void mipi_rx_unset_forcerxmode(void *cmdq)
 {
 
 	BDG_OUTREGBIT(cmdq, struct OCLA_LANE_CON_REG,
@@ -2263,7 +2263,7 @@ void mipi_rx_unset_forcerxmode(void *cmdq)
 			OCLA_REG->OCLA_LANE3_CON, FORCE_RX_MODE, 0);
 }
 
-void mipi_rx_set_forcerxmode(void *cmdq)
+static void mipi_rx_set_forcerxmode(void *cmdq)
 {
 	BDG_OUTREGBIT(cmdq, struct OCLA_LANE_CON_REG,
 			OCLA_REG->OCLA_LANEC_CON, FORCE_RX_MODE, 1);
@@ -2277,7 +2277,7 @@ void mipi_rx_set_forcerxmode(void *cmdq)
 			OCLA_REG->OCLA_LANE3_CON, FORCE_RX_MODE, 1);
 }
 
-void startup_seq_common(void *cmdq)
+static void startup_seq_common(void *cmdq)
 {
 
 	BDG_OUTREG32(cmdq, OCLA_REG->OCLA_LANE_SWAP, 0x30213102);
@@ -2404,7 +2404,7 @@ int polling_status(void)
 	return 0;
 }
 
-int bdg_dsc_init(enum DISP_BDG_ENUM module,
+static int bdg_dsc_init(enum DISP_BDG_ENUM module,
 			void *cmdq, struct mtk_dsi *dsi)
 {
 	unsigned int width = mtk_dsi_get_virtual_width(dsi, dsi->encoder.crtc);
@@ -2709,7 +2709,7 @@ int mipi_dsi_rx_mac_init(enum DISP_BDG_ENUM module,
 	return ret;
 }
 
-void startup_seq_dphy_specific(unsigned int data_rate)
+static void startup_seq_dphy_specific(unsigned int data_rate)
 {
 	DDPMSG("%s, data_rate=%d\n", __func__, data_rate);
 
@@ -3828,7 +3828,7 @@ void startup_seq_dphy_specific(unsigned int data_rate)
 }
 
 /* for debug use */
-void output_debug_signal(void)
+static void output_debug_signal(void)
 {
 #ifdef BDG_PORTING_DBG
 	//Mutex thread 0 remove mod_sof[1]
@@ -4287,7 +4287,7 @@ void bdg_request_eint_irq(void)
 
 }
 
-void bdg_dsi_mipi_clk_change(enum DISP_BDG_ENUM module, void *handle, int clk)
+static void bdg_dsi_mipi_clk_change(enum DISP_BDG_ENUM module, void *handle, int clk)
 {
 	unsigned int pcw_ratio = 0;
 	unsigned int pcw = 0;
@@ -4353,7 +4353,7 @@ void bdg_dsi_mipi_clk_change(enum DISP_BDG_ENUM module, void *handle, int clk)
 	}
 }
 
-void bdg_dsi_porch_setting(enum DISP_BDG_ENUM module, void *handle,
+static void bdg_dsi_porch_setting(enum DISP_BDG_ENUM module, void *handle,
 	 struct mtk_dsi *dsi)
 {
 	u32 dsi_buf_bpp, data_init_byte = 0;
@@ -4473,7 +4473,7 @@ void bdg_clk_buf_nfc(bool onoff)
 }
 
 /***** NFC SRCLKENAI0 Interrupt Handler +++ *****/
-void nfc_work_func(void)
+static void nfc_work_func(void)
 {
 	int nfc_srclk;
 

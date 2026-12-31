@@ -1349,7 +1349,7 @@ s32 cmdq_pkt_write_value_addr_reuse(struct cmdq_pkt *pkt, dma_addr_t addr,
 EXPORT_SYMBOL(cmdq_pkt_write_value_addr_reuse);
 
 
-void cmdq_pkt_reuse_jump(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
+static void cmdq_pkt_reuse_jump(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
 {
 	struct cmdq_instruction *inst;
 	dma_addr_t cmd_pa;
@@ -1363,7 +1363,7 @@ void cmdq_pkt_reuse_jump(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
 	inst->arg_c = CMDQ_GET_ARG_C(shift_pa);
 }
 
-void cmdq_pkt_reuse_value(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
+static void cmdq_pkt_reuse_value(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
 {
 	*reuse->va = (*reuse->va & GENMASK_ULL(63, 32)) | reuse->val;
 }
@@ -2463,7 +2463,7 @@ static void cmdq_pkt_call_item_cb(struct cmdq_flush_item *item)
 }
 #endif
 
-void cmdq_pkt_err_dump_cb(struct cmdq_cb_data data)
+static void cmdq_pkt_err_dump_cb(struct cmdq_cb_data data)
 {
 #if IS_ENABLED(CONFIG_MTK_CMDQ_MBOX_EXT)
 

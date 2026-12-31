@@ -310,7 +310,7 @@ static char g_aal_log_buffer[256] = "";
 static int g_aal_log_index;
 struct timespec64 g_aal_log_prevtime = {0};
 
-bool disp_aal_is_support(void)
+static bool disp_aal_is_support(void)
 {
 	if (g_aal_fo->mtk_aal_support)
 		return true;
@@ -432,7 +432,7 @@ static void disp_aal_notify_backlight_log(int bl_1024)
 	memcpy(&g_aal_log_prevtime, &aal_time, sizeof(struct timespec64));
 }
 
-void disp_aal_refresh_by_kernel(void)
+static void disp_aal_refresh_by_kernel(void)
 {
 	unsigned long flags, clockflags;
 
@@ -663,7 +663,7 @@ static void mtk_disp_aal_refresh_trigger(struct work_struct *work_item)
 	mtk_crtc_check_trigger(default_comp->mtk_crtc, true, true);
 }
 
-void disp_aal_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static void disp_aal_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	const char *caller)
 {
 	u32 hist_apb = 0, hist_int = 0, sram_cfg = 0;
@@ -976,7 +976,7 @@ static int disp_aal_copy_hist_to_user(struct DISP_AAL_HIST *hist)
 	return ret;
 }
 
-void dump_hist(struct DISP_AAL_HIST *data)
+static void dump_hist(struct DISP_AAL_HIST *data)
 {
 	int i = 0;
 
@@ -1219,7 +1219,7 @@ static int disp_aal_write_init_regs(struct mtk_ddp_comp *comp,
 }
 
 #define PRINT_INIT_REG(x1) pr_notice("[INIT]%s=0x%x\n", #x1, data->x1)
-void dump_init_reg(struct DISP_AAL_INITREG *data)
+static void dump_init_reg(struct DISP_AAL_INITREG *data)
 {
 	PRINT_INIT_REG(dre_s_lower);
 	PRINT_INIT_REG(dre_s_upper);
@@ -1533,7 +1533,7 @@ void dump_param(const struct DISP_AAL_PARAM *param)
 }
 
 static bool debug_dump_input_param;
-int disp_aal_set_param(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int disp_aal_set_param(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 		struct DISP_AAL_PARAM *param)
 {
 	int ret = -EFAULT;
@@ -2692,14 +2692,14 @@ static void mtk_aal_unprepare(struct mtk_ddp_comp *comp)
 	}
 }
 
-void mtk_aal_first_cfg(struct mtk_ddp_comp *comp,
+static void mtk_aal_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	AALFLOW_LOG("\n");
 	mtk_aal_config(comp, cfg, handle);
 }
 
-int mtk_aal_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int mtk_aal_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	      enum mtk_ddp_io_cmd cmd, void *params)
 {
 	unsigned long flags;
@@ -2771,7 +2771,7 @@ void mtk_aal_dump(struct mtk_ddp_comp *comp)
 	mtk_cust_dump_reg(baddr, 0x24, 0x28, 0x200, 0x10);
 }
 
-void disp_aal_on_end_of_frame(struct mtk_ddp_comp *comp)
+static void disp_aal_on_end_of_frame(struct mtk_ddp_comp *comp)
 {
 	//For 120Hz rotation issue
 	ktime_get_ts64(&start);

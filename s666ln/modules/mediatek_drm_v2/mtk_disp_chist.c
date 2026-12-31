@@ -315,7 +315,7 @@ static bool is_dual_pipe_comp(struct mtk_ddp_comp *comp)
 	return (comp->id == DDP_COMPONENT_CHIST1);
 }
 
-void mtk_chist_dump_impl(struct mtk_ddp_comp *comp)
+static void mtk_chist_dump_impl(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;
 	int i = 0;
@@ -804,7 +804,7 @@ static void mtk_chist_config(struct mtk_ddp_comp *comp,
 	}
 }
 
-void mtk_chist_first_cfg(struct mtk_ddp_comp *comp,
+static void mtk_chist_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	DDPINFO("%s\n", __func__);

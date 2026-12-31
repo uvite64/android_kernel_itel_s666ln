@@ -339,7 +339,7 @@ struct CRTC_MMP_Events *get_crtc_mmp_events(unsigned long id)
 
 #define DISP_PAGE_MASK 0xfffL
 
-int mtk_drm_check_fmt(unsigned int fmt, struct mmp_metadata_bitmap_t *bitmap)
+static int mtk_drm_check_fmt(unsigned int fmt, struct mmp_metadata_bitmap_t *bitmap)
 {
 	switch (fmt) {
 	case DRM_FORMAT_RGB565:
@@ -393,7 +393,7 @@ int mtk_drm_check_fmt(unsigned int fmt, struct mmp_metadata_bitmap_t *bitmap)
 	}
 }
 
-int crtc_mva_map_kernel(unsigned int mva, unsigned int size,
+static int crtc_mva_map_kernel(unsigned int mva, unsigned int size,
 			unsigned long *map_va, unsigned int *map_size)
 {
 #ifdef IF_ZERO
@@ -409,7 +409,7 @@ int crtc_mva_map_kernel(unsigned int mva, unsigned int size,
 	return 0;
 }
 
-int crtc_mva_unmap_kernel(unsigned int mva, unsigned int size,
+static int crtc_mva_unmap_kernel(unsigned int mva, unsigned int size,
 			  unsigned long map_va)
 {
 	vunmap((void *)(map_va & (~DISP_PAGE_MASK)));
@@ -417,7 +417,7 @@ int crtc_mva_unmap_kernel(unsigned int mva, unsigned int size,
 	return 0;
 }
 
-void *mtk_drm_buffer_map_kernel(struct drm_framebuffer *fb)
+static void *mtk_drm_buffer_map_kernel(struct drm_framebuffer *fb)
 {
 	struct drm_gem_object *gem_obj = NULL;
 	struct dma_buf *dmabuf = NULL;
@@ -455,7 +455,7 @@ void *mtk_drm_buffer_map_kernel(struct drm_framebuffer *fb)
 	return dma_va;
 }
 
-int mtk_drm_buffer_unmap_kernel(struct drm_framebuffer *fb, void *dma_va)
+static int mtk_drm_buffer_unmap_kernel(struct drm_framebuffer *fb, void *dma_va)
 {
 	struct drm_gem_object *gem_obj;
 	struct dma_buf *dmabuf;

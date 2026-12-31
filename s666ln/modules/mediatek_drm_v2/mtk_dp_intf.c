@@ -444,7 +444,7 @@ static void mtk_dp_intf_unprepare(struct mtk_ddp_comp *comp)
 		DDPPR_ERR("Failed to disable dp_intf clock\n");
 }
 
-void mtk_dp_inf_video_clock(struct mtk_dp_intf *dp_intf)
+static void mtk_dp_inf_video_clock(struct mtk_dp_intf *dp_intf)
 {
 	unsigned int clksrc = TVDPLL_D2;
 	unsigned int con1 = 0;

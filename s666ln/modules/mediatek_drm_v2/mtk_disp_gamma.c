@@ -438,7 +438,7 @@ int mtk_drm_ioctl_set_12bit_gammalut(struct drm_device *dev, void *data,
 	return 0;
 }
 
-int mtk_drm_12bit_gammalut_ioctl_impl(void)
+static int mtk_drm_12bit_gammalut_ioctl_impl(void)
 {
 	int ret = 0;
 	struct mtk_drm_crtc *mtk_crtc = g_gamma_flip_comp[0]->mtk_crtc;

@@ -558,7 +558,7 @@ static void mtk_disp_tdshp_unprepare(struct mtk_ddp_comp *comp)
 	mtk_ddp_comp_clk_unprepare(comp);
 }
 
-void mtk_disp_tdshp_first_cfg(struct mtk_ddp_comp *comp,
+static void mtk_disp_tdshp_first_cfg(struct mtk_ddp_comp *comp,
 		struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	pr_notice("%s\n", __func__);

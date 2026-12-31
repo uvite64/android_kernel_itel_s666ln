@@ -1538,14 +1538,14 @@ static const struct mml_comp_config_ops rdma_cfg_ops = {
 	.reframe = rdma_reconfig_frame,
 };
 
-u32 rdma_datasize_get(struct mml_task *task, struct mml_comp_config *ccfg)
+static u32 rdma_datasize_get(struct mml_task *task, struct mml_comp_config *ccfg)
 {
 	struct rdma_frame_data *rdma_frm = rdma_frm_data(ccfg);
 
 	return rdma_frm->datasize;
 }
 
-u32 rdma_format_get(struct mml_task *task, struct mml_comp_config *ccfg)
+static u32 rdma_format_get(struct mml_task *task, struct mml_comp_config *ccfg)
 {
 	return task->config->info.src.format;
 }

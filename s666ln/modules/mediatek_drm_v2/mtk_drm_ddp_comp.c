@@ -229,7 +229,7 @@ static void mtk_write_cpu_relaxed(void __iomem *addr,
 	writel_relaxed(tmp, addr);
 }
 
-void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
+static void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
 		    unsigned int CFG, struct cmdq_pkt *handle)
 {
 	/* If bpc equal to 0, the dithering function didn't be enabled */
@@ -525,7 +525,7 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	{DDP_COMPONENT_MML_WROT2, MTK_MML_WROT, 2, NULL, 0},
 	{DDP_COMPONENT_MML_WROT3, MTK_MML_WROT, 3, NULL, 0},
 };
-void mtk_irq_time_handle(struct work_struct *data)
+static void mtk_irq_time_handle(struct work_struct *data)
 {
 	struct mtk_irq_ts_debug_workqueue *mtk_irq_work =
 		container_of(data, struct mtk_irq_ts_debug_workqueue, work);

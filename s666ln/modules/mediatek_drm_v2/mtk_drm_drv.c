@@ -154,7 +154,7 @@ EXPORT_SYMBOL(mtk_drm_disp_sec_cb_init);
 struct mtk_drm_disp_mtee_cb disp_mtee_cb;
 EXPORT_SYMBOL(disp_mtee_cb);
 
-void mtk_drm_svp_init(struct drm_device *dev)
+static void mtk_drm_svp_init(struct drm_device *dev)
 {
 	if (IS_ERR_OR_NULL(dev))
 		DDPMSG("%s, disp debug init with invalid dev\n", __func__);
@@ -174,7 +174,7 @@ EXPORT_SYMBOL(mtk_drm_disp_mtee_cb_init);
 int mtk_drm_ioctl_set_dither_param(struct drm_device *dev, void *data,
 	struct drm_file *file_priv);
 
-int mtk_atoi(const char *str)
+static int mtk_atoi(const char *str)
 {
 	int len = strlen(str);
 	int num = 0, i = 0;
@@ -4100,7 +4100,7 @@ void drm_trigger_repaint(enum DRM_REPAINT_TYPE type, struct drm_device *drm_dev)
 	}
 }
 
-int mtk_drm_wait_repaint_ioctl(struct drm_device *dev, void *data,
+static int mtk_drm_wait_repaint_ioctl(struct drm_device *dev, void *data,
 			       struct drm_file *file_priv)
 {
 	int ret = 0;
@@ -4388,7 +4388,7 @@ struct mtk_panel_funcs *mtk_drm_get_lcm_ext_funcs(struct drm_crtc *crtc)
 	return panel_ext->funcs;
 }
 
-int mtk_drm_get_display_caps_ioctl(struct drm_device *dev, void *data,
+static int mtk_drm_get_display_caps_ioctl(struct drm_device *dev, void *data,
 				   struct drm_file *file_priv)
 {
 	int ret = 0;
@@ -4612,7 +4612,7 @@ int lcm_fps_ctx_update(unsigned long long cur_ns,
 	return 0;
 }
 
-unsigned int lcm_fps_ctx_get(unsigned int crtc_id)
+static unsigned int lcm_fps_ctx_get(unsigned int crtc_id)
 {
 	unsigned int i;
 	unsigned long long duration_avg = 0;
@@ -4990,7 +4990,7 @@ int mtk_drm_get_panel_info(struct drm_device *dev,
 	return ret;
 }
 
-int mtk_drm_get_info_ioctl(struct drm_device *dev, void *data,
+static int mtk_drm_get_info_ioctl(struct drm_device *dev, void *data,
 			   struct drm_file *file_priv)
 {
 	int ret = 0;
@@ -5041,7 +5041,7 @@ int mtk_drm_get_info_ioctl(struct drm_device *dev, void *data,
 	return -EINVAL;
 }
 
-int mtk_drm_get_master_info_ioctl(struct drm_device *dev,
+static int mtk_drm_get_master_info_ioctl(struct drm_device *dev,
 			   void *data, struct drm_file *file_priv)
 {
 	int *ret = (int *)data;
@@ -5052,7 +5052,7 @@ int mtk_drm_get_master_info_ioctl(struct drm_device *dev,
 }
 
 
-int mtk_drm_set_ddp_mode(struct drm_device *dev, void *data,
+static int mtk_drm_set_ddp_mode(struct drm_device *dev, void *data,
 			 struct drm_file *file_priv)
 {
 	int ret = 0;
@@ -5064,7 +5064,7 @@ int mtk_drm_set_ddp_mode(struct drm_device *dev, void *data,
 	return ret;
 }
 
-int mtk_drm_ioctl_get_lcm_index(struct drm_device *dev, void *data,
+static int mtk_drm_ioctl_get_lcm_index(struct drm_device *dev, void *data,
 		struct drm_file *file_priv)
 {
 	int ret = 0;
@@ -5083,7 +5083,7 @@ int mtk_drm_ioctl_get_lcm_index(struct drm_device *dev, void *data,
 	return ret;
 }
 
-int mtk_drm_ioctl_get_all_connector_panel_info(struct drm_device *dev, void *data,
+static int mtk_drm_ioctl_get_all_connector_panel_info(struct drm_device *dev, void *data,
 		struct drm_file *file_priv)
 {
 	struct mtk_ddp_comp *dsi_comp;
@@ -5186,7 +5186,7 @@ exit0:
 	return ret;
 }
 
-void mtk_drm_mmlsys_submit_done_cb(void *cb_param)
+static void mtk_drm_mmlsys_submit_done_cb(void *cb_param)
 {
 	struct mtk_mml_cb_para *cb_para = (struct mtk_mml_cb_para *)cb_param;
 
@@ -5522,7 +5522,7 @@ static void mtk_drm_kms_deinit(struct drm_device *drm)
 }
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
-int mtk_drm_fm_lcm_auto_test(struct drm_device *dev, void *data,
+static int mtk_drm_fm_lcm_auto_test(struct drm_device *dev, void *data,
 			 struct drm_file *file_priv)
 {
 	struct drm_crtc *crtc;
