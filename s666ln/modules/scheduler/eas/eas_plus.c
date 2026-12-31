@@ -429,7 +429,7 @@ EXPORT_SYMBOL_GPL(get_thermal_headroom_interval_tick);
 
 static DEFINE_RAW_SPINLOCK(migration_lock);
 
-int select_idle_cpu_from_domains(struct task_struct *p,
+static int select_idle_cpu_from_domains(struct task_struct *p,
 					struct perf_domain **prefer_pds, int len)
 {
 	int i = 0;
@@ -454,7 +454,7 @@ int select_idle_cpu_from_domains(struct task_struct *p,
 	return best_cpu;
 }
 
-int select_bigger_idle_cpu(struct task_struct *p)
+static int select_bigger_idle_cpu(struct task_struct *p)
 {
 	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
 	struct perf_domain *pd, *prefer_pds[NR_CPUS];

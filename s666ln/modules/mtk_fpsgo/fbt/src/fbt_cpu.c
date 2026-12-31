@@ -3096,7 +3096,7 @@ static int update_quota(struct fbt_boost_info *boost_info, int target_fps,
 }
 
 
-int fbt_eva_gcc(struct fbt_boost_info *boost_info,
+static int fbt_eva_gcc(struct fbt_boost_info *boost_info,
 		int target_fps, int fps_margin, unsigned long long t_Q2Q,
 		unsigned int gpu_loading, int blc_wt,
 		long long t_cpu, int target_fpks, int max_iso_cap, int cooler_on, int pid)
@@ -4979,7 +4979,7 @@ int fpsgo_ctrl2fbt_switch_uclamp(int enable)
 	return fbt_switch_uclamp_onoff(enable);
 }
 
-int fbt_switch_idleprefer(int enable)
+static int fbt_switch_idleprefer(int enable)
 {
 	int last_enable;
 
@@ -5047,7 +5047,7 @@ int fbt_switch_uclamp_onoff(int enable)
 	return 0;
 }
 
-int fbt_switch_to_ta(int input)
+static int fbt_switch_to_ta(int input)
 {
 	if (input < 0 || input > 1)
 		return -EINVAL;

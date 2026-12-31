@@ -319,7 +319,7 @@ unsigned int get_uclamp_min_ls(void)
 EXPORT_SYMBOL_GPL(get_uclamp_min_ls);
 
 #if IS_ENABLED(CONFIG_MTK_EAS)
-int mtk_find_idle_cpu(struct task_struct *p)
+static int mtk_find_idle_cpu(struct task_struct *p)
 {
 	int target_cpu = -1, cpu;
 	unsigned long task_util = uclamp_task_util(p);

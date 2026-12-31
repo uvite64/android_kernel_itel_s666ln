@@ -405,7 +405,7 @@ int fpsgo_get_tgid(int pid)
 	return tgid;
 }
 
-void fpsgo_add_linger(struct render_info *thr)
+static void fpsgo_add_linger(struct render_info *thr)
 {
 	struct rb_node **p = &linger_tree.rb_node;
 	struct rb_node *parent = NULL;
@@ -447,7 +447,7 @@ void fpsgo_del_linger(struct render_info *thr)
 	FPSGO_LOGI("del from linger %d(%p)\n", thr->pid, thr);
 }
 
-void fpsgo_traverse_linger(unsigned long long cur_ts)
+static void fpsgo_traverse_linger(unsigned long long cur_ts)
 {
 	struct rb_node *n;
 	struct render_info *pos;

@@ -614,7 +614,7 @@ unsigned long long xgf_get_time(void)
 }
 EXPORT_SYMBOL(xgf_get_time);
 
-int set_xgf_spid_list(char *proc_name,
+static int set_xgf_spid_list(char *proc_name,
 		char *thrd_name, int action)
 {
 	struct xgf_spid *new_xgf_spid;
@@ -978,7 +978,7 @@ static void xgf_reset_render_sector(struct xgf_render *render)
 	render->sector_nr = 0;
 }
 
-void xgff_reset_render_sector(struct xgf_render *render)
+static void xgff_reset_render_sector(struct xgf_render *render)
 {
 	struct hlist_node *s, *p;
 	struct xgf_render_sector *sect_iter;
@@ -1718,7 +1718,7 @@ void xgf_epoll_igather_timer(
 	const void * const timer, ktime_t *expires, int fire)
 {}
 
-int xgf_uboost_case(struct xgf_render *render)
+static int xgf_uboost_case(struct xgf_render *render)
 {
 	int quarter, ret = 0,	shift = 2;
 
@@ -3229,7 +3229,7 @@ struct xgf_dep *xgff_get_dep(
 }
 EXPORT_SYMBOL(xgff_get_dep);
 
-int xgff_get_dep_list(int pid, int count,
+static int xgff_get_dep_list(int pid, int count,
 	unsigned int *arr, struct xgf_render *render_iter)
 {
 //	struct xgf_render *render_iter;
@@ -4274,7 +4274,7 @@ static void __nocfi xgf_tracing_unregister(void)
 	atomic_set(&fstb_event_data_idx, 0);
 }
 
-int xgf_stat_xchg(int xgf_enable)
+static int xgf_stat_xchg(int xgf_enable)
 {
 	int ret = -1;
 
@@ -4291,7 +4291,7 @@ int xgf_stat_xchg(int xgf_enable)
 	return ret;
 }
 
-int __init init_xgf_ko(void)
+static int __init init_xgf_ko(void)
 {
 	int i;
 
@@ -4341,7 +4341,7 @@ static ssize_t runtime_show(struct kobject *kobj,
 
 static KOBJ_ATTR_RO(runtime);
 
-int __init init_xgf_mm(void)
+static int __init init_xgf_mm(void)
 {
 	xgf_render_cachep = kmem_cache_create("xgf_render",
 		sizeof(struct xgf_render), 0, SLAB_HWCACHE_ALIGN, NULL);
@@ -4378,7 +4378,7 @@ err:
 	return -1;
 }
 
-void __exit clean_xgf_mm(void)
+static void __exit clean_xgf_mm(void)
 {
 	kmem_cache_destroy(xgf_render_cachep);
 	kmem_cache_destroy(xgf_render_sector_cachep);

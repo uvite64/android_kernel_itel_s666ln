@@ -127,7 +127,7 @@ EXPORT_SYMBOL(sched_get_cpu_util_pct);
  *
  * Update average with latest nr_running value for CPU
  */
-void sched_update_nr_prod(int cpu, unsigned long nr_running, int inc)
+static void sched_update_nr_prod(int cpu, unsigned long nr_running, int inc)
 {
 	s64 diff;
 	u64 curr_time;
@@ -155,7 +155,7 @@ void sched_update_nr_prod(int cpu, unsigned long nr_running, int inc)
 	spin_unlock_irqrestore(&per_cpu(nr_over_thres_lock, cpu), flags);
 }
 
-void sched_update_nr_running_cb(void *data, struct rq *rq, int count)
+static void sched_update_nr_running_cb(void *data, struct rq *rq, int count)
 {
 	sched_update_nr_prod(cpu_of(rq), rq->nr_running, count);
 }
@@ -246,7 +246,7 @@ void set_over_threshold(unsigned int index, unsigned int val)
 EXPORT_SYMBOL(set_over_threshold);
 
 #define	mismatch_cpu	0
-enum over_thres_type is_task_over_thres(struct task_struct *p)
+static enum over_thres_type is_task_over_thres(struct task_struct *p)
 {
 	struct over_thres_stats *cpu_over_thres;
 	unsigned long util;
@@ -520,7 +520,7 @@ static void over_thresh_chg_notify(void)
 	}
 }
 
-void sched_update_nr_over_thres_prod(struct task_struct *p, int cpu, int over_thres_nr_inc)
+static void sched_update_nr_over_thres_prod(struct task_struct *p, int cpu, int over_thres_nr_inc)
 {
 	unsigned long flags;
 	enum over_thres_type over_type = NO_OVER_THRES;
@@ -615,7 +615,7 @@ void sched_update_nr_over_thres_prod(struct task_struct *p, int cpu, int over_th
  */
 static DEFINE_PER_CPU(struct sched_entity *, nr_over_thres_pending_se);
 
-void dec_nr_over_thres_running_by_se(void *data, u64 now,
+static void dec_nr_over_thres_running_by_se(void *data, u64 now,
 		struct cfs_rq *cfs_rq, struct sched_entity *se, int *ret)
 {
 	struct task_struct *p;
@@ -627,7 +627,7 @@ void dec_nr_over_thres_running_by_se(void *data, u64 now,
 	}
 }
 
-void inc_nr_over_thres_running_by_se(void *data, u64 now,
+static void inc_nr_over_thres_running_by_se(void *data, u64 now,
 		struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
 	struct task_struct *p;
@@ -663,7 +663,7 @@ static inline int cfs_rq_throttled(struct cfs_rq *cfs_rq)
 }
 #endif
 
-void inc_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p, int flags)
+static void inc_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p, int flags)
 {
 #if IS_ENABLED(CONFIG_CFS_BANDWIDTH)
 	struct cfs_rq *cfs_rq;
@@ -691,7 +691,7 @@ void inc_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p,
 	sched_update_nr_over_thres_prod(p, cpu_of(rq), 1);
 }
 
-void dec_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p, int flags)
+static void dec_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p, int flags)
 {
 #if IS_ENABLED(CONFIG_CFS_BANDWIDTH)
 	struct cfs_rq *cfs_rq;
@@ -828,7 +828,7 @@ static int init_thres_table(void)
 	return 0;
 }
 
-int get_over_thres_stats(char *buf, int buf_size)
+static int get_over_thres_stats(char *buf, int buf_size)
 {
 	int cpu;
 	int len = 0;

@@ -516,7 +516,7 @@ void mtk_set_cpu_min_opp(int cpu, unsigned long min_util)
 	set_cpu_min_opp(gear_id, min_opp);
 }
 
-void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu)
+static void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu)
 {
 	int cpu = sg_cpu->cpu;
 	struct rq *rq = cpu_rq(cpu);
@@ -526,7 +526,7 @@ void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu)
 	mtk_set_cpu_min_opp(cpu, min_util);
 }
 
-void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu)
+static void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu)
 {
 	int cpu, i;
 	unsigned long min_util = 0, util;

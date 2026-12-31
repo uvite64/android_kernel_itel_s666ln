@@ -105,12 +105,12 @@ enum partid_rank {
 
 static enum perf_mode cpuqos_perf_mode = BALANCE;
 
-int task_curr_clone(const struct task_struct *p)
+static int task_curr_clone(const struct task_struct *p)
 {
 	return cpu_curr(task_cpu(p)) == p;
 }
 
-void write_mpam_partid(int partid)
+static void write_mpam_partid(int partid)
 {
 	switch (partid) {
 	case DEF_PARTID:
@@ -170,7 +170,7 @@ void write_mpam_partid(int partid)
 
 }
 
-unsigned int get_task_partid(struct task_struct *p)
+static unsigned int get_task_partid(struct task_struct *p)
 {
 	unsigned int partid;
 
@@ -179,7 +179,7 @@ unsigned int get_task_partid(struct task_struct *p)
 	return partid;
 }
 
-unsigned int get_task_rank(struct task_struct *p)
+static unsigned int get_task_rank(struct task_struct *p)
 {
 	unsigned int rank;
 
@@ -733,12 +733,12 @@ static struct platform_driver mtk_platform_cpuqos_v3_driver = {
 	.id_table = platform_cpuqos_v3_id_table,
 };
 
-void init_cpuqos_v3_platform(void)
+static void init_cpuqos_v3_platform(void)
 {
 	platform_driver_register(&mtk_platform_cpuqos_v3_driver);
 }
 
-void exit_cpuqos_v3_platform(void)
+static void exit_cpuqos_v3_platform(void)
 {
 	plat_enable = 0;
 	platform_driver_unregister(&mtk_platform_cpuqos_v3_driver);

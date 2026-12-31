@@ -181,7 +181,7 @@ static unsigned int apply_limits(const struct cluster_data *cluster,
 	return min(max(cluster->min_cpus, need_cpus), cluster->max_cpus);
 }
 
-int sched_active_count(const cpumask_t *mask, bool intersect_online)
+static int sched_active_count(const cpumask_t *mask, bool intersect_online)
 {
 	cpumask_t count_mask = CPU_MASK_NONE;
 
@@ -325,7 +325,7 @@ static void set_max_cpus(struct cluster_data *cluster, unsigned int val)
 	wake_up_core_ctl_thread(cluster);
 }
 
-void set_offline_throttle_ms(struct cluster_data *cluster, unsigned int val)
+static void set_offline_throttle_ms(struct cluster_data *cluster, unsigned int val)
 {
 	unsigned long flags;
 
@@ -962,7 +962,7 @@ static unsigned int heaviest_thres = 230;
 /*
  * Rewrite from sched_big_task_nr()
  */
-void get_nr_running_big_task(struct cluster_data *cluster)
+static void get_nr_running_big_task(struct cluster_data *cluster)
 {
 	int avg_down[MAX_CLUSTERS] = {0};
 	int avg_up[MAX_CLUSTERS] = {0};
@@ -1175,7 +1175,7 @@ static inline void core_ctl_main_algo(void)
 			cpumask_bits(cpu_active_mask)[0], orig_need_cpu);
 }
 
-void core_ctl_tick(void *data, struct rq *rq)
+static void core_ctl_tick(void *data, struct rq *rq)
 {
 	unsigned int index = 0;
 	unsigned long flags;
@@ -1641,7 +1641,7 @@ static inline int get_opp_count(struct cpufreq_policy *policy)
  * x2: B  cap
  * y2, B  eff
  */
-bool check_eff_precisely(unsigned int x1,
+static bool check_eff_precisely(unsigned int x1,
 			 unsigned int y1,
 			 unsigned int x2,
 			 unsigned int y2)

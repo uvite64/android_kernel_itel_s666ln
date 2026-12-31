@@ -314,7 +314,7 @@ int switch_sample_window(long long time_usec)
 	return 0;
 }
 
-int switch_margin_mode(int mode)
+static int switch_margin_mode(int mode)
 {
 	if (mode > 2 || mode < 0)
 		return -EINVAL;
@@ -327,7 +327,7 @@ int switch_margin_mode(int mode)
 	return 0;
 }
 
-int switch_margin_mode_gpu(int mode)
+static int switch_margin_mode_gpu(int mode)
 {
 	if (mode > 2 || mode < 0)
 		return -EINVAL;
@@ -340,7 +340,7 @@ int switch_margin_mode_gpu(int mode)
 	return 0;
 }
 
-int switch_margin_mode_dbnc_a(int val)
+static int switch_margin_mode_dbnc_a(int val)
 {
 	if (val < 1)
 		return -EINVAL;
@@ -353,7 +353,7 @@ int switch_margin_mode_dbnc_a(int val)
 	return 0;
 }
 
-int switch_margin_mode_gpu_dbnc_a(int val)
+static int switch_margin_mode_gpu_dbnc_a(int val)
 {
 	if (val < 1)
 		return -EINVAL;
@@ -366,7 +366,7 @@ int switch_margin_mode_gpu_dbnc_a(int val)
 	return 0;
 }
 
-int switch_margin_mode_dbnc_b(int val)
+static int switch_margin_mode_dbnc_b(int val)
 {
 	if (val < 1)
 		return -EINVAL;
@@ -380,7 +380,7 @@ int switch_margin_mode_dbnc_b(int val)
 }
 
 
-int switch_margin_mode_gpu_dbnc_b(int val)
+static int switch_margin_mode_gpu_dbnc_b(int val)
 {
 	if (val < 1)
 		return -EINVAL;
@@ -393,7 +393,7 @@ int switch_margin_mode_gpu_dbnc_b(int val)
 	return 0;
 }
 
-int switch_jump_check_num(int val)
+static int switch_jump_check_num(int val)
 {
 	if (val < 0 || val > JUMP_VOTE_MAX_I)
 		return -EINVAL;
@@ -406,7 +406,7 @@ int switch_jump_check_num(int val)
 	return 0;
 }
 
-int switch_jump_check_q_pct(int val)
+static int switch_jump_check_q_pct(int val)
 {
 	if (val < 1 || val > 100)
 		return -EINVAL;
@@ -501,7 +501,7 @@ out:
 	return new_frame_info;
 }
 
-int switch_thread_max_fps(int pid, int set_max)
+static int switch_thread_max_fps(int pid, int set_max)
 {
 	struct FSTB_FRAME_INFO *iter;
 	int ret = 0;
@@ -533,7 +533,7 @@ int switch_thread_max_fps(int pid, int set_max)
 	return ret;
 }
 
-int switch_ui_ctrl(int pid, int set_ctrl)
+static int switch_ui_ctrl(int pid, int set_ctrl)
 {
 	struct FSTB_FRAME_INFO *iter;
 	int ret = 0;
@@ -741,7 +741,7 @@ void fpsgo_ctrl2fstb_dfrc_fps(int fps)
 		mutex_unlock(&fstb_lock);
 }
 
-void gpu_time_update(long long t_gpu, unsigned int cur_freq,
+static void gpu_time_update(long long t_gpu, unsigned int cur_freq,
 		unsigned int cur_max_freq, u64 ulID)
 {
 	struct FSTB_FRAME_INFO *iter;
@@ -2142,7 +2142,7 @@ static int cmp_powerfps(const void *x1, const void *x2)
 	return 1;
 }
 struct FSTB_POWERFPS_LIST powerfps_arrray[64];
-void fstb_cal_powerhal_fps(void)
+static void fstb_cal_powerhal_fps(void)
 {
 	struct FSTB_FRAME_INFO *iter;
 	int i = 0, j = 0;

@@ -304,7 +304,7 @@ TRACE_EVENT(sched_task_uclamp,
 );
 
 #ifdef CREATE_TRACE_POINTS
-int sched_cgroup_state_rt(struct task_struct *p, int subsys_id)
+static inline int sched_cgroup_state_rt(struct task_struct *p, int subsys_id)
 {
 #ifdef CONFIG_CGROUPS
 	int cgrp_id = -1;

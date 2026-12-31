@@ -322,7 +322,7 @@ static int kfpsgo(void *arg)
 
 	return 0;
 }
-void fpsgo_notify_qudeq(int qudeq,
+static void fpsgo_notify_qudeq(int qudeq,
 		unsigned int startend,
 		int pid, unsigned long long id)
 {
@@ -360,7 +360,7 @@ void fpsgo_notify_qudeq(int qudeq,
 
 	fpsgo_queue_work(vpPush);
 }
-void fpsgo_notify_connect(int pid,
+static void fpsgo_notify_connect(int pid,
 		int connectedAPI, unsigned long long id)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -392,7 +392,7 @@ void fpsgo_notify_connect(int pid,
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_bqid(int pid, unsigned long long bufID,
+static void fpsgo_notify_bqid(int pid, unsigned long long bufID,
 	int queue_SF, unsigned long long id, int create)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -444,7 +444,7 @@ void fpsgo_set_perfserv_ta(int value)
 }
 
 
-void fpsgo_notify_vsync(void)
+static void fpsgo_notify_vsync(void)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -473,7 +473,7 @@ void fpsgo_notify_vsync(void)
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_swap_buffer(int pid)
+static void fpsgo_notify_swap_buffer(int pid)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -502,7 +502,7 @@ void fpsgo_notify_swap_buffer(int pid)
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_sbe_rescue(int pid, int start, int enhance)
+static void fpsgo_notify_sbe_rescue(int pid, int start, int enhance)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -533,7 +533,7 @@ void fpsgo_notify_sbe_rescue(int pid, int start, int enhance)
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_get_fps(int *pid, int *fps)
+static void fpsgo_get_fps(int *pid, int *fps)
 {
 	//int pid = -1, fps = -1;
 	if (unlikely(powerhal_tid == 0))
@@ -546,7 +546,7 @@ void fpsgo_get_fps(int *pid, int *fps)
 	//return fps;
 }
 
-void fpsgo_get_cmd(int *cmd, int *value1, int *value2)
+static void fpsgo_get_cmd(int *cmd, int *value1, int *value2)
 {
 	int _cmd = -1, _value1 = -1, _value2 = -1;
 
@@ -560,17 +560,17 @@ void fpsgo_get_cmd(int *cmd, int *value1, int *value2)
 
 }
 
-int fpsgo_get_fstb_active(long long time_diff)
+static int fpsgo_get_fstb_active(long long time_diff)
 {
 	return is_fstb_active(time_diff);
 }
 
-int fpsgo_wait_fstb_active(void)
+static int fpsgo_wait_fstb_active(void)
 {
 	return fpsgo_ctrl2fstb_wait_fstb_active();
 }
 
-void fpsgo_notify_cpufreq(int cid, unsigned long freq)
+static void fpsgo_notify_cpufreq(int cid, unsigned long freq)
 {
 	FPSGO_LOGI("[FPSGO_CTRL] cid %d, cpufreq %lu\n", cid, freq);
 
@@ -583,7 +583,7 @@ void fpsgo_notify_cpufreq(int cid, unsigned long freq)
 	fpsgo_ctrl2fbt_cpufreq_cb(cid, freq);
 }
 
-void dfrc_fps_limit_cb(unsigned int fps_limit)
+static void dfrc_fps_limit_cb(unsigned int fps_limit)
 {
 	unsigned int vTmp = TARGET_UNLIMITED_FPS;
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -754,7 +754,7 @@ static void lookup_tracepoints(struct tracepoint *tp, void *ignore)
 	}
 }
 
-void tracepoint_cleanup(void)
+static void tracepoint_cleanup(void)
 {
 	int i;
 

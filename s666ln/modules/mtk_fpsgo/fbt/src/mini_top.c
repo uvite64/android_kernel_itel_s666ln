@@ -115,7 +115,7 @@ static enum hrtimer_restart mt_mini_top(struct hrtimer *timer)
 	return HRTIMER_NORESTART;
 }
 
-void getMaxTaskUtil(int tasks[], int utils[])
+static void getMaxTaskUtil(int tasks[], int utils[])
 {
 	int cpu;
 	struct task_struct *p;

@@ -23,7 +23,7 @@ static u64 g_pnp_fre_status[4];
 
 /* ---- thresholds ---- */
 
-void fre_set_mode_threshold(int mode, int kind, s64 val)
+static void fre_set_mode_threshold(int mode, int kind, s64 val)
 {
 	unsigned long flags;
 

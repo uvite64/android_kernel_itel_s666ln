@@ -12,7 +12,7 @@
 #include <linux/tracepoint.h>
 
 #ifdef CREATE_TRACE_POINTS
-int sched_cgroup_state(struct task_struct *p, int subsys_id)
+static inline int sched_cgroup_state(struct task_struct *p, int subsys_id)
 {
 #ifdef CONFIG_CGROUPS
 	int cgrp_id = -1;

@@ -413,7 +413,7 @@ static void mmstat_work_handler(struct work_struct *work)
 	queue_delayed_work(system_unbound_wq, &mmstat_work, timer_intval);
 }
 
-int mmstat_print_fmt(struct seq_file *m)
+static int mmstat_print_fmt(struct seq_file *m)
 {
 	int i;
 

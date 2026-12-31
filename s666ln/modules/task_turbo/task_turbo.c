@@ -892,7 +892,7 @@ static void init_turbo_attr(struct task_struct *p)
 	turbo_data->inherit_cnt = 0;
 }
 
-int get_turbo_feats(void)
+static int get_turbo_feats(void)
 {
 	return task_turbo_feats;
 }
