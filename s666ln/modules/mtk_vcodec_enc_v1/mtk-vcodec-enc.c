@@ -2789,7 +2789,7 @@ static int mtk_venc_param_change(struct mtk_vcodec_ctx *ctx)
 	return 0;
 }
 
-void mtk_venc_check_queue_cnt(struct mtk_vcodec_ctx *ctx, struct vb2_queue *vq)
+static void mtk_venc_check_queue_cnt(struct mtk_vcodec_ctx *ctx, struct vb2_queue *vq)
 {
 	int done_list_cnt = 0;
 	int rdy_q_cnt = 0;
@@ -3156,7 +3156,7 @@ void mtk_vcodec_enc_set_default_params(struct mtk_vcodec_ctx *ctx)
 
 }
 
-void mtk_vcodec_enc_custom_ctrls_check(struct v4l2_ctrl_handler *hdl,
+static void mtk_vcodec_enc_custom_ctrls_check(struct v4l2_ctrl_handler *hdl,
 			const struct v4l2_ctrl_config *cfg, void *priv)
 {
 	v4l2_ctrl_new_custom(hdl, cfg, NULL);

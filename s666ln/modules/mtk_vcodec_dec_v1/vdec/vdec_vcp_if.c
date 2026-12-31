@@ -486,7 +486,7 @@ static int check_codec_id(struct vdec_vcu_ipi_ack *msg, unsigned int fmt, unsign
 	return ret;
 }
 
-int vcp_dec_ipi_handler(void *arg)
+static int vcp_dec_ipi_handler(void *arg)
 {
 	struct mtk_vcodec_dev *dev = (struct mtk_vcodec_dev *)arg;
 	struct vdec_vcu_ipi_ack *msg = NULL;
@@ -1038,7 +1038,7 @@ static void vdec_vcp_deinit(unsigned long h_vdec)
 	kfree(inst);
 }
 
-int vdec_vcp_reset(struct vdec_inst *inst, enum vdec_reset_type drain_type)
+static int vdec_vcp_reset(struct vdec_inst *inst, enum vdec_reset_type drain_type)
 {
 	struct vdec_ap_ipi_cmd msg;
 	int err = 0;
@@ -1221,7 +1221,7 @@ void set_vdec_vcp_data(struct vdec_inst *inst, enum vcp_reserve_mem_id_t id, voi
 }
 
 
-int vdec_vcp_set_frame_buffer(struct vdec_inst *inst, void *fb)
+static int vdec_vcp_set_frame_buffer(struct vdec_inst *inst, void *fb)
 {
 	int err = 0;
 	struct vdec_ap_ipi_set_param msg;

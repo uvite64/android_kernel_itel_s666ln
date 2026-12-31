@@ -145,7 +145,7 @@ static void fmt_clear_gce_task(unsigned int taskid)
 	mutex_unlock(&fmt->mux_task);
 }
 
-void cmdq_usage_cb_func(u32 thd_id)
+static void cmdq_usage_cb_func(u32 thd_id)
 {
 	struct mtk_vdec_fmt *fmt = fmt_mtkdev;
 
@@ -1159,7 +1159,7 @@ static int vdec_fmt_suspend_notifier(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
-int fmt_translation_fault_callback(int port, u64 mva, void *data)
+static int fmt_translation_fault_callback(int port, u64 mva, void *data)
 {
 	fmt_debug(0, "TF callback, port:%d, mva:0x%llx %p", port, mva, data);
 	fmt_dump_addr_reg();
@@ -1167,7 +1167,7 @@ int fmt_translation_fault_callback(int port, u64 mva, void *data)
 	return 0;
 }
 
-void fmt_translation_fault_callback_setting(struct mtk_vdec_fmt *fmt)
+static void fmt_translation_fault_callback_setting(struct mtk_vdec_fmt *fmt)
 {
 	int i;
 

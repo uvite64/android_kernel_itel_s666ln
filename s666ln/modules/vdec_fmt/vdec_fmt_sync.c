@@ -110,7 +110,7 @@ static inline struct sync_pt *fence_to_sync_pt(struct dma_fence *dma_fence)
  * Creates a new sync_timeline. Returns the sync_timeline object or NULL in
  * case of error.
  */
-struct sync_timeline *fmt_timeline_create(const char *name)
+static struct sync_timeline *fmt_timeline_create(const char *name)
 {
 	struct sync_timeline *obj;
 

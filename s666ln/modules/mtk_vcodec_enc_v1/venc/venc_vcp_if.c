@@ -344,7 +344,7 @@ static int check_codec_id(struct venc_vcu_ipi_msg_common *msg, unsigned int fmt)
 	return ret;
 }
 
-int vcp_enc_ipi_handler(void *arg)
+static int vcp_enc_ipi_handler(void *arg)
 {
 	struct mtk_vcodec_dev *dev = (struct mtk_vcodec_dev *)arg;
 	struct share_obj *obj = NULL;
@@ -801,7 +801,7 @@ static unsigned int venc_mpeg4_get_level(struct venc_inst *inst,
 	}
 }
 
-int vcp_enc_encode(struct venc_inst *inst, unsigned int bs_mode,
+static int vcp_enc_encode(struct venc_inst *inst, unsigned int bs_mode,
 				   struct venc_frm_buf *frm_buf,
 				   struct mtk_vcodec_mem *bs_buf,
 				   unsigned int *bs_size)
@@ -1244,7 +1244,7 @@ void set_venc_vcp_data(struct venc_inst *inst, enum vcp_reserve_mem_id_t id, voi
 		msg.param_id, msg.data[0], msg.data[1]);
 }
 
-int vcp_enc_set_param(struct venc_inst *inst,
+static int vcp_enc_set_param(struct venc_inst *inst,
 					  enum venc_set_param_type id,
 					  struct venc_enc_param *enc_param)
 {

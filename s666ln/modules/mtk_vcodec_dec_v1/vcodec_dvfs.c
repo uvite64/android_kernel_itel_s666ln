@@ -51,7 +51,7 @@ struct vcodec_inst *get_inst(struct mtk_vcodec_ctx *ctx)
 	return 0;
 }
 
-int get_cfg(struct vcodec_inst *inst, struct mtk_vcodec_ctx *ctx)
+static int get_cfg(struct vcodec_inst *inst, struct mtk_vcodec_ctx *ctx)
 {
 	struct mtk_vcodec_dev *dev;
 	u32 mb_per_sec = 0, max_mb_thresh = 0;
@@ -99,7 +99,7 @@ int get_cfg(struct vcodec_inst *inst, struct mtk_vcodec_ctx *ctx)
 	return -1;
 }
 
-int add_inst(struct mtk_vcodec_ctx *ctx)
+static int add_inst(struct mtk_vcodec_ctx *ctx)
 {
 	struct vcodec_inst *new_inst;
 	struct mtk_vcodec_dev *dev = ctx->dev;
@@ -163,7 +163,7 @@ int add_inst(struct mtk_vcodec_ctx *ctx)
 	return 0;
 }
 
-bool setting_changed(struct vcodec_inst *inst, struct mtk_vcodec_ctx *ctx)
+static bool setting_changed(struct vcodec_inst *inst, struct mtk_vcodec_ctx *ctx)
 {
 	s32 op_rate;
 	int ret;
@@ -243,7 +243,7 @@ bool remove_update(struct mtk_vcodec_ctx *ctx)
 	return true;
 }
 
-u32 find_dflt_op_rate(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
+static u32 find_dflt_op_rate(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
 {
 	const u32 dflt_op_rate = 30u;
 	int i, j;
@@ -287,7 +287,7 @@ u32 find_dflt_op_rate(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
 	return dflt_op_rate;
 }
 
-struct vcodec_perf *find_perf(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
+static struct vcodec_perf *find_perf(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
 {
 	int i = 0;
 
@@ -371,7 +371,7 @@ u32 match_avail_freq(struct mtk_vcodec_dev *dev, int codec_type, u64 freq)
  * dev: device
  * Return: hz
  */
-u64 calc_freq(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
+static u64 calc_freq(struct vcodec_inst *inst, struct mtk_vcodec_dev *dev)
 {
 	struct vcodec_perf *perf;
 	u32 dflt_op_rate;

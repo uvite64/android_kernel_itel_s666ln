@@ -17,7 +17,7 @@
 
 static struct cmdqCoreFuncStruct gFunctionPointer;
 
-const char *cmdq_virtual_parse_module_from_reg_addr_legacy(u32 reg_addr)
+static const char *cmdq_virtual_parse_module_from_reg_addr_legacy(u32 reg_addr)
 {
 	const u32 addr_base_and_page = (reg_addr & 0xFFFFF000);
 
@@ -84,13 +84,13 @@ const char *cmdq_virtual_parse_module_from_reg_addr_legacy(u32 reg_addr)
 /*
  * GCE capability
  */
-u32 cmdq_virtual_get_subsys_LSB_in_arg_a(void)
+static u32 cmdq_virtual_get_subsys_LSB_in_arg_a(void)
 {
 	return 16;
 }
 
 /* HW thread related */
-bool cmdq_virtual_is_a_secure_thread(const s32 thread)
+static bool cmdq_virtual_is_a_secure_thread(const s32 thread)
 {
 #ifdef CMDQ_SECURE_PATH_SUPPORT
 	if ((thread >= CMDQ_MIN_SECURE_THREAD_ID) &&
@@ -106,7 +106,7 @@ bool cmdq_virtual_is_a_secure_thread(const s32 thread)
  * Scenario related
  *
  */
-bool cmdq_virtual_is_disp_scenario(const enum CMDQ_SCENARIO_ENUM scenario)
+static bool cmdq_virtual_is_disp_scenario(const enum CMDQ_SCENARIO_ENUM scenario)
 {
 	bool dispScenario = false;
 
@@ -122,7 +122,7 @@ bool cmdq_virtual_is_disp_scenario(const enum CMDQ_SCENARIO_ENUM scenario)
 	return dispScenario;
 }
 
-bool cmdq_virtual_is_dynamic_scenario(
+static bool cmdq_virtual_is_dynamic_scenario(
 	const enum CMDQ_SCENARIO_ENUM scenario)
 {
 	bool dynamic_thread;
@@ -141,7 +141,7 @@ bool cmdq_virtual_is_dynamic_scenario(
 	return dynamic_thread;
 }
 
-int cmdq_virtual_disp_thread(enum CMDQ_SCENARIO_ENUM scenario)
+static int cmdq_virtual_disp_thread(enum CMDQ_SCENARIO_ENUM scenario)
 {
 	switch (scenario) {
 	/* HACK: force debug into 0/1 thread */
@@ -161,7 +161,7 @@ int cmdq_virtual_disp_thread(enum CMDQ_SCENARIO_ENUM scenario)
 	return CMDQ_INVALID_THREAD;
 }
 
-int cmdq_virtual_get_thread_index(enum CMDQ_SCENARIO_ENUM scenario,
+static int cmdq_virtual_get_thread_index(enum CMDQ_SCENARIO_ENUM scenario,
 	const bool secure)
 {
 	if (!secure)
@@ -190,7 +190,7 @@ int cmdq_virtual_get_thread_index(enum CMDQ_SCENARIO_ENUM scenario,
 	}
 }
 
-enum CMDQ_HW_THREAD_PRIORITY_ENUM cmdq_virtual_priority_from_scenario(
+static enum CMDQ_HW_THREAD_PRIORITY_ENUM cmdq_virtual_priority_from_scenario(
 	enum CMDQ_SCENARIO_ENUM scenario)
 {
 	switch (scenario) {
@@ -213,7 +213,7 @@ enum CMDQ_HW_THREAD_PRIORITY_ENUM cmdq_virtual_priority_from_scenario(
 		return CMDQ_THR_PRIO_NORMAL;
 }
 
-bool cmdq_virtual_is_disp_loop(enum CMDQ_SCENARIO_ENUM scenario)
+static bool cmdq_virtual_is_disp_loop(enum CMDQ_SCENARIO_ENUM scenario)
 {
 	bool is_disp_loop = false;
 
@@ -295,7 +295,7 @@ ssize_t cmdq_virtual_print_status_clock(char *buf)
 	return length;
 }
 
-void cmdq_virtual_print_status_seq_clock(struct seq_file *m)
+static void cmdq_virtual_print_status_seq_clock(struct seq_file *m)
 {
 #ifdef CMDQ_PWR_AWARE
 	/* MT_CG_DISP0_MUTEX_32K is removed in this platform */
@@ -385,7 +385,7 @@ int cmdq_virtual_dump_smi(const int showSmiDump)
 	return isSMIHang;
 }
 
-void cmdq_virtual_dump_gpr(void)
+static void cmdq_virtual_dump_gpr(void)
 {
 	int i = 0;
 	long offset = 0;
@@ -418,7 +418,7 @@ static struct cmdq_backup_event_struct g_cmdq_backup_event[] = {
 };
 
 
-void cmdq_virtual_event_backup(void)
+static void cmdq_virtual_event_backup(void)
 {
 	int i;
 	int array_size = (sizeof(g_cmdq_backup_event) /
@@ -438,7 +438,7 @@ void cmdq_virtual_event_backup(void)
 	}
 }
 
-void cmdq_virtual_event_restore(void)
+static void cmdq_virtual_event_restore(void)
 {
 	int i;
 	int array_size = (sizeof(g_cmdq_backup_event) /
@@ -472,7 +472,7 @@ void cmdq_virtual_test_setup(void)
 	 */
 }
 
-void cmdq_virtual_test_cleanup(void)
+static void cmdq_virtual_test_cleanup(void)
 {
 	/* do nothing */
 }

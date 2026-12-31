@@ -3299,7 +3299,7 @@ static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
 };
 
 
-void mtk_vcodec_dec_custom_ctrls_check(struct v4l2_ctrl_handler *hdl,
+static void mtk_vcodec_dec_custom_ctrls_check(struct v4l2_ctrl_handler *hdl,
 			const struct v4l2_ctrl_config *cfg, void *priv)
 {
 	v4l2_ctrl_new_custom(hdl, cfg, NULL);

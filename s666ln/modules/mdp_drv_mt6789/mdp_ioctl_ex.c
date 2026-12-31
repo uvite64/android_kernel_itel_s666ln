@@ -1153,7 +1153,7 @@ done:
 	return status;
 }
 
-void mdp_check_pending_task(struct mdp_job_mapping *mapping_job)
+static void mdp_check_pending_task(struct mdp_job_mapping *mapping_job)
 {
 	struct cmdqRecStruct *handle = mapping_job->job;
 	u64 cost = div_u64(sched_clock() - handle->submit, 1000);

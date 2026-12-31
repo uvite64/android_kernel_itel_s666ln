@@ -61,7 +61,7 @@ int mtk_vcodec_wait_for_done_ctx(struct mtk_vcodec_ctx  *ctx,
 EXPORT_SYMBOL_GPL(mtk_vcodec_wait_for_done_ctx);
 
 /* Wake up context wait_queue */
-void wake_up_dec_ctx(struct mtk_vcodec_ctx *ctx, int core_id)
+static void wake_up_dec_ctx(struct mtk_vcodec_ctx *ctx, int core_id)
 {
 	ctx->int_cond[core_id] = 1;
 	wake_up_interruptible(&ctx->queue[core_id]);
@@ -176,7 +176,7 @@ irqreturn_t mtk_vcodec_lat_dec_irq_handler(int irq, void *priv)
 EXPORT_SYMBOL_GPL(mtk_vcodec_lat_dec_irq_handler);
 
 
-void clean_irq_status(unsigned int irq_status, void __iomem *addr)
+static void clean_irq_status(unsigned int irq_status, void __iomem *addr)
 {
 	if (irq_status & MTK_VENC_IRQ_STATUS_PAUSE)
 		writel(MTK_VENC_IRQ_STATUS_PAUSE, addr);
@@ -202,7 +202,7 @@ void clean_irq_status(unsigned int irq_status, void __iomem *addr)
 }
 
 /* Wake up context wait_queue */
-void wake_up_enc_ctx(struct mtk_vcodec_ctx *ctx, unsigned int reason, int core_id)
+static void wake_up_enc_ctx(struct mtk_vcodec_ctx *ctx, unsigned int reason, int core_id)
 {
 	ctx->int_cond[core_id] = 1;
 	ctx->int_type = reason;

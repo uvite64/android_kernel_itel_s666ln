@@ -944,7 +944,7 @@ s32 cmdq_core_reg_dump_end(u32 taskID, u32 regCount, u32 *regValues)
 	return cmdq_debug_cb.endDebugRegDump(taskID, regCount, regValues);
 }
 
-int cmdq_core_print_record_title(char *_buf, int bufLen)
+static int cmdq_core_print_record_title(char *_buf, int bufLen)
 {
 	int length = 0;
 	char *buf;
@@ -2453,7 +2453,7 @@ static void cmdq_core_parse_handle_error(const struct cmdqRecStruct *handle,
 		*pc_va = cmdq_core_get_pc_va(curr_pc, handle);
 }
 
-void cmdq_core_dump_handle_error_instruction(const u32 *pcVA, const long pcPA,
+static void cmdq_core_dump_handle_error_instruction(const u32 *pcVA, const long pcPA,
 	u32 *insts, int thread, u32 lineNum)
 {
 	char parsedInstruction[128] = { 0 };
@@ -3467,7 +3467,7 @@ static void cmdq_core_v3_replace_jumpc(struct cmdqRecStruct *handle,
 	}
 }
 
-void cmdq_core_replace_v3_instr(struct cmdqRecStruct *handle, s32 thread)
+static void cmdq_core_replace_v3_instr(struct cmdqRecStruct *handle, s32 thread)
 {
 	u32 i;
 	u32 arg_op_code;

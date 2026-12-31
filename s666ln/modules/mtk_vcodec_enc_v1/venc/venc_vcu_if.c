@@ -344,7 +344,7 @@ static int vcu_enc_send_msg(struct venc_vcu_inst *vcu, void *msg,
 }
 
 
-void vcu_enc_set_pid(struct venc_vcu_inst *vcu)
+static void vcu_enc_set_pid(struct venc_vcu_inst *vcu)
 {
 	struct task_struct *task = NULL;
 
@@ -356,7 +356,7 @@ void vcu_enc_set_pid(struct venc_vcu_inst *vcu)
 	VCU_FPTR(vcu_put_task)();
 }
 
-int vcu_enc_set_ctx(struct venc_vcu_inst *vcu,
+static int vcu_enc_set_ctx(struct venc_vcu_inst *vcu,
 	struct venc_frm_buf *frm_buf,
 	struct mtk_vcodec_mem *bs_buf)
 {
@@ -381,7 +381,7 @@ int vcu_enc_set_ctx(struct venc_vcu_inst *vcu,
 	return err;
 }
 
-int vcu_enc_clear_ctx(struct venc_vcu_inst *vcu)
+static int vcu_enc_clear_ctx(struct venc_vcu_inst *vcu)
 {
 	int err = 0;
 
