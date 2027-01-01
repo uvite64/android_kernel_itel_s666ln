@@ -281,7 +281,8 @@ static int dlpt_check_power_off(void)
 	if (isThreeLevel)
 		dlpt_power_off_lv = LOW_BATTERY_LEVEL_3;
 
-	if (dlpt.lbat_level == dlpt_power_off_lv && dlpt.tag->bootmode != 8) {
+	if (dlpt.lbat_level == dlpt_power_off_lv &&
+	    (!dlpt.tag || dlpt.tag->bootmode != 8)) {
 		if (dlpt_power_off_cnt == 0)
 			ret = 0; /* 1st time get VBAT < 3.1V, record it */
 		else
