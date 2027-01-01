@@ -1063,19 +1063,18 @@ static int osc_calculation_time(struct aw_haptic *aw_haptic)
 {
 	uint32_t base_addr = aw_haptic->ram.base_addr;
 	uint32_t buf_len = 0;
-	struct aw_haptic_container *aw_rtp = aw_haptic->aw_rtp;
+	struct aw_haptic_container *aw_rtp;
 
 	if (!aw_haptic->func->rtp_get_fifo_afs(aw_haptic)) {
 		aw_dbg("haptic_rtp_get_fifo_afi, rtp_cnt= %u", aw_haptic->rtp_cnt);
 
 		mutex_lock(&aw_haptic->rtp_lock);
 		pm_qos_enable(aw_haptic, true);
-		if ((aw_rtp->len - aw_haptic->rtp_cnt) < (base_addr >> 2))
-			buf_len = aw_rtp->len - aw_haptic->rtp_cnt;
-		else
-			buf_len = (base_addr >> 2);
-
-		if (aw_haptic->rtp_cnt != aw_rtp->len) {
+		/* rtp_work_routine() may have loaded another file */
+		aw_rtp = aw_haptic->aw_rtp;
+		if (aw_rtp && aw_haptic->rtp_cnt < aw_rtp->len) {
+			buf_len = min_t(uint32_t, base_addr >> 2,
+					aw_rtp->len - aw_haptic->rtp_cnt);
 			if (aw_haptic->timeval_flags == 1) {
 				aw_haptic->kstart = ktime_get();
 				aw_haptic->timeval_flags = 0;
