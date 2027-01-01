@@ -5026,7 +5026,18 @@ ddk_module(
     includes = [
         "mtk_perf_ioctl",
     ],
-    deps = [":s666ln_headers"],
+    local_defines = [
+        "CONFIG_MTK_CORE_CTL=1",
+        "CONFIG_MTK_CPUQOS_V3=1",
+        "CONFIG_MTK_FPSGO_V3=1",
+        "CONFIG_MTK_SCHEDULER=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":cpuqos_v3",
+        ":mtk_core_ctl",
+        ":scheduler",
+    ],
 )
 
 ddk_module(
