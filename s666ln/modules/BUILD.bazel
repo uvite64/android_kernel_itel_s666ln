@@ -5141,12 +5141,17 @@ ddk_module(
         "MTK_SCMI",
         "CONFIG_MTK_TINYSYS_SSPM_V3=1",
         "CONFIG_INTERCONNECT_MTK_MMQOS_COMMON=1",
+        "CONFIG_MTK_DRAMC=1",
+        "CONFIG_MTK_EMI=1",
+        "CONFIG_MTK_TINYSYS_SSPM_SUPPORT=1",
     ],
     deps = [
         ":s666ln_headers",
         ":sspm_v3",
         ":mmqos_common",
         ":tinysys_scmi",
+        ":emi",
+        ":mtk_dramc",
     ],
 )
 
