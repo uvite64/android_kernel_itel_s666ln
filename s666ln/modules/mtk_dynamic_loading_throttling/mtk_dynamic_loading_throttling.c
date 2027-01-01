@@ -518,6 +518,9 @@ static void dlpt_timer_func(struct timer_list *t)
 static void dlpt_notify_init(void)
 {
 	unsigned long dlpt_notify_interval;
+#if IS_ENABLED(CONFIG_MTK_LOW_BATTERY_POWER_THROTTLING)
+	int ret;
+#endif
 
 	dlpt_notify_interval = HZ * 30;
 	timer_setup(&dlpt.notify_timer, dlpt_timer_func, TIMER_DEFERRABLE);
