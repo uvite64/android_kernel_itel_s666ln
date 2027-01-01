@@ -8367,6 +8367,10 @@ ddk_module(
         "CONFIG_MTK_DVFSRC=1",
         "CONFIG_MTK_FPSGO_V3=1",
         "NR_FREQ_CPU=32",
+        "CONFIG_MTK_CM_MGR=1",
+        "CONFIG_MTK_GPU_COMMON_DVFS_SUPPORT=1",
+        "CONFIG_MTK_GPU_SUPPORT=1",
+        "CONFIG_MTK_OPP_CAP_INFO=1",
     ],
     copts = [
         "-Wno-frame-larger-than",
