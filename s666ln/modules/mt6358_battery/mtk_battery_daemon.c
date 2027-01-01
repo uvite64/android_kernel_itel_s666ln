@@ -2753,10 +2753,16 @@ static void mtk_battery_daemon_handler(struct mtk_battery *gm, void *nl_data,
 	break;
 	case FG_DAEMON_CMD_IS_CHARGER_EXIST:
 	{
-		/* todo */
+		struct power_supply *chg_psy = gm->bs_data.chg_psy;
+		union power_supply_propval online = { 0 };
 		int is_charger_exist = 0;
 
-		if (gm->bs_data.bat_status == POWER_SUPPLY_STATUS_CHARGING)
+		/* The daemon asks for the charger, not for charging. */
+		if (!IS_ERR_OR_NULL(chg_psy) &&
+		    !power_supply_get_property(chg_psy,
+					       POWER_SUPPLY_PROP_ONLINE, &online))
+			is_charger_exist = !!online.intval;
+		else if (gm->bs_data.bat_status == POWER_SUPPLY_STATUS_CHARGING)
 			is_charger_exist = true;
 		else
 			is_charger_exist = false;
