@@ -1508,6 +1508,7 @@ ddk_module(
     local_defines = [
         "CONFIG_MTK_OPP_CAP_INFO=1",
         "CONFIG_NONLINEAR_FREQ_CTL=1",
+        "CONFIG_MTK_OPP_MIN=1",
     ],
     copts = [
         "-include",
@@ -1516,6 +1517,7 @@ ddk_module(
     deps = [
         ":s666ln_headers",
         ":task_turbo",
+        ":thermal_interface",
     ],
 )
 
