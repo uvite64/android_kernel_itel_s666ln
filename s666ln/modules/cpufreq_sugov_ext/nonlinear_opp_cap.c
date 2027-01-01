@@ -387,8 +387,10 @@ void mtk_map_util_freq(void *data, unsigned long util, unsigned long freq,
 			unsigned int min_freq, max_freq;
 
 			idx_min = cpufreq_frequency_table_target(policy, policy->min,
+						policy->min, policy->max,
 						CPUFREQ_RELATION_L);
 			idx_max = cpufreq_frequency_table_target(policy, policy->max,
+						policy->min, policy->max,
 						CPUFREQ_RELATION_H);
 			min_freq = policy->freq_table[idx_min].frequency;
 			max_freq = policy->freq_table[idx_max].frequency;
