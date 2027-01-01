@@ -3412,16 +3412,22 @@ static int __gpufreq_init_segment_id(struct platform_device *pdev)
 
 	efuse_cell = nvmem_cell_get(&pdev->dev, "efuse_segment_cell");
 	if (IS_ERR(efuse_cell)) {
-		GPUFREQ_LOGE("fail to get efuse_segment_cell (%ld)", PTR_ERR(efuse_cell));
-		ret = PTR_ERR(efuse_cell);
+		if (PTR_ERR(efuse_cell) == -EPROBE_DEFER)
+			ret = -EPROBE_DEFER;
+		else
+			GPUFREQ_LOGW("fail to get efuse_segment_cell (%ld)", PTR_ERR(efuse_cell));
+		segment_id = MT6789_SEGMENT;
 		goto done;
 	}
 
 	efuse_buf = (unsigned int *)nvmem_cell_read(efuse_cell, &efuse_len);
 	nvmem_cell_put(efuse_cell);
 	if (IS_ERR(efuse_buf)) {
-		GPUFREQ_LOGE("fail to get efuse_buf (%ld)", PTR_ERR(efuse_buf));
-		ret = PTR_ERR(efuse_buf);
+		if (PTR_ERR(efuse_buf) == -EPROBE_DEFER)
+			ret = -EPROBE_DEFER;
+		else
+			GPUFREQ_LOGW("fail to get efuse_buf (%ld)", PTR_ERR(efuse_buf));
+		segment_id = MT6789_SEGMENT;
 		goto done;
 	}
 
