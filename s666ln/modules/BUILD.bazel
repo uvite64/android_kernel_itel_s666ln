@@ -4027,6 +4027,7 @@ ddk_module(
     ],
     local_defines = [
         "CONFIG_MTK_CORE_PAUSE=1",
+        "CONFIG_MTK_THERMAL_INTERFACE=1",
     ],
     deps = [
         ":cpufreq_sugov_ext",
