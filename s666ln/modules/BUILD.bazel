@@ -4076,7 +4076,17 @@ ddk_module(
     includes = [
         "mtk_cpu_power_throttling",
     ],
-    deps = [":s666ln_headers"],
+    local_defines = [
+        "CONFIG_MTK_BATTERY_OC_POWER_THROTTLING=1",
+        "CONFIG_MTK_BATTERY_PERCENT_THROTTLING=1",
+        "CONFIG_MTK_LOW_BATTERY_POWER_THROTTLING=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_battery_oc_throttling",
+        ":mtk_bp_thl",
+        ":mtk_low_battery_throttling",
+    ],
 )
 
 ddk_module(
@@ -4293,8 +4303,12 @@ ddk_module(
     ],
     local_defines = [
         "CONFIG_MTK_DYNAMIC_LOADING_POWER_THROTTLING=1",
+        "CONFIG_MTK_LOW_BATTERY_POWER_THROTTLING=1",
     ],
-    deps = [":s666ln_headers"],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_low_battery_throttling",
+    ],
 )
 
 ddk_module(
@@ -4683,10 +4697,15 @@ ddk_module(
     ],
     local_defines = [
         "CONFIG_PMIC_LBAT_SERVICE=1",
+        "CONFIG_MTK_BATTERY_OC_POWER_THROTTLING=1",
+        "CONFIG_MTK_LOW_BATTERY_POWER_THROTTLING=1",
     ],
     deps = [
         ":s666ln_headers",
         ":pmic_lbat_service",
+        ":mtk_battery_oc_throttling",
+        ":mtk_low_battery_throttling",
+        ":ccci_md_all",
     ],
 )
 
