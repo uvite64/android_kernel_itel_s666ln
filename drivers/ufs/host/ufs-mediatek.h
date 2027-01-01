@@ -196,8 +196,8 @@ struct ufs_mtk_host {
 	struct device *phy_dev;
 };
 
-/* MTK delay of autosuspend: 500 ms */
-#define MTK_RPM_AUTOSUSPEND_DELAY_MS 500
+/* MTK delay of autosuspend: 2000 ms */
+#define MTK_RPM_AUTOSUSPEND_DELAY_MS 2000
 
 /* MTK RTT support number */
 #define MTK_MAX_NUM_RTT 2
