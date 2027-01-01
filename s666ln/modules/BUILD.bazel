@@ -1507,6 +1507,7 @@ ddk_module(
     ],
     local_defines = [
         "CONFIG_MTK_OPP_CAP_INFO=1",
+        "CONFIG_NONLINEAR_FREQ_CTL=1",
     ],
     copts = [
         "-include",
@@ -8163,6 +8164,7 @@ ddk_module(
         "CONFIG_MTK_THERMAL_INTERFACE=1",
         "CONFIG_MTK_CPUFREQ_SUGOV_EXT=1",
         "CONFIG_MTK_OPP_CAP_INFO=1",
+        "CONFIG_NONLINEAR_FREQ_CTL=1",
     ],
     deps = [
         ":cpufreq_sugov_ext",
