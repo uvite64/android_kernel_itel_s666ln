@@ -1533,12 +1533,19 @@ ddk_module(
     includes = [
         "cpuqos_v3",
         "include",
+        "mtk_slbc",
+    ],
+    local_defines = [
+        "CONFIG_MTK_SLBC=1",
     ],
     copts = [
         "-include",
         "linux/sched/cputime.h",
     ],
-    deps = [":s666ln_headers"],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_slbc",
+    ],
 )
 
 ddk_module(
