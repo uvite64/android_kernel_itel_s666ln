@@ -4449,9 +4449,14 @@ ddk_module(
         "include/drivers/gpu/mediatek/mt-plat",
         "include",
     ],
+    local_defines = [
+        "CONFIG_MTK_PBM=1",
+        "CONFIG_MTK_GPUFREQ_V2=1",
+    ],
     deps = [
         ":s666ln_headers",
         ":mtk_gpu_hal",
+        ":mtk_pbm",
     ],
 )
 
@@ -4725,6 +4730,9 @@ ddk_module(
         "include/drivers/misc/mediatek/include/mt-plat",
         "include/drivers/misc/mediatek/pbm",
     ],
+    local_defines = [
+        "CONFIG_MTK_ECCCI_DRIVER=1",
+    ],
     deps = [":s666ln_headers"],
 )
 
@@ -4958,8 +4966,18 @@ ddk_module(
         "include/drivers/misc/mediatek/mdpm",
         "include/drivers/misc/mediatek/power_throttling",
         "include",
+        "include/drivers/gpu/mediatek/gpufreq",
     ],
-    deps = [":s666ln_headers"],
+    local_defines = [
+        "CONFIG_MTK_DYNAMIC_LOADING_POWER_THROTTLING=1",
+        "CONFIG_MTK_GPUFREQ_V2=1",
+        "CONFIG_MTK_MDPM=1",
+    ],
+    deps = [
+        ":s666ln_headers",
+        ":mtk_dynamic_loading_throttling",
+        ":mtk_mdpm",
+    ],
 )
 
 ddk_module(
