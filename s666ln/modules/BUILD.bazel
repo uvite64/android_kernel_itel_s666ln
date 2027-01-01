@@ -4424,6 +4424,9 @@ ddk_module(
         "include/drivers/gpu/mediatek/mt-plat",
         "include/drivers/clk/mediatek",
     ],
+    local_defines = [
+        "CONFIG_MTK_DEVINFO=1",
+    ],
     deps = [
         ":s666ln_headers",
         ":clk_fmeter_mt6789",
